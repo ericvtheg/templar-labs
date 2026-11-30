@@ -31,6 +31,33 @@ async function open(page: Page, path: string) {
   await expect(page.locator("main")).toBeVisible();
 }
 
+/** The color most of the leaves in the FAQ drawing have, read from its pixels. */
+function leaves(page: Page) {
+  return page.locator(".v8-sway__still").evaluate(async (node) => {
+    const image = node as HTMLImageElement;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const context = canvas.getContext("2d");
+    if (!context) {
+      throw new Error("The browser cannot draw the image");
+    }
+    context.drawImage(image, 0, 0);
+    const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+    let teal = 0;
+    let lime = 0;
+    for (let at = 0; at < data.length; at += 4) {
+      const [red = 0, green = 0, blue = 0, alpha = 0] = data.subarray(at, at + 4);
+      if (alpha > 150) {
+        teal += Number(red < 60 && green > 60);
+        lime += Number(red > 120 && red < 190 && green > 160 && blue < 90);
+      }
+    }
+    return teal > 100 * lime ? "teal" : lime > 100 * teal ? "lime" : `${teal} teal, ${lime} lime`;
+  });
+}
+
 /** The space under each hotel's address, before its description. */
 function hotelGaps(page: Page) {
   return page.locator(".v10-hotel").evaluateAll((hotels) =>
@@ -45,9 +72,10 @@ function hotelGaps(page: Page) {
   );
 }
 
-for (const version of ["v10", "v11", "v12", "v13"]) {
+for (const version of ["v10", "v11", "v12", "v13", "v14", "v15"]) {
   const updated = version !== "v10";
-  const newest = version === "v12" || version === "v13";
+  const textOnly = ["v12", "v13", "v14", "v15"].includes(version);
+  const latest = version === "v14" || version === "v15";
 
   test(`${version}: Emma's PDF and notes, on every page`, async ({ page }) => {
     const errors: string[] = [];
@@ -63,6 +91,7 @@ for (const version of ["v10", "v11", "v12", "v13"]) {
         await expect(main).toContainText("Botanica, The Wichita Gardens");
         await expect(main).not.toContainText("5:00 PM");
         await expect(main).not.toContainText("parking lot");
+        await expect(page.locator(".v7-events .v10-squiggle")).toHaveCount(latest ? 1 : 0);
       }
       if (route === "") {
         // Emma asked for no photo placeholders.
@@ -84,6 +113,14 @@ for (const version of ["v10", "v11", "v12", "v13"]) {
         } else {
           await expect(main).toContainText("Has a fun speakeasy bar in the basement");
         }
+        await expect(page.locator(".v10-hotel__intro")).toHaveText([
+          "If you want a luxury boutique hotel in the heart of Downtown:",
+          "If you want to be near nightlife & the historic Old Town:",
+          latest
+            ? "If you want ease and accessibility in the Delano District:"
+            : "For the traveler who wants ease and accessibility in the Delano District:",
+        ]);
+        await expect(page.locator(".v15-notes")).toHaveCount(version === "v15" ? 3 : 0);
         // No booking links exist yet, so none may be invented.
         await expect(page.locator(".v7-hotel__book a[href]")).toHaveCount(0);
         await expect(page.locator(".v10-button")).toHaveText([/^Book/, /^Book/, /^Book/]);
@@ -92,6 +129,7 @@ for (const version of ["v10", "v11", "v12", "v13"]) {
         }
       }
       if (route === "faq") {
+        expect(await leaves(page)).toBe(latest ? "lime" : "teal");
         const questions = page.locator(".v7-faq__item button");
         await expect(questions).toHaveCount(9);
         await expect(questions.first()).toHaveText("What is the dress code?");
@@ -101,7 +139,7 @@ for (const version of ["v10", "v11", "v12", "v13"]) {
       if (route === "things-to-do") {
         await expect(page.locator(".v8-thing")).toHaveCount(4);
         await expect(page.locator(".v7-food > li")).toHaveCount(3);
-        await expect(page.locator(".v8-thing img")).toHaveCount(newest ? 0 : 3);
+        await expect(page.locator(".v8-thing img")).toHaveCount(textOnly ? 0 : 3);
       }
 
       const overflow = await page.evaluate(
@@ -142,7 +180,7 @@ for (const version of ["v10", "v11", "v12", "v13"]) {
   });
 }
 
-for (const version of ["v12", "v13"]) {
+for (const version of ["v12", "v13", "v14", "v15"]) {
   for (const route of ["faq", "things-to-do"]) {
     test(`${version}/${route}: the flowers are at the bottom of the page`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
@@ -165,19 +203,19 @@ for (const version of ["v12", "v13"]) {
 
 test("every version and the first website can be opened from the list", async ({ page }) => {
   await open(page, "/");
-  for (let number = 1; number <= 13; number += 1) {
+  for (let number = 1; number <= 15; number += 1) {
     await expect(page.locator(`a.index__card[href="/v${number}"]`)).toHaveCount(1);
   }
   await expect(page.locator('a[href="https://emmaand.ericventor.com"]')).toBeVisible();
 });
 
 test("the menu works in the newest version", async ({ page }, testInfo) => {
-  await open(page, "/v12");
+  await open(page, "/v14");
   if (testInfo.project.name === "mobile") {
     await page.getByRole("button", { name: "Menu", exact: true }).click();
   }
   await page.getByRole("link", { name: "Travel", exact: true }).click();
-  await expect(page).toHaveURL(/\/v12\/travel$/);
+  await expect(page).toHaveURL(/\/v14\/travel$/);
 });
 
 test("v8 and v9 are as Emma last saw them", async ({ page }) => {

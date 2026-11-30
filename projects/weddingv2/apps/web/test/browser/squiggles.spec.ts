@@ -4,7 +4,14 @@ import { expect, type Locator, test } from "@playwright/test";
 const animations = (element: Locator) =>
   element.evaluate((node) => node.getAnimations({ subtree: true }).length);
 
-const lines = { v10: "loops", v11: "brush", v12: "brush", v13: "flourish" };
+const lines = {
+  v10: "loops",
+  v11: "brush",
+  v12: "brush",
+  v13: "flourish",
+  v14: "flourish",
+  v15: "flourish",
+};
 
 for (const [version, line] of Object.entries(lines)) {
   test(`${version}: a ${line} squiggle draws once and then stays still`, async ({ page }) => {
@@ -69,7 +76,7 @@ test("the upright line stands between Flight and Getting around on a computer", 
   }
 });
 
-for (const version of ["v12", "v13"]) {
+for (const version of ["v12", "v13", "v14", "v15"]) {
   test(`${version}: the tagline is written letter by letter, once`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto(`/${version}`);

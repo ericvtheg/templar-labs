@@ -1,4 +1,4 @@
-// The four-page Save the Dates PDF, and Emma's notes on it, are versions 10 to 13.
+// The four-page Save the Dates PDF, and Emma's notes on it, are versions 10 and up.
 // These are transcriptions, not fixtures that require publishing the private PDF.
 
 import assert from "node:assert/strict";
@@ -123,7 +123,7 @@ test("Hotels preserves the PDF structure and Eric's latest exact descriptions", 
       },
       {
         id: "home2-suites",
-        intro: "For the traveler who wants ease and accessibility in the Delano District:",
+        intro: "If you want ease and accessibility in the Delano District:",
         name: "Home2 Suites by Hilton Wichita Downtown Delano",
         address: "200 N Sycamore St, Wichita, KS 67203",
         notes: [

@@ -1,4 +1,4 @@
-// What moves in versions 10 to 13: the squiggles and the tagline. Each is drawn
+// What moves in versions 10 and up: the squiggles and the tagline. Each is drawn
 // once and then stays still. Nothing is drawn for people who ask their device for
 // reduced motion: they see the finished lines. The styles are in v10.css.
 //
@@ -96,6 +96,7 @@ const lastLetter = tagline.letters.length - 1;
  */
 export function PenTagline({ text, className }: { text: string; className?: string }) {
   const id = useId();
+  const { penSpeed } = useEdition();
   const [written, setWritten] = useState(prefersReducedMotion);
   const [x, y, width, height] = tagline.viewBox.split(" ");
 
@@ -104,6 +105,7 @@ export function PenTagline({ text, className }: { text: string; className?: stri
       <svg
         viewBox={tagline.viewBox}
         data-state={written ? "written" : "writing"}
+        data-quick={penSpeed > 1 ? "true" : undefined}
         aria-hidden="true"
         focusable="false"
       >
@@ -128,7 +130,10 @@ export function PenTagline({ text, className }: { text: string; className?: stri
                       d={stroke.d}
                       pathLength={1}
                       style={
-                        { "--at": `${stroke.at}s`, "--for": `${stroke.for}s` } as CSSProperties
+                        {
+                          "--at": `${stroke.at / penSpeed}s`,
+                          "--for": `${stroke.for / penSpeed}s`,
+                        } as CSSProperties
                       }
                       onAnimationEnd={
                         index === lastLetter && order === last ? () => setWritten(true) : undefined

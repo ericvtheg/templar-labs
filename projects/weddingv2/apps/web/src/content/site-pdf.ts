@@ -1,5 +1,6 @@
-// The hotel descriptions as Emma's PDF has them, for version 10. Her next note
-// replaced them, so versions 11 and up use the descriptions in site.ts.
+// Words of Emma's PDF that her later notes replaced. The versions she saw them in
+// keep them: the hotel descriptions are version 10's, and the line above the Home2
+// Suites is in versions 10 to 13. Everything newer is in site.ts.
 
 import type { stay } from "./site.ts";
 
@@ -24,3 +25,6 @@ export const pdfHotelNotes: Record<HotelId, readonly string[]> = {
     "In the Delano district with food, coffee and breweries walking distance",
   ],
 };
+
+export const pdfDelanoIntro =
+  "For the traveler who wants ease and accessibility in the Delano District:";

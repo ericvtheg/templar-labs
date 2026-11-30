@@ -7,11 +7,16 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { editions } from "../src/v10/editions.ts";
 
 const root = new URL("..", import.meta.url);
 const source = (path: string) => readFileSync(new URL(path, root), "utf8");
 
 const locked = {
+  "src/content/site-pdf.ts": "397a13f715180af80476ba3ad872b246d11a23c67cf9557e1bcaef81d5f161a1",
+  "src/v10/squiggles.json": "2e580d5a4e1e7f2fd3a1a336538f332e26ead7fdf023fd53fcd7de49236a1841",
+  "src/v10/tagline.json": "d68f2b3377cb011c5d2c8be8c879ff965c4bdfda5817b7b493b79ee2b5064a5b",
+  "src/v10/v10.css": "3526fb970a7de2cf2cafb8421f57d4e94df5d065e22cca71baeeb6b38d9e8de1",
   "src/v6/pages.tsx": "9bc27bbe87873123fb3b7477f22c425d6c8991c61347628465500cc69a26740d",
   "src/v6/v6.css": "2542f8769cbda8a721fa0d7d9ea7f743b30df6c16689216be8c69bb793094092",
   "src/v7/pages.tsx": "7ba5b38610c1b34230388839e5417cbbb6029cb735437a23fb88dc4008cfd0d6",
@@ -35,7 +40,31 @@ test("versions 6 to 9 read their own wording, not the newest", () => {
   }
 });
 
-test("versions 10 to 13 read the PDF's wording, and version 10 its hotel descriptions", () => {
+test("what versions 10 to 13 have does not change", () => {
+  const v10 = {
+    squiggle: "loops",
+    hotels: "pdf",
+    delanoIntro: "pdf",
+    roomyHotels: false,
+    hotelBullets: false,
+    tagline: "wipe",
+    penSpeed: 1,
+    bouquet: "swaying",
+    flowers: "beside",
+    faqLeaves: "teal",
+    thingPhotos: true,
+    scheduleSquiggle: false,
+  };
+  const v11 = { ...v10, squiggle: "brush", hotels: "updated", roomyHotels: true };
+  const v12 = { ...v11, tagline: "pen", flowers: "bottom", thingPhotos: false };
+  const v13 = { ...v12, squiggle: "flourish" };
+  assert.deepEqual(
+    { v10: editions.v10, v11: editions.v11, v12: editions.v12, v13: editions.v13 },
+    { v10, v11, v12, v13 },
+  );
+});
+
+test("versions 10 and up read the PDF's wording, and version 10 its hotel descriptions", () => {
   const pages = source("src/v10/pages.tsx");
   assert.match(pages, /from "\.\.\/content\/site\.ts"/);
   assert.match(pages, /from "\.\.\/content\/site-pdf\.ts"/);

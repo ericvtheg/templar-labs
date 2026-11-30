@@ -195,7 +195,7 @@ export const stay = {
     },
     {
       id: "home2-suites",
-      intro: "For the traveler who wants ease and accessibility in the Delano District:",
+      intro: "If you want ease and accessibility in the Delano District:",
       name: ["Home2 Suites by Hilton Wichita Downtown Delano"],
       address: "200 N Sycamore St, Wichita, KS 67203",
       mapUrl: mapUrl(

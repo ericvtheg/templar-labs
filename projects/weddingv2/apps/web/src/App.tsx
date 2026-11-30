@@ -40,11 +40,18 @@ const animated: readonly Variant[] = [
 ];
 
 // Emma's PDF and her notes on it. Each round of notes is a new version, so the
-// earlier ones never change (v10/edition.ts).
+// earlier ones never change (v10/editions.ts).
 const rounds: readonly Variant[] = (["v10", "v11", "v12", "v13"] as const).map((id) => ({
   ...recommended,
   id,
   className: "v7 v8 v10",
+}));
+// Eric and Emma decided that there is no homepage photo.
+const latest: readonly Variant[] = (["v14", "v15"] as const).map((id) => ({
+  ...recommended,
+  id,
+  className: "v7 v8 v10",
+  photo: false,
 }));
 
 export function App() {
@@ -120,7 +127,7 @@ export function App() {
         </Route>
       ))}
 
-      {rounds.map((variant) => (
+      {[...rounds, ...latest].map((variant) => (
         <Route key={variant.id} path={`/${variant.id}`} element={<V4Layout variant={variant} />}>
           <Route index element={<v10.Home />} />
           <Route path="schedule" element={<v10.Schedule />} />

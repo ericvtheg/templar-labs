@@ -1,12 +1,14 @@
-// Versions 10 to 13: Emma's PDF, then each round of her notes on it. edition.ts
+// Versions 10 and up: Emma's PDF, then each round of her notes on it. editions.ts
 // says what each version has. They start from version 8, which stays as it was.
-// The layout styles are v7's and v8's. v10.css adds the rest.
+// The layout styles are v7's and v8's. v10.css adds the rest of versions 10 to 13,
+// and v14.css what came after.
 
 import "../v7/v7.css";
 import "../v8/v8.css";
 import "./v10.css";
+import "./v14.css";
 
-import { type ReactNode, useEffect, useRef } from "react";
+import { Fragment, type ReactNode, useEffect, useRef } from "react";
 import bouquet from "../assets/round-3/bouquet.webp";
 import dayFriday from "../assets/round-3/day-friday.webp";
 import daySaturday from "../assets/round-3/day-saturday.webp";
@@ -14,6 +16,7 @@ import letter from "../assets/round-3/letter.webp";
 import lily from "../assets/round-3/lily.webp";
 import tagline from "../assets/round-3/tagline.webp";
 import faqFlowers from "../assets/round-4/faq-flowers.webp";
+import faqFlowersLime from "../assets/round-6/faq-flowers.webp";
 import { FaqAccordion } from "../canva/FaqAccordion.tsx";
 import { pageById } from "../content/pages.ts";
 import { heroPhoto } from "../content/photos.ts";
@@ -29,7 +32,7 @@ import {
   thingsToDo,
   travel,
 } from "../content/site.ts";
-import { pdfHotelNotes } from "../content/site-pdf.ts";
+import { pdfDelanoIntro, pdfHotelNotes } from "../content/site-pdf.ts";
 import { BookButton, useCurrentPage } from "../shared/chrome.tsx";
 import { usePageTitle } from "../shared/hooks.ts";
 import { photoUrl } from "../shared/photoFiles.ts";
@@ -89,12 +92,17 @@ function Event({ event }: { event: ScheduleEvent }) {
 }
 
 function ScheduleSection({ headingAs: Heading }: { headingAs: "h1" | "h2" }) {
+  const { scheduleSquiggle } = useEdition();
+
   return (
     <section className="v7-section">
       <Heading className="v7-heading">{schedule.title}</Heading>
-      <div className="v7-events">
-        {guestEvents.map((event) => (
-          <Event key={event.id} event={event} />
+      <div className={scheduleSquiggle ? "v7-events v14-events" : "v7-events"}>
+        {guestEvents.map((event, index) => (
+          <Fragment key={event.id}>
+            {scheduleSquiggle && index > 0 && <Squiggle />}
+            <Event event={event} />
+          </Fragment>
         ))}
       </div>
     </section>
@@ -106,7 +114,8 @@ export function Home() {
   const { photo: withUs } = useVariant();
   const edition = useEdition();
   const letterText = [home.letter.greeting, ...home.letter.paragraphs].join(" ");
-  // Until the picture is published the letter stands alone. Emma asked for no placeholders.
+  // Without the picture the letter stands alone. Emma asked for no placeholders, and
+  // from version 14 on there is no photo at all.
   const photo = withUs ? photoUrl(heroPhoto) : null;
 
   return (
@@ -125,7 +134,11 @@ export function Home() {
             <p className="v7-date">{couple.date}</p>
           </div>
         </div>
-        <Swaying src={bouquet} className="v7-hero__art v8-bloom" amount={0.7} seconds={8} />
+        {edition.bouquet === "still" ? (
+          <img className="v7-hero__art" src={bouquet} alt="" />
+        ) : (
+          <Swaying src={bouquet} className="v7-hero__art v8-bloom" amount={0.7} seconds={8} />
+        )}
       </section>
 
       {photo === null ? (
@@ -213,12 +226,18 @@ export function Travel() {
           {stay.hotels.map((hotel, index) => (
             <li key={hotel.id} className="v10-hotel">
               {index > 0 && <Squiggle className="v8-hotel__rule" />}
-              <p className="v10-hotel__intro">{hotel.intro}</p>
+              <p className="v10-hotel__intro">
+                {hotel.id === "home2-suites" && edition.delanoIntro === "pdf"
+                  ? pdfDelanoIntro
+                  : hotel.intro}
+              </p>
               <h3 className="v10-hotel__name">{hotel.name.join(" ")}</h3>
               <a className="v7-hotel__address" href={hotel.mapUrl} target="_blank" rel="noreferrer">
                 {hotel.address}
               </a>
-              <ul className="v10-hotel__notes">
+              <ul
+                className={edition.hotelBullets ? "v10-hotel__notes v15-notes" : "v10-hotel__notes"}
+              >
                 {(edition.hotels === "pdf" ? pdfHotelNotes[hotel.id] : hotel.notes).map((note) => (
                   <li key={note}>{note}</li>
                 ))}
@@ -267,9 +286,10 @@ function Split({ title, flowers, sways, seconds, className = "", children }: Spl
 
 export function Faq() {
   usePageTitle(pageById("faq").title);
+  const flowers = useEdition().faqLeaves === "lime" ? faqFlowersLime : faqFlowers;
 
   return (
-    <Split title={faq.title} flowers={faqFlowers} sways={0.68} seconds={7.5}>
+    <Split title={faq.title} flowers={flowers} sways={0.68} seconds={7.5}>
       <FaqAccordion items={faq.items} prefix="v7" divider={<Squiggle />} />
     </Split>
   );

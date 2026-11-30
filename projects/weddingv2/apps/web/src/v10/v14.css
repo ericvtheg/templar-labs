@@ -1,0 +1,34 @@
+/* Versions 14 and 15, on top of v10.css. */
+
+/* The pen starts sooner, and PenTagline makes every stroke faster. */
+.v10-written [data-quick] .v10-written__pen {
+  animation-delay: calc(0.35s + var(--at));
+}
+
+/* The squiggle between Friday and Saturday has the same space above and below it. */
+.v14-events {
+  gap: clamp(38px, 4.6vw, 62px);
+}
+
+/* Version 15: small bullet points under each hotel. The three lists are equally wide,
+   so their bullets line up down the page. The width fits all but the longest lines. */
+.v10-hotel__notes.v15-notes {
+  width: min(100%, 16.7em);
+  text-align: left;
+}
+
+.v15-notes > li {
+  position: relative;
+  padding-left: 0.95em;
+}
+
+.v15-notes > li::before {
+  position: absolute;
+  top: calc(0.775em - 2.5px);
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}

@@ -14,7 +14,9 @@ export type VersionId =
   | "v10"
   | "v11"
   | "v12"
-  | "v13";
+  | "v13"
+  | "v14"
+  | "v15";
 
 export type Page = {
   id: PageId;
@@ -46,14 +48,29 @@ export type Version = {
   name: string;
   blurb: string;
   /** 1 is the first exploration. 2 follows Emma's feedback on it. */
-  round: 1 | 2 | 3 | 4 | 5;
+  round: 1 | 2 | 3 | 4 | 5 | 6;
 };
 
 export const versions: readonly Version[] = [
   {
+    id: "v14",
+    number: "14",
+    name: "Newest",
+    blurb:
+      "13 with a still bouquet, quicker handwriting, lime leaves and a squiggle in the schedule.",
+    round: 6,
+  },
+  {
+    id: "v15",
+    number: "15",
+    name: "With bullet points",
+    blurb: "Exactly 14, with small bullet points under each hotel.",
+    round: 6,
+  },
+  {
     id: "v13",
     number: "13",
-    name: "Newest",
+    name: "Thin squiggle",
     blurb: "Exactly 12, with the squiggle from the first website in place of the brush strokes.",
     round: 5,
   },

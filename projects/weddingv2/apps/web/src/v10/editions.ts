@@ -1,0 +1,68 @@
+// Versions 10 and up are one design. Each is the version before it plus one round
+// of Emma's notes, so every round stays online and she can compare them.
+//
+// Once she has seen a version, its entry does not change (test/frozen.test.ts).
+
+export type Edition = {
+  /** The line the squiggles are drawn with. The flourish is the first website's. */
+  squiggle: "loops" | "brush" | "flourish";
+  /** The hotel descriptions: from her PDF, or from her note after it. */
+  hotels: "pdf" | "updated";
+  /** The line above the Home2 Suites: from her PDF, or from her note after it. */
+  delanoIntro: "pdf" | "updated";
+  /** More space between a hotel's address and its description. */
+  roomyHotels: boolean;
+  /** Small bullet points in front of each line of a hotel's description. */
+  hotelBullets: boolean;
+  /** "Meet us in Kansas?" is written with a pen, or wiped in word by word. */
+  tagline: "pen" | "wipe";
+  /** How many times faster than at first the pen writes it. */
+  penSpeed: number;
+  /** The bouquet on the homepage opens and sways, or does not move. */
+  bouquet: "swaying" | "still";
+  /** Where the flowers are on the FAQ and Things to Do. */
+  flowers: "beside" | "bottom";
+  /** The color of the leaves in the FAQ drawing. */
+  faqLeaves: "teal" | "lime";
+  /** The photos on Things to Do. */
+  thingPhotos: boolean;
+  /** A squiggle between Friday and Saturday in the schedule. */
+  scheduleSquiggle: boolean;
+};
+
+const pdf: Edition = {
+  squiggle: "loops",
+  hotels: "pdf",
+  delanoIntro: "pdf",
+  roomyHotels: false,
+  hotelBullets: false,
+  tagline: "wipe",
+  penSpeed: 1,
+  bouquet: "swaying",
+  flowers: "beside",
+  faqLeaves: "teal",
+  thingPhotos: true,
+  scheduleSquiggle: false,
+};
+const brush: Edition = { ...pdf, squiggle: "brush", hotels: "updated", roomyHotels: true };
+const handwritten: Edition = { ...brush, tagline: "pen", flowers: "bottom", thingPhotos: false };
+const flourish: Edition = { ...handwritten, squiggle: "flourish" };
+const still: Edition = {
+  ...flourish,
+  delanoIntro: "updated",
+  penSpeed: 2,
+  bouquet: "still",
+  faqLeaves: "lime",
+  scheduleSquiggle: true,
+};
+
+export const editions = {
+  v10: pdf,
+  v11: brush,
+  v12: handwritten,
+  v13: flourish,
+  v14: still,
+  v15: { ...still, hotelBullets: true },
+} as const satisfies Record<string, Edition>;
+
+export type EditionId = keyof typeof editions;

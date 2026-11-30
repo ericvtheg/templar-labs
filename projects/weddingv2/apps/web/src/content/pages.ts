@@ -22,7 +22,8 @@ export type VersionId =
   | "v18"
   | "v19"
   | "v20"
-  | "v21";
+  | "v21"
+  | "v22";
 
 export type Page = {
   id: PageId;
@@ -54,14 +55,21 @@ export type Version = {
   name: string;
   blurb: string;
   /** 1 is the first exploration. 2 follows Emma's feedback on it. */
-  round: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+  round: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 };
 
 export const versions: readonly Version[] = [
   {
+    id: "v22",
+    number: "22",
+    name: "Newest",
+    blurb: "Exactly 21, with Eric & Emma in the browser tab too.",
+    round: 10,
+  },
+  {
     id: "v21",
     number: "21",
-    name: "Newest",
+    name: "Eric & Emma",
     blurb: "20 with Eric first, Botanica’s address underlined, the RSVP question and round petals.",
     round: 9,
   },

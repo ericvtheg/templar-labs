@@ -47,6 +47,8 @@ export type Edition = {
   rsvpQuestion: boolean;
   /** How the petals of the flower beside the open FAQ question end. */
   petals: "toothed" | "round";
+  /** Whose name is first in the browser tab. */
+  tabNames: "emma-first" | "eric-first";
 };
 
 const pdf: Edition = {
@@ -69,6 +71,7 @@ const pdf: Edition = {
   addressLine: false,
   rsvpQuestion: false,
   petals: "toothed",
+  tabNames: "emma-first",
 };
 const brush: Edition = { ...pdf, squiggle: "brush", hotels: "updated", roomyHotels: true };
 const handwritten: Edition = { ...brush, tagline: "pen", flowers: "bottom", thingPhotos: false };
@@ -89,6 +92,14 @@ const linked: Edition = {
   grassNote: "dress-code-period",
 };
 const linkedCentered: Edition = { ...linked, hotelBullets: "centered" };
+const ericFirst: Edition = {
+  ...linkedCentered,
+  names: "eric-first",
+  hotelsIntro: "own-lines",
+  addressLine: true,
+  rsvpQuestion: true,
+  petals: "round",
+};
 
 export const editions = {
   v10: pdf,
@@ -102,14 +113,8 @@ export const editions = {
   v18: linked,
   v19: { ...linked, hotelBullets: "lined-up" },
   v20: linkedCentered,
-  v21: {
-    ...linkedCentered,
-    names: "eric-first",
-    hotelsIntro: "own-lines",
-    addressLine: true,
-    rsvpQuestion: true,
-    petals: "round",
-  },
+  v21: ericFirst,
+  v22: { ...ericFirst, tabNames: "eric-first" },
 } as const satisfies Record<string, Edition>;
 
 export type EditionId = keyof typeof editions;

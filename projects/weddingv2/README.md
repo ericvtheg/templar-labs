@@ -2,9 +2,9 @@
 
 A design exploration for Emma and Eric's wedding website (September 25, 2027, Wichita, Kansas). It covers the landing page and the information guide. It has no RSVP.
 
-Emma designed the site in Canva. The first round (versions 1 to 3) reinterpreted her design, and she did not want that. Versions 4 and 5 reproduce her Canva exactly and add only what she asked for. She liked version 4, then updated her Canva design. Versions 6 and 7 are that update: 6 is exactly what she laid out, and 7 is the same design with sizes and spacing tuned for computers and phones. Versions 8 and 9 add animation to version 7. Versions 10 to 21 are her PDF and each round of her notes on it.
+Emma designed the site in Canva. The first round (versions 1 to 3) reinterpreted her design, and she did not want that. Versions 4 and 5 reproduce her Canva exactly and add only what she asked for. She liked version 4, then updated her Canva design. Versions 6 and 7 are that update: 6 is exactly what she laid out, and 7 is the same design with sizes and spacing tuned for computers and phones. Versions 8 and 9 add animation to version 7. Versions 10 to 22 are her PDF and each round of her notes on it.
 
-**Each round of Emma's notes is a new version.** A version she has seen does not change. `test/frozen.test.ts` locks the files of versions 6 to 9 and what versions 10 to 20 have.
+**Each round of Emma's notes is a new version.** A version she has seen does not change. `test/frozen.test.ts` locks the files of versions 6 to 9 and what versions 10 to 21 have.
 
 Live at <https://weddingv2.ericventor.com>. The pages ask search engines not to index them.
 
@@ -14,11 +14,12 @@ Live at <https://weddingv2.ericventor.com>. The pages ask search engines not to 
 pnpm --filter weddingv2-web dev
 ```
 
-Open <http://127.0.0.1:5191>. The root page links to all twenty-one versions and to the first website.
+Open <http://127.0.0.1:5191>. The root page links to all twenty-two versions and to the first website.
 
 | Path | Version |
 | --- | --- |
-| `/v21` | **Newest.** Version 20, which Emma picked, with Eric's name first on the homepage, a line under Botanica's address, the group rate sentence on its own line, a question about the RSVP, and round petals on the FAQ flower |
+| `/v22` | **Newest.** Version 21 with Eric & Emma in the browser tab too |
+| `/v21` | **Eric & Emma.** Version 20, which Emma picked, with Eric's name first on the homepage, a line under Botanica's address, the group rate sentence on its own line, a question about the RSVP, and round petals on the FAQ flower |
 | `/v20` | **Links, centered bullets.** Version 18 with a small bullet point in front of each centered line under a hotel |
 | `/v19` | **Links, bullets in a line.** Version 18 with small bullet points under each hotel, one under the other |
 | `/v18` | **Booking links.** Version 17 with booking links for two hotels, the new hotel details, faster handwriting, and a period after the note about grass |
@@ -48,7 +49,7 @@ A push to `main` deploys it through the repo's Deploy workflow. A scoped release
 
 The first wedding website is its own project (`projects/emma-eric-wedding`), live at <https://emmaand.ericventor.com>.
 
-## Versions 10 to 21: Emma's PDF and her notes
+## Versions 10 to 22: Emma's PDF and her notes
 
 `src/v10/editions.ts` says what each version has. They share `src/v10`, which builds on version 8.
 
@@ -81,7 +82,8 @@ The first wedding website is its own project (`projects/emma-eric-wedding`), liv
 | Bullet points under each hotel | 19, 20 | Version 18 with the bullets of 15 and of 16. She picked 20 |
 | "To book a room with the group rate…" on its own line | 21 | It already was on a wide window. Now it is at every width |
 | A Google Maps link for Botanica's address that looks like one | 21 | It was a link already. It now has the line the hotel addresses have, on the homepage and the Schedule page |
-| Eric & Emma on the homepage | 21 | The large names. The browser tab still says "Emma & Eric" |
+| Eric & Emma on the homepage | 21 | The large names |
+| Eric & Emma in the browser tab | 22 | On every page. `index.html` has one title for all versions and still says "Emma & Eric": it shows until the page has loaded, and in link previews |
 | Make the petals of the FAQ flower round | 21 | `src/assets/round-9/cosmos.svg`. Only the tips of the petals change |
 | Add "How do I RSVP?" to the FAQ, after the weather | 21 | Her wording. Versions 18 to 20 keep their FAQ in `site-round-8.ts`. It promises guests an RSVP on this site, which is not built yet |
 
@@ -279,7 +281,7 @@ projects/weddingv2/
     src/v6/           v6: her third export, exactly
     src/v7/           v7: her third export, recommended layout
     src/v8/           v8 and v9: v7 with animation and her fourth export
-    src/v10/          v10 to v21: her PDF and each round of notes on it
+    src/v10/          v10 to v22: her PDF and each round of notes on it
     test/          content tests
     tools/         screenshot, audit and animation-frame tools
 ```

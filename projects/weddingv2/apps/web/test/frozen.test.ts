@@ -20,6 +20,7 @@ const locked = {
   "src/v10/v14.css": "71f5a5ae0702266c5ba6484d24a1dff32cc5f5afde842473a14d19db4d896909",
   "src/v10/squiggles.json": "2e580d5a4e1e7f2fd3a1a336538f332e26ead7fdf023fd53fcd7de49236a1841",
   "src/v10/tagline.json": "d68f2b3377cb011c5d2c8be8c879ff965c4bdfda5817b7b493b79ee2b5064a5b",
+  "src/v10/v21.css": "fb7400235ba4b9eed2dafae920c70857f1895d73fa2561a0d13f3167df35bd55",
   "src/v10/v18.css": "983e31255a9dbc304d1dfd5e6df88591de200ec14028e1f907094bab94bd1ed6",
   "src/v10/v10.css": "3526fb970a7de2cf2cafb8421f57d4e94df5d065e22cca71baeeb6b38d9e8de1",
   "src/v6/pages.tsx": "9bc27bbe87873123fb3b7477f22c425d6c8991c61347628465500cc69a26740d",
@@ -45,7 +46,7 @@ test("versions 6 to 9 read their own wording, not the newest", () => {
   }
 });
 
-test("what versions 10 to 20 have does not change", () => {
+test("what versions 10 to 21 have does not change", () => {
   const v10 = {
     squiggle: "loops",
     hotels: "pdf",
@@ -66,6 +67,7 @@ test("what versions 10 to 20 have does not change", () => {
     addressLine: false,
     rsvpQuestion: false,
     petals: "toothed",
+    tabNames: "emma-first",
   };
   const v11 = { ...v10, squiggle: "brush", hotels: "updated", roomyHotels: true };
   const v12 = { ...v11, tagline: "pen", flowers: "bottom", thingPhotos: false };
@@ -84,10 +86,18 @@ test("what versions 10 to 20 have does not change", () => {
   const v18 = { ...v17, hotels: "linked", penSpeed: 4, grassNote: "dress-code-period" };
   const v19 = { ...v18, hotelBullets: "lined-up" };
   const v20 = { ...v18, hotelBullets: "centered" };
+  const v21 = {
+    ...v20,
+    names: "eric-first",
+    hotelsIntro: "own-lines",
+    addressLine: true,
+    rsvpQuestion: true,
+    petals: "round",
+  };
   const { v10: ten, v11: eleven, v12: twelve, v13: thirteen, ...later } = editions;
   assert.deepEqual([ten, eleven, twelve, thirteen], [v10, v11, v12, v13]);
   assert.deepEqual([later.v14, later.v15, later.v16, later.v17], [v14, v15, v16, v17]);
-  assert.deepEqual([later.v18, later.v19, later.v20], [v18, v19, v20]);
+  assert.deepEqual([later.v18, later.v19, later.v20, later.v21], [v18, v19, v20, v21]);
 });
 
 test("versions 10 and up read the PDF's wording, and version 10 its hotel descriptions", () => {

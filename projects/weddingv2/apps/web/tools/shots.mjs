@@ -26,7 +26,7 @@ const sizes = {
   laptop: { width: 1366, height: 768 },
   mobile: { width: 390, height: 844 },
 };
-const versions = Array.from({ length: 21 }, (_, index) => `v${index + 1}`);
+const versions = Array.from({ length: 22 }, (_, index) => `v${index + 1}`);
 const isFrom = (first, target) =>
   versions.indexOf(target.name.split("-")[0]) >= versions.indexOf(first);
 const slugs = {

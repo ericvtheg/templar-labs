@@ -1,7 +1,7 @@
 // Versions 10 and up: Emma's PDF, then each round of her notes on it. editions.ts
 // says what each version has. They start from version 8, which stays as it was.
 // The layout styles are v7's and v8's. v10.css adds the rest of versions 10 to 13,
-// v14.css that of 14 to 17, v18.css that of 18 to 20, and v21.css what came after.
+// v14.css that of 14 to 17, v18.css that of 18 to 20, and v21.css that of 21 and 22.
 
 import "../v7/v7.css";
 import "../v8/v8.css";
@@ -20,7 +20,7 @@ import tagline from "../assets/round-3/tagline.webp";
 import faqFlowers from "../assets/round-4/faq-flowers.webp";
 import faqFlowersLime from "../assets/round-6/faq-flowers.webp";
 import { FaqAccordion } from "../canva/FaqAccordion.tsx";
-import { pageById } from "../content/pages.ts";
+import { type PageId, pageById } from "../content/pages.ts";
 import { heroPhoto } from "../content/photos.ts";
 import {
   type Activity,
@@ -61,6 +61,14 @@ function Handwriting({ src, text, className }: { src: string; text: string; clas
       <span className="sr-only">{text}</span>
     </p>
   );
+}
+
+/** Names the browser tab after the page, and the couple in the version's order. */
+function useTabTitle(page: PageId): void {
+  const { tabNames } = useEdition();
+  const names =
+    tabNames === "eric-first" ? [couple.second, couple.first] : [couple.first, couple.second];
+  usePageTitle(pageById(page).title, names.join(" & "));
 }
 
 /* ---------- Home ---------- */
@@ -121,7 +129,7 @@ function ScheduleSection({ headingAs: Heading }: { headingAs: "h1" | "h2" }) {
 }
 
 export function Home() {
-  usePageTitle(pageById("home").title);
+  useTabTitle("home");
   const { photo: withUs } = useVariant();
   const edition = useEdition();
   const letterText = [home.letter.greeting, ...home.letter.paragraphs].join(" ");
@@ -173,7 +181,7 @@ export function Home() {
 }
 
 export function Schedule() {
-  usePageTitle(pageById("schedule").title);
+  useTabTitle("schedule");
 
   return (
     <div className="v7-page">
@@ -194,7 +202,7 @@ export function Travel() {
   const { page } = useCurrentPage();
   const stayRef = useRef<HTMLElement>(null);
   const edition = useEdition();
-  usePageTitle(pageById(page === "stay" ? "stay" : "travel").title);
+  useTabTitle(page === "stay" ? "stay" : "travel");
   const [flight, around] = travel.sections;
   const hotels = edition.hotels === "linked" ? stay.hotels : round7Hotels;
 
@@ -322,7 +330,7 @@ function Split({ title, flowers, sways, seconds, className = "", children }: Spl
 }
 
 export function Faq() {
-  usePageTitle(pageById("faq").title);
+  useTabTitle("faq");
   const { faqLeaves, grassNote, rsvpQuestion, petals } = useEdition();
   const flowers = faqLeaves === "lime" ? faqFlowersLime : faqFlowers;
   const items = rsvpQuestion ? faq.items : earlierFaqItems[grassNote];
@@ -360,7 +368,7 @@ function Thing({ activity, withPhoto }: { activity: Activity; withPhoto: boolean
 }
 
 export function ThingsToDo() {
-  usePageTitle(pageById("things-to-do").title);
+  useTabTitle("things-to-do");
   const { thingPhotos, flowers } = useEdition();
 
   return (

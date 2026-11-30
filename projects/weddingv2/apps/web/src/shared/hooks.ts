@@ -3,12 +3,11 @@ import { useLocation } from "react-router";
 
 const siteName = "Emma & Eric";
 
-/** Sets the browser tab title for the current page. */
-export function usePageTitle(title: string): void {
+/** Sets the browser tab title for the current page, with the names as the version has them. */
+export function usePageTitle(title: string, names: string = siteName): void {
   useEffect(() => {
-    document.title =
-      title === siteName ? `${siteName} · September 25, 2027` : `${title} · ${siteName}`;
-  }, [title]);
+    document.title = title === siteName ? `${names} · September 25, 2027` : `${title} · ${names}`;
+  }, [title, names]);
 }
 
 /** Tracks a CSS media query. */

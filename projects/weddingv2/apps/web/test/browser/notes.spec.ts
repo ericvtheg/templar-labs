@@ -1,4 +1,4 @@
-// Emma's notes on version 13, which are versions 14 to 16, and the ones after, 17 to 21.
+// Emma's notes on version 13, which are versions 14 to 16, and the ones after, 17 to 22.
 
 import { expect, type Page, test } from "@playwright/test";
 
@@ -23,7 +23,7 @@ const written = async (page: Page, version: string) => {
     );
 };
 
-test("13 is written in 5.5 seconds, 14 to 17 in half of that, and 18 to 21 in half again", async ({
+test("13 is written in 5.5 seconds, 14 to 17 in half of that, and 18 to 22 in half again", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -31,12 +31,12 @@ test("13 is written in 5.5 seconds, 14 to 17 in half of that, and 18 to 21 in ha
   for (const version of ["v14", "v15", "v16", "v17"]) {
     expect(await written(page, version)).toBeCloseTo(2725, -1);
   }
-  for (const version of ["v18", "v19", "v20", "v21"]) {
+  for (const version of ["v18", "v19", "v20", "v21", "v22"]) {
     expect(await written(page, version)).toBeCloseTo(1362.5, -1);
   }
 });
 
-for (const version of ["v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21"]) {
+for (const version of ["v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21", "v22"]) {
   test(`${version}: the flowers on the homepage do not move`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await open(page, `/${version}`);
@@ -50,7 +50,7 @@ for (const version of ["v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21"]) 
       const art = page.locator(".v10-ground__art");
       await expect(art).toBeVisible();
       const moving = await art.evaluate((el) => el.getAnimations({ subtree: true }).length);
-      if (["v17", "v18", "v19", "v20", "v21"].includes(version)) {
+      if (["v17", "v18", "v19", "v20", "v21", "v22"].includes(version)) {
         expect(moving).toBe(0);
         await expect(page.locator(".v8-sway__moving, .v8-grow")).toHaveCount(0);
       } else {
@@ -121,6 +121,7 @@ for (const [version, without] of [
   ["v16", "v14"],
   ["v20", "v18"],
   ["v21", "v18"],
+  ["v22", "v18"],
 ] as const) {
   test(`${version}: the lines under each hotel break as in ${without}, with a bullet in front`, async ({
     page,
@@ -290,4 +291,46 @@ test("21: the flower beside the open question has round petals, where 20's has t
   expect(after.image).not.toBe(before.image);
   expect(after.image).toMatch(/^url\(/);
   expect([after.size, after.box]).toEqual([before.size, before.box]);
+});
+
+const tabs = {
+  "": "Emma & Eric · September 25, 2027",
+  schedule: "The Schedule · Emma & Eric",
+  travel: "Travel · Emma & Eric",
+  stay: "Where to Stay · Emma & Eric",
+  faq: "Frequently Asked Questions · Emma & Eric",
+  "things-to-do": "Things to Do · Emma & Eric",
+};
+
+for (const [route, title] of Object.entries(tabs)) {
+  test(`22/${route}: the browser tab says Eric & Emma, and 21's still says Emma & Eric`, async ({
+    page,
+  }) => {
+    await open(page, `/v21/${route}`);
+    await expect(page).toHaveTitle(title);
+    await open(page, `/v22/${route}`);
+    await expect(page).toHaveTitle(title.replace("Emma & Eric", "Eric & Emma"));
+  });
+}
+
+test("22: the browser tab follows the menu and the version switcher", async ({
+  page,
+}, testInfo) => {
+  await open(page, "/v22");
+  if (testInfo.project.name === "mobile") {
+    await page.getByRole("button", { name: "Menu", exact: true }).click();
+  }
+  await page.getByRole("link", { name: "Travel", exact: true }).click();
+  await expect(page).toHaveTitle("Travel · Eric & Emma");
+  // The same page component is on screen in both versions, so only the names change.
+  const to = async (version: string) => {
+    await page.evaluate((path) => {
+      window.history.pushState({}, "", path);
+      window.dispatchEvent(new PopStateEvent("popstate", { state: {} }));
+    }, `/${version}/travel`);
+  };
+  await to("v21");
+  await expect(page).toHaveTitle("Travel · Emma & Eric");
+  await to("v22");
+  await expect(page).toHaveTitle("Travel · Eric & Emma");
 });

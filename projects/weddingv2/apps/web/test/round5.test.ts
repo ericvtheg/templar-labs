@@ -1,4 +1,4 @@
-// The four-page Save the Dates PDF updates only the animated versions (v8/v9).
+// The four-page Save the Dates PDF, and Emma's notes on it, are versions 10 to 13.
 // These are transcriptions, not fixtures that require publishing the private PDF.
 
 import assert from "node:assert/strict";
@@ -253,14 +253,6 @@ test("PDF page 4: the activities and full food list retain Emma's wording", () =
       places: ["Lotte", "The Belmont", "Prost", "Public at the Brickyard"],
     },
   ]);
-});
-
-test("v8/v9 render the Hotels heading and each intro from the current content", () => {
-  const pages = source("src/v8/pages.tsx");
-  assert.match(pages, /from "\.\.\/content\/site\.ts"/);
-  assert.match(pages, /<h2 className="v7-heading">\{stay\.title\}<\/h2>/);
-  assert.match(pages, /<p className="v8-hotel__intro">\{hotel\.intro\}<\/p>/);
-  assert.match(pages, /<h3 className="v8-hotel__name">[\s\S]*?hotel\.name\.map[\s\S]*?<\/h3>/);
 });
 
 test("v6/v7 read a byte-for-byte frozen copy of their original content exports", () => {

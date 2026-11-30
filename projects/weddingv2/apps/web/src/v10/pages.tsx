@@ -1,0 +1,321 @@
+// Versions 10 to 13: Emma's PDF, then each round of her notes on it. edition.ts
+// says what each version has. They start from version 8, which stays as it was.
+// The layout styles are v7's and v8's. v10.css adds the rest.
+
+import "../v7/v7.css";
+import "../v8/v8.css";
+import "./v10.css";
+
+import { type ReactNode, useEffect, useRef } from "react";
+import bouquet from "../assets/round-3/bouquet.webp";
+import dayFriday from "../assets/round-3/day-friday.webp";
+import daySaturday from "../assets/round-3/day-saturday.webp";
+import letter from "../assets/round-3/letter.webp";
+import lily from "../assets/round-3/lily.webp";
+import tagline from "../assets/round-3/tagline.webp";
+import faqFlowers from "../assets/round-4/faq-flowers.webp";
+import { FaqAccordion } from "../canva/FaqAccordion.tsx";
+import { pageById } from "../content/pages.ts";
+import { heroPhoto } from "../content/photos.ts";
+import {
+  type Activity,
+  couple,
+  faq,
+  guestEvents,
+  home,
+  type ScheduleEvent,
+  schedule,
+  stay,
+  thingsToDo,
+  travel,
+} from "../content/site.ts";
+import { pdfHotelNotes } from "../content/site-pdf.ts";
+import { BookButton, useCurrentPage } from "../shared/chrome.tsx";
+import { usePageTitle } from "../shared/hooks.ts";
+import { photoUrl } from "../shared/photoFiles.ts";
+import { useVariant } from "../v4/V4Layout.tsx";
+import { Swaying, Written } from "../v8/motion.tsx";
+import { activityPhoto } from "../v8/photos.ts";
+import { useEdition } from "./edition.ts";
+import { PenTagline, Squiggle } from "./motion.tsx";
+
+/** Emma's handwritten day lines, by event. */
+const dayLettering: Record<string, string> = {
+  "welcome-party": dayFriday,
+  wedding: daySaturday,
+};
+
+/** One of Emma's handwritten phrases. The words stay in the page for screen readers. */
+function Handwriting({ src, text, className }: { src: string; text: string; className: string }) {
+  return (
+    <p className={className}>
+      <img src={src} alt="" />
+      <span className="sr-only">{text}</span>
+    </p>
+  );
+}
+
+/* ---------- Home ---------- */
+
+function Event({ event }: { event: ScheduleEvent }) {
+  const day = dayLettering[event.id];
+
+  return (
+    <article className="v7-event">
+      {day ? (
+        <Handwriting src={day} text={event.day} className="v7-day" />
+      ) : (
+        <p className="v7-event__line">{event.day}</p>
+      )}
+      <h3 className="v7-event__line">{event.name}</h3>
+      {event.time && <p className="v7-event__line">{event.time}</p>}
+      {event.notes.map((note) => (
+        <p key={note} className="v7-event__note">
+          {note}
+        </p>
+      ))}
+      {event.details && <p className="v7-event__details">{event.details}</p>}
+      {event.venueAnnounced && (
+        <p className="v7-event__venue">
+          <span className="v7-event__line">{event.venue.name}</span>
+          <a className="v7-event__line" href={event.venue.mapUrl} target="_blank" rel="noreferrer">
+            {event.venue.address}
+          </a>
+          {event.venueNote && <span className="v7-event__note">{event.venueNote}</span>}
+        </p>
+      )}
+    </article>
+  );
+}
+
+function ScheduleSection({ headingAs: Heading }: { headingAs: "h1" | "h2" }) {
+  return (
+    <section className="v7-section">
+      <Heading className="v7-heading">{schedule.title}</Heading>
+      <div className="v7-events">
+        {guestEvents.map((event) => (
+          <Event key={event.id} event={event} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function Home() {
+  usePageTitle(pageById("home").title);
+  const { photo: withUs } = useVariant();
+  const edition = useEdition();
+  const letterText = [home.letter.greeting, ...home.letter.paragraphs].join(" ");
+  // Until the picture is published the letter stands alone. Emma asked for no placeholders.
+  const photo = withUs ? photoUrl(heroPhoto) : null;
+
+  return (
+    <div className="v7-page">
+      <section className="v7-hero">
+        <div className="v7-hero__text">
+          <h1 className="v7-names">
+            <span>{couple.first}</span> <span>&amp;</span> <span>{couple.second}</span>
+          </h1>
+          <div>
+            {edition.tagline === "pen" ? (
+              <PenTagline text={home.tagline} className="v7-tagline" />
+            ) : (
+              <Written src={tagline} text={home.tagline} className="v7-tagline" />
+            )}
+            <p className="v7-date">{couple.date}</p>
+          </div>
+        </div>
+        <Swaying src={bouquet} className="v7-hero__art v8-bloom" amount={0.7} seconds={8} />
+      </section>
+
+      {photo === null ? (
+        <section className="v7-letter v8-letter--alone">
+          <Handwriting src={letter} text={letterText} className="v7-letter__text" />
+        </section>
+      ) : (
+        <section className="v7-letter">
+          <figure className="v7-photo">
+            <img src={photo} alt={heroPhoto.alt} style={{ objectPosition: heroPhoto.focal }} />
+          </figure>
+          <Handwriting src={letter} text={letterText} className="v7-letter__text" />
+        </section>
+      )}
+
+      <ScheduleSection headingAs="h2" />
+    </div>
+  );
+}
+
+export function Schedule() {
+  usePageTitle(pageById("schedule").title);
+
+  return (
+    <div className="v7-page">
+      <ScheduleSection headingAs="h1" />
+    </div>
+  );
+}
+
+/* ---------- Travel ---------- */
+
+export function Travel() {
+  const { page } = useCurrentPage();
+  const stayRef = useRef<HTMLElement>(null);
+  const edition = useEdition();
+  usePageTitle(pageById(page === "stay" ? "stay" : "travel").title);
+  const [flight, around] = travel.sections;
+
+  // /stay is the hotels half of this page.
+  useEffect(() => {
+    if (page === "stay") {
+      stayRef.current?.scrollIntoView({ block: "start" });
+    }
+  }, [page]);
+
+  return (
+    <div className="v7-page">
+      <section className="v7-section">
+        <h1 className="v7-heading">{travel.title}</h1>
+        <div className="v7-columns v8-columns">
+          {flight && (
+            <section className="v7-column">
+              <h2 className="v7-label">{flight.label}</h2>
+              {flight.paragraphs.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
+            </section>
+          )}
+          {/* Upright between the columns on a wide screen, level between them on a phone. */}
+          <Squiggle vertical className="v8-columns__upright" />
+          <Squiggle className="v8-columns__level" />
+          {around && (
+            <section className="v7-column">
+              <h2 className="v7-label">{around.label}</h2>
+              {around.paragraphs.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
+            </section>
+          )}
+        </div>
+      </section>
+
+      {/* The line Emma asked for, between Getting around and the hotels. */}
+      <Squiggle className="v8-divider" />
+
+      <section ref={stayRef} className="v7-section v7-stay v8-stay">
+        <h2 className="v7-heading">{stay.title}</h2>
+        <p className="v7-stay__intro">
+          {stay.intro.map((line) => (
+            <span key={line}>{line} </span>
+          ))}
+        </p>
+        <ul className="v10-hotels" data-roomy={edition.roomyHotels ? "true" : undefined}>
+          {stay.hotels.map((hotel, index) => (
+            <li key={hotel.id} className="v10-hotel">
+              {index > 0 && <Squiggle className="v8-hotel__rule" />}
+              <p className="v10-hotel__intro">{hotel.intro}</p>
+              <h3 className="v10-hotel__name">{hotel.name.join(" ")}</h3>
+              <a className="v7-hotel__address" href={hotel.mapUrl} target="_blank" rel="noreferrer">
+                {hotel.address}
+              </a>
+              <ul className="v10-hotel__notes">
+                {(edition.hotels === "pdf" ? pdfHotelNotes[hotel.id] : hotel.notes).map((note) => (
+                  <li key={note}>{note}</li>
+                ))}
+              </ul>
+              <div className="v7-hotel__book">
+                <BookButton hotel={hotel} label="Book" className="v10-button" />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}
+
+/* ---------- FAQ and Things to Do ---------- */
+
+type SplitProps = {
+  title: string;
+  flowers: string;
+  /** How much of the drawing sways. See Swaying. */
+  sways: number;
+  seconds: number;
+  className?: string;
+  children: ReactNode;
+};
+
+/**
+ * A heading and a list, with one of Emma's flower drawings: beside the list, or
+ * growing from the bottom left corner of the page.
+ */
+function Split({ title, flowers, sways, seconds, className = "", children }: SplitProps) {
+  const atBottom = useEdition().flowers === "bottom";
+  const place = atBottom ? "v10-ground__art" : "v7-split__art";
+
+  return (
+    <div className={atBottom ? "v7-page v10-ground" : "v7-page"}>
+      <section className={`v7-section v7-split ${className}`}>
+        <h1 className="v7-heading">{title}</h1>
+        <Swaying src={flowers} className={`${place} v8-grow`} sways={sways} seconds={seconds} />
+        <div className="v7-split__list">{children}</div>
+      </section>
+    </div>
+  );
+}
+
+export function Faq() {
+  usePageTitle(pageById("faq").title);
+
+  return (
+    <Split title={faq.title} flowers={faqFlowers} sways={0.68} seconds={7.5}>
+      <FaqAccordion items={faq.items} prefix="v7" divider={<Squiggle />} />
+    </Split>
+  );
+}
+
+function Thing({ activity, withPhoto }: { activity: Activity; withPhoto: boolean }) {
+  const photo = withPhoto && !activity.photo.ofUs ? activityPhoto(activity) : null;
+
+  return (
+    <section className={withPhoto ? "v8-thing" : "v8-thing v10-thing--text"}>
+      <div className="v8-thing__text">
+        <h2>{activity.title}</h2>
+        <p>{activity.text}</p>
+      </div>
+      <Squiggle />
+      {photo !== null && (
+        <figure className="v8-thing__photo">
+          <img src={photo} alt={activity.photo.alt} loading="lazy" />
+        </figure>
+      )}
+    </section>
+  );
+}
+
+export function ThingsToDo() {
+  usePageTitle(pageById("things-to-do").title);
+  const { thingPhotos, flowers } = useEdition();
+
+  return (
+    <Split
+      title={thingsToDo.title}
+      flowers={lily}
+      sways={0.74}
+      seconds={6.5}
+      className={flowers === "beside" ? "v8-things" : ""}
+    >
+      {thingsToDo.activities.map((activity) => (
+        <Thing key={activity.id} activity={activity} withPhoto={thingPhotos} />
+      ))}
+      <ul className="v7-food">
+        {thingsToDo.food.map((group) => (
+          <li key={group.id}>
+            {group.label}: {group.places.join(", ")}
+          </li>
+        ))}
+      </ul>
+    </Split>
+  );
+}

@@ -2,7 +2,9 @@
 
 A design exploration for Emma and Eric's wedding website (September 25, 2027, Wichita, Kansas). It covers the landing page and the information guide. It has no RSVP.
 
-Emma designed the site in Canva. The first round (versions 1 to 3) reinterpreted her design, and she did not want that. Versions 4 and 5 reproduce her Canva exactly and add only what she asked for. She liked version 4, then updated her Canva design. Versions 6 and 7 are that update: 6 is exactly what she laid out, and 7 is the same design with sizes and spacing tuned for computers and phones. Versions 8 and 9 add animation and her newest changes to version 7.
+Emma designed the site in Canva. The first round (versions 1 to 3) reinterpreted her design, and she did not want that. Versions 4 and 5 reproduce her Canva exactly and add only what she asked for. She liked version 4, then updated her Canva design. Versions 6 and 7 are that update: 6 is exactly what she laid out, and 7 is the same design with sizes and spacing tuned for computers and phones. Versions 8 and 9 add animation to version 7. Versions 10 to 13 are her PDF and each round of her notes on it.
+
+**Each round of Emma's notes is a new version.** A version she has seen does not change. `test/frozen.test.ts` locks the files of versions 6 to 9.
 
 Live at <https://weddingv2.ericventor.com>. The pages ask search engines not to index them.
 
@@ -12,10 +14,14 @@ Live at <https://weddingv2.ericventor.com>. The pages ask search engines not to 
 pnpm --filter weddingv2-web dev
 ```
 
-Open <http://127.0.0.1:5191>. The root page links to all nine versions.
+Open <http://127.0.0.1:5191>. The root page links to all thirteen versions and to the first website.
 
 | Path | Version |
 | --- | --- |
+| `/v13` | **Newest.** Version 12 with the squiggle from the first website |
+| `/v12` | **Handwritten.** Version 11 with a handwritten tagline, flowers at the bottom, and no photos on Things to Do |
+| `/v11` | **Brush strokes.** Version 10 with her brush squiggle, her new hotel descriptions, and more space above them |
+| `/v10` | **Emma's PDF.** Version 8 with everything in her PDF, and looping squiggles that draw once and stay still |
 | `/v8` | **Animated, no photos of you.** Version 7 with squiggly lines, swaying flowers, a tagline that writes itself, and photos of places |
 | `/v9` | **Animated, with your photos.** The same, with the homepage photo and the one at Cowtown |
 | `/v6` | **Exactly Emma's update.** Her third Canva export, panel for panel: new wording, her photo, the serif names |
@@ -32,25 +38,40 @@ Every page has its own URL in every version: `schedule`, `travel`, `stay`, `thin
 
 A push to `main` deploys it through the repo's Deploy workflow. A scoped release is also available with `gh workflow run deploy.yml --ref main -f project=weddingv2 -f refresh_sources=false`: it runs wedding-specific checks and desktop/mobile browser acceptance, deploys only this static site, and does not run database migrations or upload another app's assets. `alchemy.run.ts` publishes the built site to Cloudflare as static assets, with a fallback to the app shell so deep links work. To take it down, run `pnpm --filter weddingv2 run destroy` with the `templar-labs` Alchemy profile. (The Destroy project workflow in GitHub only lists some projects, and this is not one of them.)
 
-## Versions 8 and 9: current information and animation
+The first wedding website is its own project (`projects/emma-eric-wedding`), live at <https://emmaand.ericventor.com>.
 
-The latest supplied **Wedding Website Save the Dates (1).pdf** updates these two versions only:
+## Versions 10 to 13: Emma's PDF and her notes
 
-- Revised welcome-party wording; no wedding time, arrival deadline or parking note is published in the new PDF, so those older details are no longer shown.
-- Revised rideshare advice and three vertically stacked hotel recommendations: Ambassador, Hotel At Old Town, and Home2 Suites by Hilton Wichita Downtown Delano. Introductions and addresses follow the PDF; the descriptions use Eric's subsequent exact wording, including Ambassador's Marriott Bonvoy Autograph Collection affiliation and Hotel At Old Town's nightlife and independent-hotel details.
-- Dress code first in the FAQ, the new open-bar answer, updated rental-car guidance and “Our matron of honor” wording.
-- Shallow, brush-painted SVG waves inspired by Emma's latest reference: broader varying thickness, tapered ends and no loops, in the site's coral. Each reveals **once** on first entry, then remains still, including after scrolling away and back. Reduced-motion preference shows the complete static wave immediately. The existing flower and tagline behavior is unchanged.
-- Hotel details have 28–40px of breathing room below each address, responsive from phone to desktop.
+`src/v10/edition.ts` says what each version has. They share `src/v10`, which builds on version 8.
 
-All four PDF pages and its link annotations were checked. It contains no booking URLs, so booking links stay explicitly “coming soon”; no URLs or event details are inferred. The PDF and personal photos are not added to the public repository. Versions 6 and 7 retain their previous text in `src/content/site-round-3.ts`; versions 1 to 5 remain unchanged.
+| Her note | Since | What it does |
+| --- | --- | --- |
+| Update the website with the information in this PDF | 10 | All four pages of **Wedding Website Save the Dates (1).pdf**: wording, the stacked hotels with their introductions, the solid "Book" buttons, and the new FAQ order. Her PDF has no time for the wedding, so none is shown |
+| I don't want the squiggles to keep moving once they are drawn | 10 | They draw once. After that nothing in them can move: no animation and no mask is left |
+| I would like the squiggles to look like these (loops) | 10 | The thin looping line, drawn as one pen stroke. The thick blue one in the same picture is a watermarked Canva Pro element, so it is not used |
+| Maybe a squiggly like this? (brush) | 11 | Traced from her picture. It is never stretched |
+| More space between the hotel addresses and the bullets | 11 | 32 to 46 pixels |
+| Update the hotel descriptions | 11 | Her wording exactly. Version 10 keeps the PDF's (`site-pdf.ts`) |
+| Make the hotel introductions one line | 10 | One line at every width, down to 320 pixels |
+| Reveal "Meet us in Kansas?" more like it is being written | 12 | A pen writes it, letter by letter, in the order a hand would. The letters are the outlines of her font, from the PDF |
+| These flowers at the bottom of the respective pages | 12 | They grow out of the bottom left corner of the FAQ and Things to Do |
+| Take the photos away from Things to Do | 12 | Done |
+| I like this squiggle (from the first website) | 13 | That site's own line, at its weight and in its pink |
 
-### Earlier round-four changes
+Things to know:
+
+- **The homepage photo.** It is in her PDF. It shows as soon as the file is published (see "Add the photos"). Until then the letter stands alone, because she asked for no placeholders.
+- **Flower colors.** Her PDF shows the FAQ drawing with lime leaves. The picture she sent with "want these flower photos" has teal leaves, so the site uses teal.
+- **Booking links.** None of the PDF pages has one, so each button says the link is coming soon.
+- `tools/round5.py` makes the lettering and the squiggles. The PDF and pictures it reads are private and not in the repository.
+
+## Versions 8 and 9: animation
 
 Emma's notes after versions 6 and 7, and her fourth export (`reference/round-4`), are in both:
 
 | Her note | What versions 8 and 9 do |
 | --- | --- |
-| Make any of the straight lines an animated squiggly line | Every rule uses `Squiggle` in `src/v8/motion.tsx`. Per her latest reference, it reveals a broad painted wave once and stops, rather than looping curls or drifting |
+| Make any of the straight lines an animated squiggly line | Every rule uses `Squiggle` in `src/v8/motion.tsx`. It draws itself when it scrolls into view, then drifts slowly |
 | Animate the flowers | The bouquet opens when the page loads. All three drawings then sway a few pixels, as if in a breeze. A planter box or log at the bottom of a drawing stays still |
 | Or animate and write "Meet us in Kansas?" | It writes itself, word by word, when the homepage opens |
 | A line after Getting around, before the hotels | Added, as a squiggle |
@@ -82,7 +103,7 @@ Her third export is in `reference/round-3`. What changed from round two, and is 
 - On a phone, the Menu button stays pinned to the top-right corner while the page scrolls (`pinnedMenu` in `src/App.tsx`)
 - The flower beside the open FAQ question is a cosmos (`src/assets/round-3/cosmos.svg`)
 
-Their words are frozen in `src/content/site-round-3.ts`. Versions 1 to 5 keep the text they were designed around, in `site-round-2.ts`. Versions 8 and 9 use the latest `site.ts`.
+Their words, and those of versions 8 and 9, are frozen in `src/content/site-round-3.ts`. Versions 1 to 5 keep the text they were designed around, in `site-round-2.ts`. Versions 10 and up use the latest `site.ts`.
 
 **What version 7 changes from version 6**
 
@@ -126,11 +147,11 @@ Text is also back in her coral everywhere. See Colors below.
 | Flight and Getting around (round three) | Instrument Serif | Sure |
 | Date, headings, schedule, lists | Instrument Serif | Sure |
 | Travel paragraphs | Libre Caslon Text | Fairly sure. All four of her paragraphs fit it at one size, to within a quarter of a pixel |
-| Handwriting ("Meet us in Kansas?", the letter, the day lines, "If you're in town...") | Not found | It is not a Google font. These five phrases are images of her own lettering, so they are exact, but changing their words means a new export from Canva |
+| Handwriting ("Meet us in Kansas?", the letter, the day lines, "If you're in town...") | Biro Script Plus | Sure. Her PDF embeds it. It is a commercial font, so the site does not load it. These five phrases are images of her own lettering, so they are exact, but changing their words means a new export from Canva |
 
 The first round used Montserrat, Lustria and Nothing You Could Do for three of these. That is the font change Emma noticed.
 
-**To make the handwriting editable:** ask Emma for the font's name in Canva, or for a PNG of each phrase with a transparent background.
+**To make the handwriting editable:** buy a web license for Biro Script Plus, or ask Emma for a PNG of each phrase with a transparent background.
 
 ## Change the content
 
@@ -138,8 +159,9 @@ Content lives in `apps/web/src/content/`. Historical versions keep their own sna
 
 | File | What it holds |
 | --- | --- |
-| `site.ts` | Current v8/v9 names, date, letter, events, travel, hotels, things to do and FAQ |
-| `site-round-3.ts` | Frozen text for v6/v7 |
+| `site.ts` | Current (v10 and up) names, date, letter, events, travel, hotels, things to do and FAQ |
+| `site-pdf.ts` | The PDF's hotel descriptions, for v10 |
+| `site-round-3.ts` | Frozen text for v6 to v9 |
 | `site-round-2.ts` | Frozen text for v1–v5 |
 | `photos.ts` | The photo slots. This is the one file to edit when the engagement photos arrive |
 | `pages.ts` | Page slugs, nav labels and the version list |
@@ -225,6 +247,7 @@ projects/weddingv2/
     src/v6/           v6: her third export, exactly
     src/v7/           v7: her third export, recommended layout
     src/v8/           v8 and v9: v7 with animation and her fourth export
+    src/v10/          v10 to v13: her PDF and each round of notes on it
     test/          content tests
     tools/         screenshot, audit and animation-frame tools
 ```

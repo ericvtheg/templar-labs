@@ -1,7 +1,7 @@
 import "./index.css";
 
 import { Link } from "react-router";
-import { type Version, type VersionId, versions } from "../content/pages.ts";
+import { firstSite, type Version, type VersionId, versions } from "../content/pages.ts";
 import { couple } from "../content/site.ts";
 import { art } from "../shared/art.ts";
 import { usePageTitle } from "../shared/hooks.ts";
@@ -16,9 +16,14 @@ const stems: Record<VersionId, string> = {
   v7: art.growLily,
   v8: art.stemCosmos,
   v9: art.growCosmos,
+  v10: art.stemSprig,
+  v11: art.stemBuds,
+  v12: art.growLily,
+  v13: art.stemLily,
 };
 
 const rounds = [
+  { round: 5, label: "Emma’s PDF and notes" },
   { round: 4, label: "With animation" },
   { round: 3, label: "Emma’s updated design" },
   { round: 2, label: "After Emma’s notes" },
@@ -68,6 +73,22 @@ export function IndexPage() {
           </ul>
         </section>
       ))}
+
+      <section className="index__round">
+        <h2 className="index__eyebrow">Where it started</h2>
+        <ul className="index__versions">
+          <li>
+            <a href={firstSite.url} className="index__card">
+              <img className="index__stem" src={art.stemSunflower} alt="" />
+              <span className="index__name">{firstSite.name}</span>
+              <span className="index__blurb">{firstSite.blurb}</span>
+              <span className="index__open">
+                Open <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
     </main>
   );
 }

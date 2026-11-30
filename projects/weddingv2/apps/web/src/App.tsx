@@ -12,6 +12,7 @@ import * as v6 from "./v6/pages.tsx";
 import { sheet as v6Sheet } from "./v6/spec.ts";
 import * as v7 from "./v7/pages.tsx";
 import * as v8 from "./v8/pages.tsx";
+import * as v10 from "./v10/pages.tsx";
 
 // v4 and v5 are one design. v5 leaves the photo off the homepage.
 const variants: readonly Variant[] = [
@@ -37,6 +38,14 @@ const animated: readonly Variant[] = [
   { ...recommended, id: "v8", className: "v7 v8", photo: false },
   { ...recommended, id: "v9", className: "v7 v8", photo: true },
 ];
+
+// Emma's PDF and her notes on it. Each round of notes is a new version, so the
+// earlier ones never change (v10/edition.ts).
+const rounds: readonly Variant[] = (["v10", "v11", "v12", "v13"] as const).map((id) => ({
+  ...recommended,
+  id,
+  className: "v7 v8 v10",
+}));
 
 export function App() {
   return (
@@ -108,6 +117,17 @@ export function App() {
           <Route path="stay" element={<v8.Travel />} />
           <Route path="things-to-do" element={<v8.ThingsToDo />} />
           <Route path="faq" element={<v8.Faq />} />
+        </Route>
+      ))}
+
+      {rounds.map((variant) => (
+        <Route key={variant.id} path={`/${variant.id}`} element={<V4Layout variant={variant} />}>
+          <Route index element={<v10.Home />} />
+          <Route path="schedule" element={<v10.Schedule />} />
+          <Route path="travel" element={<v10.Travel />} />
+          <Route path="stay" element={<v10.Travel />} />
+          <Route path="things-to-do" element={<v10.ThingsToDo />} />
+          <Route path="faq" element={<v10.Faq />} />
         </Route>
       ))}
 

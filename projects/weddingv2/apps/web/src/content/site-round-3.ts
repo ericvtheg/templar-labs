@@ -1,5 +1,5 @@
-// Frozen pre-PDF content for versions 6 and 7 and their measured line breaks.
-// Versions 8 and 9 read the latest PDF wording from site.ts.
+// Frozen pre-PDF content for versions 6 to 9 and their measured line breaks.
+// Versions 10 and up read the latest PDF wording from site.ts.
 //
 // Source of truth: Emma's third and fourth Canva exports
 // (projects/weddingv2/reference/round-3 and round-4).

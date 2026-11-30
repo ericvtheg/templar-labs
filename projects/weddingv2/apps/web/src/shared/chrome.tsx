@@ -42,17 +42,19 @@ type BookButtonProps = {
   hotel: Hotel;
   /** Class for the button. The note below it gets `${className}-note`. */
   className: string;
+  /** The words on the button. Emma's PDF has "Book". */
+  label?: string;
 };
 
 /** The room-block booking button. Shows a labelled placeholder until the link exists. */
-export function BookButton({ hotel, className }: BookButtonProps) {
+export function BookButton({ hotel, className, label = stay.bookLabel }: BookButtonProps) {
   const noteId = useId();
   const hotelName = hotel.name.join(" ");
 
   if (hotel.bookingUrl !== null) {
     return (
       <a className={className} href={hotel.bookingUrl} target="_blank" rel="noreferrer">
-        {stay.bookLabel}
+        {label}
         <span className="sr-only"> at {hotelName}</span>
       </a>
     );
@@ -61,7 +63,7 @@ export function BookButton({ hotel, className }: BookButtonProps) {
   return (
     <>
       <button type="button" className={className} aria-disabled="true" aria-describedby={noteId}>
-        {stay.bookLabel}
+        {label}
         <span className="sr-only"> at {hotelName}</span>
       </button>
       <span id={noteId} className={`${className}-note`}>

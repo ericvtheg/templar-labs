@@ -1,7 +1,20 @@
 // Pages and design versions. Every page has its own URL in every version.
 
 export type PageId = "home" | "schedule" | "travel" | "stay" | "things-to-do" | "faq";
-export type VersionId = "v1" | "v2" | "v3" | "v4" | "v5" | "v6" | "v7" | "v8" | "v9";
+export type VersionId =
+  | "v1"
+  | "v2"
+  | "v3"
+  | "v4"
+  | "v5"
+  | "v6"
+  | "v7"
+  | "v8"
+  | "v9"
+  | "v10"
+  | "v11"
+  | "v12"
+  | "v13";
 
 export type Page = {
   id: PageId;
@@ -33,10 +46,39 @@ export type Version = {
   name: string;
   blurb: string;
   /** 1 is the first exploration. 2 follows Emma's feedback on it. */
-  round: 1 | 2 | 3 | 4;
+  round: 1 | 2 | 3 | 4 | 5;
 };
 
 export const versions: readonly Version[] = [
+  {
+    id: "v13",
+    number: "13",
+    name: "Newest",
+    blurb: "Exactly 12, with the squiggle from the first website in place of the brush strokes.",
+    round: 5,
+  },
+  {
+    id: "v12",
+    number: "12",
+    name: "Handwritten",
+    blurb:
+      "11, with a tagline that is handwritten, flowers at the bottom, and no photos on Things to Do.",
+    round: 5,
+  },
+  {
+    id: "v11",
+    number: "11",
+    name: "Brush strokes",
+    blurb: "10, with Emma’s brush squiggles, her new hotel descriptions and more space above them.",
+    round: 5,
+  },
+  {
+    id: "v10",
+    number: "10",
+    name: "Emma’s PDF",
+    blurb: "08 with everything in her PDF, and looping squiggles that draw once and stay still.",
+    round: 5,
+  },
   {
     id: "v8",
     number: "08",
@@ -102,6 +144,13 @@ export const versions: readonly Version[] = [
     round: 1,
   },
 ];
+
+/** The first wedding website, before this one. It is its own site, at its own address. */
+export const firstSite = {
+  url: "https://emmaand.ericventor.com",
+  name: "The first website",
+  blurb: "The original site, with its sunflower and poppies. It has its own address.",
+} as const;
 
 export function pagePath(version: VersionId, page: PageId): string {
   const slug = pages.find((candidate) => candidate.id === page)?.slug ?? "";

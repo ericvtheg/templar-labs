@@ -1,67 +1,103 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
 
-// Animated insets retain percentage units; reduced-motion insets use pixels.
-const fullyRevealed = /^inset\(0px(?: 0(?:px|%)){0,3}\)$/;
+// Every animation in the element, running or finished.
+const animations = (element: Locator) =>
+  element.evaluate((node) => node.getAnimations({ subtree: true }).length);
 
-for (const version of ["v8", "v9"]) {
-  test(`${version}: brush waves reveal once and stay still`, async ({ page }) => {
+const lines = { v10: "loops", v11: "brush", v12: "brush", v13: "flourish" };
+
+for (const [version, line] of Object.entries(lines)) {
+  test(`${version}: a ${line} squiggle draws once and then stays still`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
-    const width = page.viewportSize()?.width ?? 1440;
+    const { width = 1440 } = page.viewportSize() ?? {};
     await page.setViewportSize({ width, height: 260 });
     await page.goto(`/${version}/travel`);
-    const divider = page.locator(".v8-divider");
-    const wave = divider.locator("svg");
-    const ink = wave.locator("path");
-    await expect(ink).toHaveCount(1);
-    // A filled, tapered brush silhouette, not a thin stroked line with loops.
-    await expect(ink).toHaveAttribute("d", /Z$/);
-    await expect(ink).not.toHaveCSS("fill", "none");
-    await expect(ink).toHaveCSS("stroke", "none");
-    await expect(divider).not.toHaveAttribute("data-in", "true");
-    await expect(wave).toHaveCSS("clip-path", "inset(0px 100% 0px 0px)");
-    await divider.scrollIntoViewIfNeeded();
-    await expect(divider).toHaveAttribute("data-in", "true");
-    await expect
-      .poll(() =>
-        wave.evaluate((node) => node.getAnimations().some((a) => a.playState === "running")),
-      )
-      .toBe(true);
-    await expect(wave).toHaveCSS("clip-path", fullyRevealed);
-    const state = () =>
-      wave.evaluate((node) => {
-        const style = getComputedStyle(node);
-        return {
-          path: node.querySelector("path")?.getAttribute("d"),
-          transform: style.transform,
-          clip: style.clipPath,
-          running: node.getAnimations().filter((a) => a.playState === "running").length,
-          iterations: node.getAnimations().map((a) => a.effect?.getTiming().iterations),
-        };
-      });
-    const settled = await state();
-    expect(settled.running).toBe(0);
-    expect(settled.iterations).toEqual([1]);
-    await page.waitForTimeout(600);
-    expect(await state()).toEqual(settled);
+    const squiggle = page.locator(".v8-divider");
+    await expect(squiggle).toHaveAttribute("data-line", line);
+    await expect(squiggle).toHaveAttribute("data-state", "waiting");
+
+    await squiggle.scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollBy(0, 80));
+    await expect(squiggle).toHaveAttribute("data-state", "drawing");
+    await expect(squiggle).toHaveAttribute("data-state", "drawn", { timeout: 6000 });
+
+    // Nothing is left that could move: no animation, and no mask over the ink.
+    expect(await animations(squiggle)).toBe(0);
+    await expect(squiggle.locator("mask")).toHaveCount(0);
+    const still = await squiggle.screenshot();
+    await page.waitForTimeout(700);
+    expect((await squiggle.screenshot()).equals(still)).toBe(true);
+
+    // Scrolling away and back does not draw it again.
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(150);
-    await divider.scrollIntoViewIfNeeded();
-    expect(await state()).toEqual(settled);
+    await squiggle.scrollIntoViewIfNeeded();
+    await expect(squiggle).toHaveAttribute("data-state", "drawn");
+    expect(await animations(squiggle)).toBe(0);
   });
 
-  test(`${version}: reduced motion shows complete still lines`, async ({ page }) => {
+  test(`${version}: squiggles keep their proportions on every page`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto(`/${version}/travel`);
-    const wave = page.locator(".v8-divider svg");
-    await expect(wave.locator("path")).toHaveCount(1);
-    await expect(wave).toHaveCSS("clip-path", fullyRevealed);
-    expect(await wave.evaluate((node) => node.getAnimations().length)).toBe(0);
-    await expect(wave).toHaveCSS("animation-name", "none");
-    const upright = page.locator(".v8-columns__upright");
-    if ((page.viewportSize()?.width ?? 0) > 860) {
-      await expect(upright).toBeVisible();
-      await expect(upright.locator("svg")).toHaveAttribute("viewBox", "0 0 48 620");
-      await expect(upright.locator("svg")).toHaveCSS("clip-path", fullyRevealed);
+    for (const route of ["travel", "faq", "things-to-do"]) {
+      await page.goto(`/${version}/${route}`);
+      await page.evaluate(() => document.fonts.ready);
+      const drawn = await page.locator(".v10-squiggle:visible svg").evaluateAll((svgs) =>
+        svgs.map((svg) => {
+          const { a, d } = (svg as SVGSVGElement).getScreenCTM() ?? { a: 0, d: 1 };
+          return { stretch: Math.abs(a / d - 1), width: svg.getBoundingClientRect().width };
+        }),
+      );
+      expect(drawn.length).toBeGreaterThan(0);
+      for (const { stretch, width } of drawn) {
+        expect(stretch, "a squiggle is stretched").toBeLessThan(0.01);
+        expect(width).toBeGreaterThan(20);
+      }
     }
+  });
+}
+
+test("the upright line stands between Flight and Getting around on a computer", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const version of Object.keys(lines)) {
+    await page.goto(`/${version}/travel`);
+    const box = await page.locator(".v8-columns__upright svg").boundingBox();
+    expect(box?.height).toBeGreaterThan(200);
+    await expect(page.locator(".v8-columns__upright svg")).toHaveCSS("visibility", "visible");
+  }
+});
+
+for (const version of ["v12", "v13"]) {
+  test(`${version}: the tagline is written letter by letter, once`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto(`/${version}`);
+    const tagline = page.locator(".v10-written");
+    const svg = tagline.locator("svg");
+    await expect(svg).toHaveAttribute("data-state", "writing");
+    // Pens run one after another, so at any moment most letters are still to come.
+    const starts = await tagline
+      .locator(".v10-written__pen")
+      .evaluateAll((pens) =>
+        pens.map((pen) => Number.parseFloat(getComputedStyle(pen).animationDelay)),
+      );
+    expect(starts.length).toBeGreaterThanOrEqual(15);
+    expect(starts).toEqual(starts.toSorted((a, b) => a - b));
+    expect(new Set(starts).size).toBe(starts.length);
+
+    await expect(svg).toHaveAttribute("data-state", "written", { timeout: 10_000 });
+    await expect(tagline.locator("mask")).toHaveCount(0);
+    expect(await animations(tagline)).toBe(0);
+    await expect(tagline).toContainText("Meet us in Kansas?");
+  });
+
+  test(`${version}: reduced motion shows the finished tagline and lines`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(`/${version}`);
+    await expect(page.locator(".v10-written svg")).toHaveAttribute("data-state", "written");
+    await page.goto(`/${version}/travel`);
+    await expect(page.locator(".v8-divider")).toHaveAttribute("data-state", "drawn");
+    expect(await animations(page.locator(".v8-divider"))).toBe(0);
   });
 }

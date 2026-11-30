@@ -1,0 +1,275 @@
+/* Versions 10 to 13: Emma's PDF and her notes on it, on top of v7.css and v8.css.
+ *
+ * Squiggles and the tagline are drawn once and then stay completely still. */
+
+/* Squiggles. They keep their own proportions, so they are never stretched. */
+
+.v10-squiggle {
+  width: 100%;
+  max-width: 660px;
+  margin-inline: auto;
+  color: var(--ink);
+}
+
+.v10-squiggle svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.v10-squiggle[data-vertical] {
+  position: relative;
+  align-self: stretch;
+  width: 44px;
+  max-width: none;
+  /* As narrow as the line in version 8, so the columns keep their line breaks. */
+  margin-inline: -17px;
+}
+
+/* Between the entries of a list they are smaller, so nine in a row stay light. */
+.v10 .v7-split__list .v10-squiggle {
+  max-width: 460px;
+}
+
+.v10-squiggle[data-vertical] svg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.v10-squiggle__paint {
+  fill: currentColor;
+}
+
+.v10-squiggle__pen {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 44;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.v10-squiggle__line {
+  stroke: currentColor;
+  stroke-width: var(--nib);
+}
+
+/* The first website's squiggle, in its own pink. */
+.v10-squiggle[data-line="flourish"] {
+  color: #ffa5a3;
+}
+
+/* Where it is drawn small, the pen is a little wider so the line does not fade. */
+.v10-squiggle[data-line="flourish"][data-vertical] .v10-squiggle__line {
+  stroke-width: 3;
+}
+
+@media (max-width: 480px) {
+  .v10-squiggle[data-line="flourish"] .v10-squiggle__line {
+    stroke-width: 2.6;
+  }
+}
+
+.v10-squiggle[data-state="waiting"] svg {
+  visibility: hidden;
+}
+
+.v10-squiggle[data-state="drawing"] .v10-squiggle__pen {
+  stroke-dasharray: 1 2;
+  animation: v10-draw 1.7s cubic-bezier(0.45, 0.05, 0.3, 1) both;
+}
+
+.v10-squiggle[data-state="drawing"][data-line="loops"] .v10-squiggle__pen {
+  animation-duration: 2.2s;
+}
+
+@keyframes v10-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* "Meet us in Kansas?", written with a pen */
+
+.v10-written svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.v10-written__ink {
+  fill: var(--ink);
+}
+
+.v10-written__pen {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  animation: v10-write var(--for) cubic-bezier(0.4, 0.1, 0.5, 0.95) calc(0.7s + var(--at)) both;
+}
+
+/* A round pen leaves a dot where a stroke starts, so it stays hidden until then. */
+@keyframes v10-write {
+  0% {
+    visibility: hidden;
+    stroke-dashoffset: 1;
+  }
+  1% {
+    visibility: visible;
+  }
+  100% {
+    visibility: visible;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Travel: the hotels, one under the other, as they are in her PDF */
+
+.v10 .v8-stay > .v7-heading {
+  margin-bottom: clamp(14px, 1.8vw, 24px);
+}
+
+.v10-hotels {
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  gap: clamp(64px, 8vw, 116px);
+  margin-top: clamp(34px, 4.4vw, 58px);
+}
+
+.v10-hotel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* One line at every width. The longest is 25.6 times as wide as its type is tall. */
+.v10-hotel__intro {
+  font-size: min(var(--body), calc((100vw - 20px) / 25.8));
+  font-style: italic;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.v10-hotel__name {
+  margin-top: 4px;
+  font-size: var(--title);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.v10-hotel__notes {
+  margin-top: 10px;
+  font-size: var(--body);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.v10-hotels[data-roomy] .v10-hotel__notes {
+  margin-top: clamp(32px, 3.2vw, 46px);
+}
+
+/* Her PDF has a solid coral button. */
+.v10-button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 190px;
+  min-height: 52px;
+  padding: 0 26px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: var(--mid);
+}
+
+.v10-button[aria-disabled="true"] {
+  cursor: default;
+}
+
+.v10-button-note {
+  display: block;
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+/* FAQ and Things to Do: the squiggle under each entry */
+
+.v10 .v7-faq__item + .v7-faq__item {
+  margin-top: 6px;
+}
+
+.v10-thing--text.v8-thing + .v8-thing {
+  margin-top: clamp(22px, 2.6vw, 36px);
+}
+
+.v10-ground .v7-food {
+  margin-top: clamp(28px, 3.2vw, 44px);
+}
+
+/* Flowers at the bottom of the page. On a wide screen they grow out of the bottom
+   left corner of the window, and stay there while a longer list scrolls past. */
+
+.v10-ground.v7-page {
+  /* From the edge of the window to the edge of the text. */
+  --edge: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad)));
+
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+
+.v10-ground > .v7-split {
+  flex: 1;
+}
+
+/* The drawings are cut off on the left, so they start a little outside the window.
+   That way the cut does not show when they sway. */
+.v10-ground__art {
+  --bleed: calc(var(--edge) + 16px);
+
+  max-width: none;
+  margin-left: calc(-1 * var(--bleed));
+  pointer-events: none;
+}
+
+@media (min-width: 861px) {
+  .v10-ground.v7-page {
+    min-height: calc(100dvh - 56px);
+  }
+
+  .v10-ground .v7-split__list {
+    padding-bottom: var(--space);
+  }
+
+  .v10-ground__art {
+    position: sticky;
+    bottom: 0;
+    grid-area: art;
+    align-self: end;
+    width: min(100% + var(--bleed), 620px, calc(100dvh - 190px));
+  }
+}
+
+@media (max-width: 860px) {
+  .v10-ground__art {
+    order: 3;
+    width: min(94vw, 460px);
+    margin-top: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v10-written__pen,
+  .v10-squiggle[data-state] .v10-squiggle__pen {
+    stroke-dasharray: none;
+    animation: none;
+  }
+}

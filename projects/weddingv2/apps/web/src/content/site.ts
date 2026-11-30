@@ -1,4 +1,4 @@
-// The current wording for the animated versions, 8 and 9.
+// The current wording, for versions 10 and up.
 //
 // Source of truth: Emma's four-page "Wedding Website Save the Dates (1).pdf",
 // with Eric's subsequent hotel-description wording taking precedence.
@@ -9,10 +9,10 @@
 //   - Things to Do: "where you can find grab a coffee" -> "where you can grab a coffee"
 //   - FAQ: "options everyday" -> "options every day"
 //
-// Keep the round-four artwork and photo behavior, including the v8/v9 distinction
-// for photos of Emma and Eric. None of the four PDF pages has a booking URL.
+// None of the four PDF pages has a booking URL. Version 10 shows the PDF's hotel
+// descriptions, which are in site-pdf.ts.
 //
-// Versions 1 to 5 keep site-round-2.ts. Versions 6 and 7 keep site-round-3.ts,
+// Versions 1 to 5 keep site-round-2.ts. Versions 6 to 9 keep site-round-3.ts,
 // preserving their historical wording and measured line breaks.
 
 export type Venue = {

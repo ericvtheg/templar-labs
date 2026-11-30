@@ -1,4 +1,4 @@
-// Emma's notes on version 13, which are versions 14 to 16.
+// Emma's notes on version 13, which are versions 14 to 16, and the ones after, 17.
 
 import { expect, type Page, test } from "@playwright/test";
 
@@ -20,20 +20,18 @@ const written = (page: Page) =>
       ),
     );
 
-test("13 is written in 5.5 seconds, and 14 to 16 in half of that", async ({ page }) => {
+test("13 is written in 5.5 seconds, and 14 to 17 in half of that", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await open(page, "/v13");
   expect(await written(page)).toBeCloseTo(5450, -1);
-  for (const version of ["v14", "v15", "v16"]) {
+  for (const version of ["v14", "v15", "v16", "v17"]) {
     await open(page, `/${version}`);
     expect(await written(page)).toBeCloseTo(2725, -1);
   }
 });
 
-for (const version of ["v14", "v15", "v16"]) {
-  test(`${version}: the flowers on the homepage do not move, but the others still do`, async ({
-    page,
-  }) => {
+for (const version of ["v14", "v15", "v16", "v17"]) {
+  test(`${version}: the flowers on the homepage do not move`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await open(page, `/${version}`);
     const bouquet = page.locator(".v7-hero__art");
@@ -43,7 +41,15 @@ for (const version of ["v14", "v15", "v16"]) {
 
     for (const route of ["faq", "things-to-do"]) {
       await open(page, `/${version}/${route}`);
-      await expect(page.locator(".v8-sway__moving")).toHaveCSS("animation-name", "v8-sway");
+      const art = page.locator(".v10-ground__art");
+      await expect(art).toBeVisible();
+      const moving = await art.evaluate((el) => el.getAnimations({ subtree: true }).length);
+      if (version === "v17") {
+        expect(moving).toBe(0);
+        await expect(page.locator(".v8-sway__moving, .v8-grow")).toHaveCount(0);
+      } else {
+        expect(moving).toBeGreaterThan(0);
+      }
     }
   });
 
@@ -122,4 +128,20 @@ test("16: the lines under each hotel break where they do in 14, with a bullet in
   const plain = await lines("v14");
   expect(plain).toHaveLength(14);
   expect(await lines("v16")).toEqual(plain.map((line) => ({ ...line, dot: "5px" })));
+});
+
+test("17: the flowers on the FAQ and Things to Do are where they are in 14", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const route of ["faq", "things-to-do"]) {
+    const boxes = [];
+    for (const version of ["v14", "v17"]) {
+      await open(page, `/${version}/${route}`);
+      await page.evaluate(() =>
+        Promise.all([...document.images].map((image) => image.decode().catch(() => undefined))),
+      );
+      const box = await page.locator(".v10-ground__art").boundingBox();
+      boxes.push([box?.x, box?.width, box?.height]);
+    }
+    expect(boxes[1]).toEqual(boxes[0]);
+  }
 });

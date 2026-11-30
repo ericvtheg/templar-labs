@@ -33,29 +33,32 @@ async function open(page: Page, path: string) {
 
 /** The color most of the leaves in the FAQ drawing have, read from its pixels. */
 function leaves(page: Page) {
-  return page.locator(".v8-sway__still").evaluate(async (node) => {
-    const image = node as HTMLImageElement;
-    await image.decode();
-    const canvas = document.createElement("canvas");
-    canvas.width = image.naturalWidth;
-    canvas.height = image.naturalHeight;
-    const context = canvas.getContext("2d");
-    if (!context) {
-      throw new Error("The browser cannot draw the image");
-    }
-    context.drawImage(image, 0, 0);
-    const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
-    let teal = 0;
-    let lime = 0;
-    for (let at = 0; at < data.length; at += 4) {
-      const [red = 0, green = 0, blue = 0, alpha = 0] = data.subarray(at, at + 4);
-      if (alpha > 150) {
-        teal += Number(red < 60 && green > 60);
-        lime += Number(red > 120 && red < 190 && green > 160 && blue < 90);
+  return page
+    .locator(".v8-sway img")
+    .first()
+    .evaluate(async (node) => {
+      const image = node as HTMLImageElement;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const context = canvas.getContext("2d");
+      if (!context) {
+        throw new Error("The browser cannot draw the image");
       }
-    }
-    return teal > 100 * lime ? "teal" : lime > 100 * teal ? "lime" : `${teal} teal, ${lime} lime`;
-  });
+      context.drawImage(image, 0, 0);
+      const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+      let teal = 0;
+      let lime = 0;
+      for (let at = 0; at < data.length; at += 4) {
+        const [red = 0, green = 0, blue = 0, alpha = 0] = data.subarray(at, at + 4);
+        if (alpha > 150) {
+          teal += Number(red < 60 && green > 60);
+          lime += Number(red > 120 && red < 190 && green > 160 && blue < 90);
+        }
+      }
+      return teal > 100 * lime ? "teal" : lime > 100 * teal ? "lime" : `${teal} teal, ${lime} lime`;
+    });
 }
 
 /** The space under each hotel's address, before its description. */
@@ -72,10 +75,10 @@ function hotelGaps(page: Page) {
   );
 }
 
-for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16"]) {
+for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17"]) {
   const updated = version !== "v10";
-  const textOnly = ["v12", "v13", "v14", "v15", "v16"].includes(version);
-  const latest = ["v14", "v15", "v16"].includes(version);
+  const textOnly = ["v12", "v13", "v14", "v15", "v16", "v17"].includes(version);
+  const latest = ["v14", "v15", "v16", "v17"].includes(version);
 
   test(`${version}: Emma's PDF and notes, on every page`, async ({ page }) => {
     const errors: string[] = [];
@@ -134,6 +137,13 @@ for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16"]) {
         const questions = page.locator(".v7-faq__item button");
         await expect(questions).toHaveCount(9);
         await expect(questions.first()).toHaveText("What is the dress code?");
+        const grass = page.getByText("on grass so plan your shoes accordingly!");
+        await expect(page.locator(".v7-faq__answer")).toHaveCount(1);
+        await expect(grass).toHaveCount(version === "v17" ? 1 : 0);
+        await page.getByRole("button", { name: /indoor or outdoors/ }).click();
+        await expect(page.locator(".v7-faq__answer")).toHaveCount(1);
+        await expect(page.locator(".v7-faq__answer")).toContainText("move everything indoors.");
+        await expect(grass).toHaveCount(version === "v17" ? 0 : 1);
         await page.getByRole("button", { name: "Is there an open bar?", exact: true }).click();
         await expect(page.getByText("Yes, girl!", { exact: true })).toBeVisible();
       }
@@ -181,7 +191,7 @@ for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16"]) {
   });
 }
 
-for (const version of ["v12", "v13", "v14", "v15", "v16"]) {
+for (const version of ["v12", "v13", "v14", "v15", "v16", "v17"]) {
   for (const route of ["faq", "things-to-do"]) {
     test(`${version}/${route}: the flowers are at the bottom of the page`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
@@ -204,19 +214,19 @@ for (const version of ["v12", "v13", "v14", "v15", "v16"]) {
 
 test("every version and the first website can be opened from the list", async ({ page }) => {
   await open(page, "/");
-  for (let number = 1; number <= 16; number += 1) {
+  for (let number = 1; number <= 17; number += 1) {
     await expect(page.locator(`a.index__card[href="/v${number}"]`)).toHaveCount(1);
   }
   await expect(page.locator('a[href="https://emmaand.ericventor.com"]')).toBeVisible();
 });
 
 test("the menu works in the newest version", async ({ page }, testInfo) => {
-  await open(page, "/v14");
+  await open(page, "/v17");
   if (testInfo.project.name === "mobile") {
     await page.getByRole("button", { name: "Menu", exact: true }).click();
   }
   await page.getByRole("link", { name: "Travel", exact: true }).click();
-  await expect(page).toHaveURL(/\/v14\/travel$/);
+  await expect(page).toHaveURL(/\/v17\/travel$/);
 });
 
 test("v8 and v9 are as Emma last saw them", async ({ page }) => {

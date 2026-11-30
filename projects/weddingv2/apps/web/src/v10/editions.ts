@@ -21,6 +21,8 @@ export type Edition = {
   penSpeed: number;
   /** The bouquet on the homepage opens and sways, or does not move. */
   bouquet: "swaying" | "still";
+  /** The same for the flowers on the FAQ and Things to Do. */
+  otherFlowers: "swaying" | "still";
   /** Where the flowers are on the FAQ and Things to Do. */
   flowers: "beside" | "bottom";
   /** The color of the leaves in the FAQ drawing. */
@@ -29,6 +31,8 @@ export type Edition = {
   thingPhotos: boolean;
   /** A squiggle between Friday and Saturday in the schedule. */
   scheduleSquiggle: boolean;
+  /** The answer that says the ceremony is on grass. */
+  grassNote: "indoor-or-outdoors" | "dress-code";
 };
 
 const pdf: Edition = {
@@ -40,10 +44,12 @@ const pdf: Edition = {
   tagline: "wipe",
   penSpeed: 1,
   bouquet: "swaying",
+  otherFlowers: "swaying",
   flowers: "beside",
   faqLeaves: "teal",
   thingPhotos: true,
   scheduleSquiggle: false,
+  grassNote: "indoor-or-outdoors",
 };
 const brush: Edition = { ...pdf, squiggle: "brush", hotels: "updated", roomyHotels: true };
 const handwritten: Edition = { ...brush, tagline: "pen", flowers: "bottom", thingPhotos: false };
@@ -65,6 +71,7 @@ export const editions = {
   v14: still,
   v15: { ...still, hotelBullets: "lined-up" },
   v16: { ...still, hotelBullets: "centered" },
+  v17: { ...still, otherFlowers: "still", grassNote: "dress-code" },
 } as const satisfies Record<string, Edition>;
 
 export type EditionId = keyof typeof editions;

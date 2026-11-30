@@ -2,9 +2,9 @@
 
 A design exploration for Emma and Eric's wedding website (September 25, 2027, Wichita, Kansas). It covers the landing page and the information guide. It has no RSVP.
 
-Emma designed the site in Canva. The first round (versions 1 to 3) reinterpreted her design, and she did not want that. Versions 4 and 5 reproduce her Canva exactly and add only what she asked for. She liked version 4, then updated her Canva design. Versions 6 and 7 are that update: 6 is exactly what she laid out, and 7 is the same design with sizes and spacing tuned for computers and phones. Versions 8 and 9 add animation to version 7. Versions 10 to 16 are her PDF and each round of her notes on it.
+Emma designed the site in Canva. The first round (versions 1 to 3) reinterpreted her design, and she did not want that. Versions 4 and 5 reproduce her Canva exactly and add only what she asked for. She liked version 4, then updated her Canva design. Versions 6 and 7 are that update: 6 is exactly what she laid out, and 7 is the same design with sizes and spacing tuned for computers and phones. Versions 8 and 9 add animation to version 7. Versions 10 to 17 are her PDF and each round of her notes on it.
 
-**Each round of Emma's notes is a new version.** A version she has seen does not change. `test/frozen.test.ts` locks the files of versions 6 to 9 and what versions 10 to 13 have.
+**Each round of Emma's notes is a new version.** A version she has seen does not change. `test/frozen.test.ts` locks the files of versions 6 to 9 and what versions 10 to 16 have.
 
 Live at <https://weddingv2.ericventor.com>. The pages ask search engines not to index them.
 
@@ -14,13 +14,14 @@ Live at <https://weddingv2.ericventor.com>. The pages ask search engines not to 
 pnpm --filter weddingv2-web dev
 ```
 
-Open <http://127.0.0.1:5191>. The root page links to all sixteen versions and to the first website.
+Open <http://127.0.0.1:5191>. The root page links to all seventeen versions and to the first website.
 
 | Path | Version |
 | --- | --- |
+| `/v17` | **Newest.** Version 14 with no flowers moving, and the note about grass in the dress code answer |
 | `/v16` | **Centered bullets.** Version 14 with a small bullet point in front of each centered line under a hotel |
 | `/v15` | **Bullets in a line.** Version 14 with small bullet points under each hotel, one under the other |
-| `/v14` | **Newest.** Version 13 with a still bouquet, quicker handwriting, lime leaves, a squiggle in the schedule and a new line above Home2 Suites |
+| `/v14` | **Still bouquet.** Version 13 with a still bouquet, quicker handwriting, lime leaves, a squiggle in the schedule and a new line above Home2 Suites |
 | `/v13` | **Thin squiggle.** Version 12 with the squiggle from the first website |
 | `/v12` | **Handwritten.** Version 11 with a handwritten tagline, flowers at the bottom, and no photos on Things to Do |
 | `/v11` | **Brush strokes.** Version 10 with her brush squiggle, her new hotel descriptions, and more space above them |
@@ -43,7 +44,7 @@ A push to `main` deploys it through the repo's Deploy workflow. A scoped release
 
 The first wedding website is its own project (`projects/emma-eric-wedding`), live at <https://emmaand.ericventor.com>.
 
-## Versions 10 to 16: Emma's PDF and her notes
+## Versions 10 to 17: Emma's PDF and her notes
 
 `src/v10/editions.ts` says what each version has. They share `src/v10`, which builds on version 8.
 
@@ -66,10 +67,12 @@ The first wedding website is its own project (`projects/emma-eric-wedding`), liv
 | A squiggly line between the Friday and Saturday blocks | 14 | On the homepage and the Schedule page |
 | Change the leaves back to lime | 14 | The teal lines of the FAQ drawing, in the lime of her PDF (`tools/round6.py`). Nothing else in the drawing changes |
 | A version with small bullet points under each hotel | 15, 16 | Two readings. In 15 the lines are left-aligned, so the bullets line up. In 16 they stay centered, with a bullet in front |
+| The flowers on the FAQ and Things to Do should stop moving too | 17 | They neither grow in nor sway |
+| Put "The ceremony will be on grass…" at the end of the dress code answer, in place of indoor or outdoors | 17 | Moved. Versions 10 to 16 keep their FAQ in `site-round-6.ts` |
 
 Things to know:
 
-- **The homepage photo.** It is in her PDF, but Eric and Emma decided against it, so the letter stands alone. Versions 14 to 16 leave it out even if the file is there.
+- **The homepage photo.** It is in her PDF, but Eric and Emma decided against it, so the letter stands alone. Versions 14 and up leave it out even if the file is there.
 - **The time of the wedding.** Leaving it out is intentional.
 - **Flower colors.** Her PDF shows the FAQ drawing with lime leaves. The picture she sent with "want these flower photos" has teal leaves, so versions 10 to 13 use teal. Versions 14 and up are back to lime.
 - **Booking links.** Still to come. Until then each button says the link is coming soon.
@@ -257,7 +260,7 @@ projects/weddingv2/
     src/v6/           v6: her third export, exactly
     src/v7/           v7: her third export, recommended layout
     src/v8/           v8 and v9: v7 with animation and her fourth export
-    src/v10/          v10 to v16: her PDF and each round of notes on it
+    src/v10/          v10 to v17: her PDF and each round of notes on it
     test/          content tests
     tools/         screenshot, audit and animation-frame tools
 ```

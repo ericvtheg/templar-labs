@@ -14,6 +14,7 @@ const source = (path: string) => readFileSync(new URL(path, root), "utf8");
 
 const locked = {
   "src/content/site-pdf.ts": "397a13f715180af80476ba3ad872b246d11a23c67cf9557e1bcaef81d5f161a1",
+  "src/v10/v14.css": "71f5a5ae0702266c5ba6484d24a1dff32cc5f5afde842473a14d19db4d896909",
   "src/v10/squiggles.json": "2e580d5a4e1e7f2fd3a1a336538f332e26ead7fdf023fd53fcd7de49236a1841",
   "src/v10/tagline.json": "d68f2b3377cb011c5d2c8be8c879ff965c4bdfda5817b7b493b79ee2b5064a5b",
   "src/v10/v10.css": "3526fb970a7de2cf2cafb8421f57d4e94df5d065e22cca71baeeb6b38d9e8de1",
@@ -40,7 +41,7 @@ test("versions 6 to 9 read their own wording, not the newest", () => {
   }
 });
 
-test("what versions 10 to 13 have does not change", () => {
+test("what versions 10 to 16 have does not change", () => {
   const v10 = {
     squiggle: "loops",
     hotels: "pdf",
@@ -50,18 +51,29 @@ test("what versions 10 to 13 have does not change", () => {
     tagline: "wipe",
     penSpeed: 1,
     bouquet: "swaying",
+    otherFlowers: "swaying",
     flowers: "beside",
     faqLeaves: "teal",
     thingPhotos: true,
     scheduleSquiggle: false,
+    grassNote: "indoor-or-outdoors",
   };
   const v11 = { ...v10, squiggle: "brush", hotels: "updated", roomyHotels: true };
   const v12 = { ...v11, tagline: "pen", flowers: "bottom", thingPhotos: false };
   const v13 = { ...v12, squiggle: "flourish" };
-  assert.deepEqual(
-    { v10: editions.v10, v11: editions.v11, v12: editions.v12, v13: editions.v13 },
-    { v10, v11, v12, v13 },
-  );
+  const v14 = {
+    ...v13,
+    delanoIntro: "updated",
+    penSpeed: 2,
+    bouquet: "still",
+    faqLeaves: "lime",
+    scheduleSquiggle: true,
+  };
+  const v15 = { ...v14, hotelBullets: "lined-up" };
+  const v16 = { ...v14, hotelBullets: "centered" };
+  const { v10: ten, v11: eleven, v12: twelve, v13: thirteen, ...later } = editions;
+  assert.deepEqual([ten, eleven, twelve, thirteen], [v10, v11, v12, v13]);
+  assert.deepEqual([later.v14, later.v15, later.v16], [v14, v15, v16]);
 });
 
 test("versions 10 and up read the PDF's wording, and version 10 its hotel descriptions", () => {

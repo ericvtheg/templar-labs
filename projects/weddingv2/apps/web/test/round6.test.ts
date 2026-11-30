@@ -39,7 +39,7 @@ test("the schedule has two days, so one squiggle goes between them", () => {
   );
 });
 
-test("the newest round is listed on its own, first", () => {
+test("the versions of this round are listed together", () => {
   assert.deepEqual(
     versions.filter((version) => version.round === 6).map((version) => version.id),
     ["v14", "v15", "v16"],

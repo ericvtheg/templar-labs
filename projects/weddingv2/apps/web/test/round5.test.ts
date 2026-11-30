@@ -5,7 +5,8 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { couple, faq, guestEvents, home, stay, thingsToDo, travel } from "../src/content/site.ts";
+import { couple, guestEvents, home, stay, thingsToDo, travel } from "../src/content/site.ts";
+import { round6FaqItems } from "../src/content/site-round-6.ts";
 
 const root = new URL("..", import.meta.url);
 const source = (path: string) => readFileSync(new URL(path, root), "utf8");
@@ -148,7 +149,7 @@ test("PDF page 2: no booking URLs are invented and map links still target each a
 });
 
 test("PDF page 3: all nine FAQs keep their exact wording and new dress-code-first order", () => {
-  assert.deepEqual(faq.items, [
+  assert.deepEqual(round6FaqItems, [
     {
       id: "dress-code",
       question: "What is the dress code?",

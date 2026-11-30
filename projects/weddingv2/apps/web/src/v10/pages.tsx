@@ -33,6 +33,7 @@ import {
   travel,
 } from "../content/site.ts";
 import { pdfDelanoIntro, pdfHotelNotes } from "../content/site-pdf.ts";
+import { round6FaqItems } from "../content/site-round-6.ts";
 import { BookButton, useCurrentPage } from "../shared/chrome.tsx";
 import { usePageTitle } from "../shared/hooks.ts";
 import { photoUrl } from "../shared/photoFiles.ts";
@@ -274,14 +275,22 @@ type SplitProps = {
  * growing from the bottom left corner of the page.
  */
 function Split({ title, flowers, sways, seconds, className = "", children }: SplitProps) {
-  const atBottom = useEdition().flowers === "bottom";
+  const { flowers: placement, otherFlowers } = useEdition();
+  const atBottom = placement === "bottom";
   const place = atBottom ? "v10-ground__art" : "v7-split__art";
 
   return (
     <div className={atBottom ? "v7-page v10-ground" : "v7-page"}>
       <section className={`v7-section v7-split ${className}`}>
         <h1 className="v7-heading">{title}</h1>
-        <Swaying src={flowers} className={`${place} v8-grow`} sways={sways} seconds={seconds} />
+        {otherFlowers === "still" ? (
+          // The same box as Swaying, with one picture that does not move.
+          <div className={`v8-sway ${place}`} aria-hidden="true">
+            <img src={flowers} alt="" />
+          </div>
+        ) : (
+          <Swaying src={flowers} className={`${place} v8-grow`} sways={sways} seconds={seconds} />
+        )}
         <div className="v7-split__list">{children}</div>
       </section>
     </div>
@@ -290,11 +299,13 @@ function Split({ title, flowers, sways, seconds, className = "", children }: Spl
 
 export function Faq() {
   usePageTitle(pageById("faq").title);
-  const flowers = useEdition().faqLeaves === "lime" ? faqFlowersLime : faqFlowers;
+  const { faqLeaves, grassNote } = useEdition();
+  const flowers = faqLeaves === "lime" ? faqFlowersLime : faqFlowers;
+  const items = grassNote === "dress-code" ? faq.items : round6FaqItems;
 
   return (
     <Split title={faq.title} flowers={flowers} sways={0.68} seconds={7.5}>
-      <FaqAccordion items={faq.items} prefix="v7" divider={<Squiggle />} />
+      <FaqAccordion items={items} prefix="v7" divider={<Squiggle />} />
     </Split>
   );
 }

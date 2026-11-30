@@ -286,14 +286,14 @@ export const faq = {
       id: "dress-code",
       question: "What is the dress code?",
       answer: [
-        "Cocktail/Semi-Formal. Dresses, midi, maxi or mini, jumpsuits, suits, dress pants, button-downs, and dress shoes are all great options. Please no jeans!",
+        "Cocktail/Semi-Formal. Dresses, midi, maxi or mini, jumpsuits, suits, dress pants, button-downs, and dress shoes are all great options. Please no jeans! The ceremony will be on grass so plan your shoes accordingly!",
       ],
     },
     {
       id: "indoor-or-outdoors",
       question: "Is the wedding indoor or outdoors?",
       answer: [
-        "The ceremony, cocktail hour, and dancing will be outdoors, while dinner will be held indoors. In the event of bad weather, we’ll move everything indoors. The ceremony will be on grass so plan your shoes accordingly!",
+        "The ceremony, cocktail hour, and dancing will be outdoors, while dinner will be held indoors. In the event of bad weather, we’ll move everything indoors.",
       ],
     },
     {

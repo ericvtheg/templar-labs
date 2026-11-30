@@ -1,4 +1,4 @@
-// Emma's notes on version 13, which are versions 14 to 16, and the ones after, 17 and 18.
+// Emma's notes on version 13, which are versions 14 to 16, and the ones after, 17 to 20.
 
 import { expect, type Page, test } from "@playwright/test";
 
@@ -23,7 +23,7 @@ const written = async (page: Page, version: string) => {
     );
 };
 
-test("13 is written in 5.5 seconds, 14 to 17 in half of that, and 18 in half again", async ({
+test("13 is written in 5.5 seconds, 14 to 17 in half of that, and 18 to 20 in half again", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -31,10 +31,12 @@ test("13 is written in 5.5 seconds, 14 to 17 in half of that, and 18 in half aga
   for (const version of ["v14", "v15", "v16", "v17"]) {
     expect(await written(page, version)).toBeCloseTo(2725, -1);
   }
-  expect(await written(page, "v18")).toBeCloseTo(1362.5, -1);
+  for (const version of ["v18", "v19", "v20"]) {
+    expect(await written(page, version)).toBeCloseTo(1362.5, -1);
+  }
 });
 
-for (const version of ["v14", "v15", "v16", "v17", "v18"]) {
+for (const version of ["v14", "v15", "v16", "v17", "v18", "v19", "v20"]) {
   test(`${version}: the flowers on the homepage do not move`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await open(page, `/${version}`);
@@ -48,7 +50,7 @@ for (const version of ["v14", "v15", "v16", "v17", "v18"]) {
       const art = page.locator(".v10-ground__art");
       await expect(art).toBeVisible();
       const moving = await art.evaluate((el) => el.getAnimations({ subtree: true }).length);
-      if (version === "v17" || version === "v18") {
+      if (["v17", "v18", "v19", "v20"].includes(version)) {
         expect(moving).toBe(0);
         await expect(page.locator(".v8-sway__moving, .v8-grow")).toHaveCount(0);
       } else {
@@ -86,53 +88,62 @@ for (const version of ["v14", "v15", "v16", "v17", "v18"]) {
   }
 }
 
-test("15: every line under every hotel has a bullet, and the bullets line up", async ({ page }) => {
-  const { width = 1440 } = page.viewportSize() ?? {};
-  for (const size of width < 600 ? [320, 390] : [768, 1440]) {
-    await page.setViewportSize({ width: size, height: 800 });
-    await open(page, "/v15/travel");
-    const lines = await page.locator(".v15-notes > li").evaluateAll((items) =>
-      items.map((item) => {
-        const dot = getComputedStyle(item, "::before");
-        const range = document.createRange();
-        range.selectNodeContents(item);
-        return {
-          dot: `${dot.width} ${dot.height} ${dot.backgroundColor === dot.color}`,
-          left: Math.round(item.getBoundingClientRect().left),
-          fits: range.getBoundingClientRect().right <= document.documentElement.clientWidth,
-        };
-      }),
-    );
-    expect(lines).toHaveLength(14);
-    expect(new Set(lines.map(({ left }) => left)).size).toBe(1);
-    expect(lines.every(({ dot, fits, left }) => dot === "5px 5px true" && fits && left >= 0)).toBe(
-      true,
-    );
-  }
-});
-
-test("16: the lines under each hotel break where they do in 14, with a bullet in front", async ({
-  page,
-}) => {
-  const lines = (version: string) =>
-    open(page, `/${version}/travel`).then(() =>
-      page.locator(".v10-hotel__notes > li").evaluateAll((items) =>
+for (const version of ["v15", "v19"]) {
+  test(`${version}: every line under every hotel has a bullet, and they line up`, async ({
+    page,
+  }) => {
+    const { width = 1440 } = page.viewportSize() ?? {};
+    for (const size of width < 600 ? [320, 390] : [768, 1440]) {
+      await page.setViewportSize({ width: size, height: 800 });
+      await open(page, `/${version}/travel`);
+      const lines = await page.locator(".v15-notes > li").evaluateAll((items) =>
         items.map((item) => {
+          const dot = getComputedStyle(item, "::before");
           const range = document.createRange();
           range.selectNodeContents(item);
           return {
-            height: item.getBoundingClientRect().height,
+            dot: `${dot.width} ${dot.height} ${dot.backgroundColor === dot.color}`,
+            left: Math.round(item.getBoundingClientRect().left),
             fits: range.getBoundingClientRect().right <= document.documentElement.clientWidth,
-            dot: getComputedStyle(item, "::before").width,
-            align: getComputedStyle(item).textAlign,
           };
         }),
-      ),
-    );
-  const plain = await lines("v14");
-  expect(plain).toHaveLength(14);
-  expect(await lines("v16")).toEqual(plain.map((line) => ({ ...line, dot: "5px" })));
-});
+      );
+      expect(lines).toHaveLength(14);
+      expect(new Set(lines.map(({ left }) => left)).size).toBe(1);
+      expect(
+        lines.every(({ dot, fits, left }) => dot === "5px 5px true" && fits && left >= 0),
+      ).toBe(true);
+    }
+  });
+}
+
+for (const [version, without] of [
+  ["v16", "v14"],
+  ["v20", "v18"],
+] as const) {
+  test(`${version}: the lines under each hotel break as in ${without}, with a bullet in front`, async ({
+    page,
+  }) => {
+    const lines = (id: string) =>
+      open(page, `/${id}/travel`).then(() =>
+        page.locator(".v10-hotel__notes > li").evaluateAll((items) =>
+          items.map((item) => {
+            const range = document.createRange();
+            range.selectNodeContents(item);
+            return {
+              height: item.getBoundingClientRect().height,
+              fits: range.getBoundingClientRect().right <= document.documentElement.clientWidth,
+              dot: getComputedStyle(item, "::before").width,
+              align: getComputedStyle(item).textAlign,
+            };
+          }),
+        ),
+      );
+    const plain = await lines(without);
+    expect(plain).toHaveLength(14);
+    expect(await lines(version)).toEqual(plain.map((line) => ({ ...line, dot: "5px" })));
+  });
+}
 
 test("17: the flowers on the FAQ and Things to Do are where they are in 14", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });

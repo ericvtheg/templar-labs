@@ -25,6 +25,8 @@ const stems: Record<VersionId, string> = {
   v16: art.stemSprig,
   v17: art.stemRose,
   v18: art.stemBuds,
+  v19: art.growCosmos,
+  v20: art.stemSprig,
 };
 
 const rounds = [

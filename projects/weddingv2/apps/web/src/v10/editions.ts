@@ -82,6 +82,8 @@ export const editions = {
   v16: { ...still, hotelBullets: "centered" },
   v17: quiet,
   v18: linked,
+  v19: { ...linked, hotelBullets: "lined-up" },
+  v20: { ...linked, hotelBullets: "centered" },
 } as const satisfies Record<string, Edition>;
 
 export type EditionId = keyof typeof editions;

@@ -19,7 +19,9 @@ export type VersionId =
   | "v15"
   | "v16"
   | "v17"
-  | "v18";
+  | "v18"
+  | "v19"
+  | "v20";
 
 export type Page = {
   id: PageId;
@@ -60,6 +62,20 @@ export const versions: readonly Version[] = [
     number: "18",
     name: "Newest",
     blurb: "17 with two booking links, the new hotel details, faster handwriting and a period.",
+    round: 8,
+  },
+  {
+    id: "v19",
+    number: "19",
+    name: "Newest, bullets in a line",
+    blurb: "Exactly 18, with small bullet points under each hotel, one under the other.",
+    round: 8,
+  },
+  {
+    id: "v20",
+    number: "20",
+    name: "Newest, centered bullets",
+    blurb: "Exactly 18, with a small bullet point in front of each centered line.",
     round: 8,
   },
   {

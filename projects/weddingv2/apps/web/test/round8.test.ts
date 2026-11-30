@@ -1,4 +1,4 @@
-// Emma's notes on version 17, and the first two booking links, are version 18.
+// Emma's notes on version 17, and the first two booking links, are versions 18 to 20.
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -14,6 +14,11 @@ test("18 is 17 with exactly the changes Emma asked for", () => {
     penSpeed: 4,
     grassNote: "dress-code-period",
   });
+});
+
+test("19 and 20 are 18 with bullet points and nothing else", () => {
+  assert.deepEqual(editions.v19, { ...editions.v18, hotelBullets: "lined-up" });
+  assert.deepEqual(editions.v20, { ...editions.v18, hotelBullets: "centered" });
 });
 
 test("the hotels are 17's with the new name, the two description changes and the links", () => {
@@ -51,9 +56,9 @@ test("the sentence about grass ends in a period, and nothing else in the FAQ cha
   assert.ok(faq.items[0].answer[0].endsWith("so plan your shoes accordingly."));
 });
 
-test("only 18 is in the newest round", () => {
+test("the versions of this round are listed together", () => {
   assert.deepEqual(
     versions.filter((version) => version.round === 8).map((version) => version.id),
-    ["v18"],
+    ["v18", "v19", "v20"],
   );
 });

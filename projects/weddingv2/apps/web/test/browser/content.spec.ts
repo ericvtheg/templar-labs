@@ -32,6 +32,8 @@ const linkedNotes = [
   [...(updatedNotes[2] ?? []), "Each suite has an in-room kitchen"],
 ];
 
+const linkedVersions = ["v18", "v19", "v20"];
+
 /** Where each Book button goes. Home2's link has not arrived yet. */
 const bookingLinks = [
   "https://www.marriott.com/event-reservations/reservation-link.mi?id=1792681341647&key=GRP&app=resvlink&_p=c11337dc9a027af9e40386",
@@ -88,11 +90,11 @@ function hotelGaps(page: Page) {
   );
 }
 
-for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18"]) {
+for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", ...linkedVersions]) {
   const updated = version !== "v10";
   const textOnly = !["v10", "v11"].includes(version);
-  const latest = ["v14", "v15", "v16", "v17", "v18"].includes(version);
-  const linked = version === "v18";
+  const linked = linkedVersions.includes(version);
+  const latest = linked || ["v14", "v15", "v16", "v17"].includes(version);
   const grassInDressCode = version === "v17" || linked;
 
   test(`${version}: Emma's PDF and notes, on every page`, async ({ page }) => {
@@ -140,8 +142,9 @@ for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "
             ? "If you want ease and accessibility in the Delano District:"
             : "For the traveler who wants ease and accessibility in the Delano District:",
         ]);
-        await expect(page.locator(".v15-notes")).toHaveCount(version === "v15" ? 3 : 0);
-        await expect(page.locator(".v16-notes")).toHaveCount(version === "v16" ? 3 : 0);
+        const bullets = { v15: "v15", v16: "v16", v19: "v15", v20: "v16" }[version];
+        await expect(page.locator(".v15-notes")).toHaveCount(bullets === "v15" ? 3 : 0);
+        await expect(page.locator(".v16-notes")).toHaveCount(bullets === "v16" ? 3 : 0);
         // Every link is one the hotel sent. A hotel without one says it is coming.
         expect(
           await page
@@ -214,7 +217,7 @@ for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "
   });
 }
 
-for (const version of ["v12", "v13", "v14", "v15", "v16", "v17", "v18"]) {
+for (const version of ["v12", "v13", "v14", "v15", "v16", "v17", ...linkedVersions]) {
   for (const route of ["faq", "things-to-do"]) {
     test(`${version}/${route}: the flowers are at the bottom of the page`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
@@ -237,7 +240,7 @@ for (const version of ["v12", "v13", "v14", "v15", "v16", "v17", "v18"]) {
 
 test("every version and the first website can be opened from the list", async ({ page }) => {
   await open(page, "/");
-  for (let number = 1; number <= 18; number += 1) {
+  for (let number = 1; number <= 20; number += 1) {
     await expect(page.locator(`a.index__card[href="/v${number}"]`)).toHaveCount(1);
   }
   await expect(page.locator('a[href="https://emmaand.ericventor.com"]')).toBeVisible();
@@ -268,7 +271,7 @@ test("18: each Book button opens its hotel's page in a new tab", async ({ page, 
   }
 });
 
-test("18: the Book buttons with a link look like the ones without", async ({ page }) => {
+test("18 to 20: the Book buttons with a link look like the ones without", async ({ page }) => {
   const looks = (version: string) =>
     open(page, `/${version}/travel`).then(() =>
       page.locator(".v10-button").evaluateAll((buttons) =>
@@ -279,7 +282,10 @@ test("18: the Book buttons with a link look like the ones without", async ({ pag
         }),
       ),
     );
-  expect(await looks("v18")).toEqual(await looks("v17"));
+  const before = await looks("v17");
+  for (const version of linkedVersions) {
+    expect(await looks(version)).toEqual(before);
+  }
 });
 
 test("v8 and v9 are as Emma last saw them", async ({ page }) => {

@@ -22,6 +22,8 @@ for (const [version, line] of Object.entries(lines)) {
     await page.goto(`/${version}/travel`);
     const squiggle = page.locator(".v8-divider");
     await expect(squiggle).toHaveAttribute("data-line", line);
+    // The fonts change the height of the page, which would move the line out of view.
+    await page.evaluate(() => document.fonts.ready);
     await expect(squiggle).toHaveAttribute("data-state", "waiting");
 
     await squiggle.scrollIntoViewIfNeeded();

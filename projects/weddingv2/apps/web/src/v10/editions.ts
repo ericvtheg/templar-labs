@@ -6,8 +6,9 @@
 export type Edition = {
   /** The line the squiggles are drawn with. The flourish is the first website's. */
   squiggle: "loops" | "brush" | "flourish";
-  /** The hotel descriptions: from her PDF, or from her note after it. */
-  hotels: "pdf" | "updated";
+  /** The hotels: from her PDF, with the descriptions of her note after it, or with
+   * her notes on version 17 and the booking links. */
+  hotels: "pdf" | "updated" | "linked";
   /** The line above the Home2 Suites: from her PDF, or from her note after it. */
   delanoIntro: "pdf" | "updated";
   /** More space between a hotel's address and its description. */
@@ -31,8 +32,9 @@ export type Edition = {
   thingPhotos: boolean;
   /** A squiggle between Friday and Saturday in the schedule. */
   scheduleSquiggle: boolean;
-  /** The answer that says the ceremony is on grass. */
-  grassNote: "indoor-or-outdoors" | "dress-code";
+  /** The answer that says the ceremony is on grass, and from version 18 on with a
+   * period in place of an exclamation point. */
+  grassNote: "indoor-or-outdoors" | "dress-code" | "dress-code-period";
 };
 
 const pdf: Edition = {
@@ -62,6 +64,13 @@ const still: Edition = {
   faqLeaves: "lime",
   scheduleSquiggle: true,
 };
+const quiet: Edition = { ...still, otherFlowers: "still", grassNote: "dress-code" };
+const linked: Edition = {
+  ...quiet,
+  hotels: "linked",
+  penSpeed: 4,
+  grassNote: "dress-code-period",
+};
 
 export const editions = {
   v10: pdf,
@@ -71,7 +80,8 @@ export const editions = {
   v14: still,
   v15: { ...still, hotelBullets: "lined-up" },
   v16: { ...still, hotelBullets: "centered" },
-  v17: { ...still, otherFlowers: "still", grassNote: "dress-code" },
+  v17: quiet,
+  v18: linked,
 } as const satisfies Record<string, Edition>;
 
 export type EditionId = keyof typeof editions;

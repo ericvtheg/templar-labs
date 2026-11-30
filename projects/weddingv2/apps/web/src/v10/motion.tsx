@@ -105,7 +105,7 @@ export function PenTagline({ text, className }: { text: string; className?: stri
       <svg
         viewBox={tagline.viewBox}
         data-state={written ? "written" : "writing"}
-        data-quick={penSpeed > 1 ? "true" : undefined}
+        data-quick={penSpeed > 1 ? penSpeed : undefined}
         aria-hidden="true"
         focusable="false"
       >

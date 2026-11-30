@@ -14,6 +14,8 @@ const source = (path: string) => readFileSync(new URL(path, root), "utf8");
 
 const locked = {
   "src/content/site-pdf.ts": "397a13f715180af80476ba3ad872b246d11a23c67cf9557e1bcaef81d5f161a1",
+  "src/content/site-round-6.ts": "887180c7170bd4729bfb150319e8bee46ad7410698839564526eefea835ec4cf",
+  "src/content/site-round-7.ts": "2440b316193dd694b00c71117db5d6ee35397040c9d58bba588286a6628aa1a9",
   "src/v10/v14.css": "71f5a5ae0702266c5ba6484d24a1dff32cc5f5afde842473a14d19db4d896909",
   "src/v10/squiggles.json": "2e580d5a4e1e7f2fd3a1a336538f332e26ead7fdf023fd53fcd7de49236a1841",
   "src/v10/tagline.json": "d68f2b3377cb011c5d2c8be8c879ff965c4bdfda5817b7b493b79ee2b5064a5b",
@@ -41,7 +43,7 @@ test("versions 6 to 9 read their own wording, not the newest", () => {
   }
 });
 
-test("what versions 10 to 16 have does not change", () => {
+test("what versions 10 to 17 have does not change", () => {
   const v10 = {
     squiggle: "loops",
     hotels: "pdf",
@@ -71,9 +73,10 @@ test("what versions 10 to 16 have does not change", () => {
   };
   const v15 = { ...v14, hotelBullets: "lined-up" };
   const v16 = { ...v14, hotelBullets: "centered" };
+  const v17 = { ...v14, otherFlowers: "still", grassNote: "dress-code" };
   const { v10: ten, v11: eleven, v12: twelve, v13: thirteen, ...later } = editions;
   assert.deepEqual([ten, eleven, twelve, thirteen], [v10, v11, v12, v13]);
-  assert.deepEqual([later.v14, later.v15, later.v16], [v14, v15, v16]);
+  assert.deepEqual([later.v14, later.v15, later.v16, later.v17], [v14, v15, v16, v17]);
 });
 
 test("versions 10 and up read the PDF's wording, and version 10 its hotel descriptions", () => {

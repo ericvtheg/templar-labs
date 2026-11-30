@@ -2,8 +2,8 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { faq } from "../src/content/site.ts";
 import { round6FaqItems } from "../src/content/site-round-6.ts";
+import { round7FaqItems } from "../src/content/site-round-7.ts";
 import { editions } from "../src/v10/editions.ts";
 
 const grass = " The ceremony will be on grass so plan your shoes accordingly!";
@@ -28,6 +28,6 @@ test("the sentence about grass moved to the end of the dress code, and nothing e
     }
     return item;
   });
-  assert.deepEqual(faq.items, moved);
-  assert.equal(JSON.stringify(faq.items).split("grass").length - 1, 1);
+  assert.deepEqual(round7FaqItems, moved);
+  assert.equal(JSON.stringify(round7FaqItems).split("grass").length - 1, 1);
 });

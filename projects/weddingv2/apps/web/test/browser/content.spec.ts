@@ -25,6 +25,19 @@ const updatedNotes = [
   ],
 ];
 
+// Emma's notes on 17.
+const linkedNotes = [
+  updatedNotes[0]?.slice(0, -1) ?? [],
+  updatedNotes[1] ?? [],
+  [...(updatedNotes[2] ?? []), "Each suite has an in-room kitchen"],
+];
+
+/** Where each Book button goes. Home2's link has not arrived yet. */
+const bookingLinks = [
+  "https://www.marriott.com/event-reservations/reservation-link.mi?id=1792681341647&key=GRP&app=resvlink&_p=c11337dc9a027af9e40386",
+  "https://bookings.travelclick.com/12558?groupID=5531299#/guestsandrooms",
+];
+
 async function open(page: Page, path: string) {
   await page.goto(path);
   await page.evaluate(() => document.fonts.ready);
@@ -75,10 +88,12 @@ function hotelGaps(page: Page) {
   );
 }
 
-for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17"]) {
+for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", "v18"]) {
   const updated = version !== "v10";
-  const textOnly = ["v12", "v13", "v14", "v15", "v16", "v17"].includes(version);
-  const latest = ["v14", "v15", "v16", "v17"].includes(version);
+  const textOnly = !["v10", "v11"].includes(version);
+  const latest = ["v14", "v15", "v16", "v17", "v18"].includes(version);
+  const linked = version === "v18";
+  const grassInDressCode = version === "v17" || linked;
 
   test(`${version}: Emma's PDF and notes, on every page`, async ({ page }) => {
     const errors: string[] = [];
@@ -103,12 +118,14 @@ for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17"]) 
       if (route === "travel" || route === "stay") {
         await expect(page.getByRole("heading", { name: "Hotels", exact: true })).toBeVisible();
         await expect(page.locator(".v10-hotel__name")).toHaveText([
-          "Ambassador Hotel Wichita, Autograph Collection",
+          linked
+            ? "Ambassador Hotel Wichita Autograph Collection - Marriott"
+            : "Ambassador Hotel Wichita, Autograph Collection",
           "Hotel At Old Town",
           "Home2 Suites by Hilton Wichita Downtown Delano",
         ]);
         if (updated) {
-          for (const [index, notes] of updatedNotes.entries()) {
+          for (const [index, notes] of (linked ? linkedNotes : updatedNotes).entries()) {
             await expect(page.locator(".v10-hotel").nth(index).locator("ul > li")).toHaveText(
               notes,
             );
@@ -125,8 +142,13 @@ for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17"]) 
         ]);
         await expect(page.locator(".v15-notes")).toHaveCount(version === "v15" ? 3 : 0);
         await expect(page.locator(".v16-notes")).toHaveCount(version === "v16" ? 3 : 0);
-        // No booking links exist yet, so none may be invented.
-        await expect(page.locator(".v7-hotel__book a[href]")).toHaveCount(0);
+        // Every link is one the hotel sent. A hotel without one says it is coming.
+        expect(
+          await page
+            .locator(".v7-hotel__book a")
+            .evaluateAll((links) => links.map((link) => link.getAttribute("href"))),
+        ).toEqual(linked ? bookingLinks : []);
+        await expect(page.getByText("Booking link coming soon")).toHaveCount(linked ? 1 : 3);
         await expect(page.locator(".v10-button")).toHaveText([/^Book/, /^Book/, /^Book/]);
         for (const gap of await hotelGaps(page)) {
           expect(gap).toBeGreaterThanOrEqual(updated ? 32 : 8);
@@ -137,13 +159,14 @@ for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17"]) 
         const questions = page.locator(".v7-faq__item button");
         await expect(questions).toHaveCount(9);
         await expect(questions.first()).toHaveText("What is the dress code?");
-        const grass = page.getByText("on grass so plan your shoes accordingly!");
+        const ending = linked ? "accordingly." : "accordingly!";
+        const grass = page.getByText(`on grass so plan your shoes ${ending}`);
         await expect(page.locator(".v7-faq__answer")).toHaveCount(1);
-        await expect(grass).toHaveCount(version === "v17" ? 1 : 0);
+        await expect(grass).toHaveCount(grassInDressCode ? 1 : 0);
         await page.getByRole("button", { name: /indoor or outdoors/ }).click();
         await expect(page.locator(".v7-faq__answer")).toHaveCount(1);
         await expect(page.locator(".v7-faq__answer")).toContainText("move everything indoors.");
-        await expect(grass).toHaveCount(version === "v17" ? 0 : 1);
+        await expect(grass).toHaveCount(grassInDressCode ? 0 : 1);
         await page.getByRole("button", { name: "Is there an open bar?", exact: true }).click();
         await expect(page.getByText("Yes, girl!", { exact: true })).toBeVisible();
       }
@@ -191,7 +214,7 @@ for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17"]) 
   });
 }
 
-for (const version of ["v12", "v13", "v14", "v15", "v16", "v17"]) {
+for (const version of ["v12", "v13", "v14", "v15", "v16", "v17", "v18"]) {
   for (const route of ["faq", "things-to-do"]) {
     test(`${version}/${route}: the flowers are at the bottom of the page`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
@@ -214,19 +237,49 @@ for (const version of ["v12", "v13", "v14", "v15", "v16", "v17"]) {
 
 test("every version and the first website can be opened from the list", async ({ page }) => {
   await open(page, "/");
-  for (let number = 1; number <= 17; number += 1) {
+  for (let number = 1; number <= 18; number += 1) {
     await expect(page.locator(`a.index__card[href="/v${number}"]`)).toHaveCount(1);
   }
   await expect(page.locator('a[href="https://emmaand.ericventor.com"]')).toBeVisible();
 });
 
 test("the menu works in the newest version", async ({ page }, testInfo) => {
-  await open(page, "/v17");
+  await open(page, "/v18");
   if (testInfo.project.name === "mobile") {
     await page.getByRole("button", { name: "Menu", exact: true }).click();
   }
   await page.getByRole("link", { name: "Travel", exact: true }).click();
-  await expect(page).toHaveURL(/\/v17\/travel$/);
+  await expect(page).toHaveURL(/\/v18\/travel$/);
+});
+
+test("18: each Book button opens its hotel's page in a new tab", async ({ page, context }) => {
+  // The hotels' sites are not part of this test, so nothing is sent to them.
+  await context.route(/marriott\.com|travelclick\.com/, (route) =>
+    route.fulfill({ contentType: "text/html", body: "<title>hotel</title>" }),
+  );
+  for (const [index, url] of bookingLinks.entries()) {
+    await open(page, "/v18/travel");
+    const opened = context.waitForEvent("page");
+    await page.locator(".v10-hotel").nth(index).getByRole("link", { name: /^Book/ }).click();
+    const tab = await opened;
+    await tab.waitForURL(url);
+    await expect(page).toHaveURL(/\/v18\/travel$/);
+    await tab.close();
+  }
+});
+
+test("18: the Book buttons with a link look like the ones without", async ({ page }) => {
+  const looks = (version: string) =>
+    open(page, `/${version}/travel`).then(() =>
+      page.locator(".v10-button").evaluateAll((buttons) =>
+        buttons.map((button) => {
+          const { color, backgroundColor, fontSize, textDecorationLine } = getComputedStyle(button);
+          const { width, height } = button.getBoundingClientRect();
+          return { color, backgroundColor, fontSize, textDecorationLine, width, height };
+        }),
+      ),
+    );
+  expect(await looks("v18")).toEqual(await looks("v17"));
 });
 
 test("v8 and v9 are as Emma last saw them", async ({ page }) => {

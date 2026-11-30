@@ -18,7 +18,8 @@ export type VersionId =
   | "v14"
   | "v15"
   | "v16"
-  | "v17";
+  | "v17"
+  | "v18";
 
 export type Page = {
   id: PageId;
@@ -50,14 +51,21 @@ export type Version = {
   name: string;
   blurb: string;
   /** 1 is the first exploration. 2 follows Emma's feedback on it. */
-  round: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+  round: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 };
 
 export const versions: readonly Version[] = [
   {
+    id: "v18",
+    number: "18",
+    name: "Newest",
+    blurb: "17 with two booking links, the new hotel details, faster handwriting and a period.",
+    round: 8,
+  },
+  {
     id: "v17",
     number: "17",
-    name: "Newest",
+    name: "Still flowers",
     blurb: "14 with no flowers moving, and the note about grass in the dress code answer.",
     round: 7,
   },

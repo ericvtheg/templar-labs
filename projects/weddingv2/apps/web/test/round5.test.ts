@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { couple, guestEvents, home, stay, thingsToDo, travel } from "../src/content/site.ts";
 import { round6FaqItems } from "../src/content/site-round-6.ts";
+import { round7Hotels } from "../src/content/site-round-7.ts";
 
 const root = new URL("..", import.meta.url);
 const source = (path: string) => readFileSync(new URL(path, root), "utf8");
@@ -87,7 +88,7 @@ test("Hotels preserves the PDF structure and Eric's latest exact descriptions", 
     "To book a room with the group rate you must use the links below.",
   ]);
   assert.deepEqual(
-    stay.hotels.map(({ id, intro, name, address, notes }) => ({
+    round7Hotels.map(({ id, intro, name, address, notes }) => ({
       id,
       intro,
       name: name.join(" "),
@@ -139,7 +140,7 @@ test("Hotels preserves the PDF structure and Eric's latest exact descriptions", 
 
 test("PDF page 2: no booking URLs are invented and map links still target each address", () => {
   assert.equal(stay.bookPendingNote, "Booking link coming soon");
-  for (const hotel of stay.hotels) {
+  for (const hotel of round7Hotels) {
     assert.equal(hotel.bookingUrl, null, `${hotel.id}: the PDF has no embedded booking links`);
     const map = new URL(hotel.mapUrl);
     assert.equal(map.origin, "https://www.google.com");

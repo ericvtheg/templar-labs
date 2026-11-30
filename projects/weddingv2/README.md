@@ -2,9 +2,9 @@
 
 A design exploration for Emma and Eric's wedding website (September 25, 2027, Wichita, Kansas). It covers the landing page and the information guide. It has no RSVP.
 
-Emma designed the site in Canva. The first round (versions 1 to 3) reinterpreted her design, and she did not want that. Versions 4 and 5 reproduce her Canva exactly and add only what she asked for. She liked version 4, then updated her Canva design. Versions 6 and 7 are that update: 6 is exactly what she laid out, and 7 is the same design with sizes and spacing tuned for computers and phones. Versions 8 and 9 add animation to version 7. Versions 10 to 17 are her PDF and each round of her notes on it.
+Emma designed the site in Canva. The first round (versions 1 to 3) reinterpreted her design, and she did not want that. Versions 4 and 5 reproduce her Canva exactly and add only what she asked for. She liked version 4, then updated her Canva design. Versions 6 and 7 are that update: 6 is exactly what she laid out, and 7 is the same design with sizes and spacing tuned for computers and phones. Versions 8 and 9 add animation to version 7. Versions 10 to 18 are her PDF and each round of her notes on it.
 
-**Each round of Emma's notes is a new version.** A version she has seen does not change. `test/frozen.test.ts` locks the files of versions 6 to 9 and what versions 10 to 16 have.
+**Each round of Emma's notes is a new version.** A version she has seen does not change. `test/frozen.test.ts` locks the files of versions 6 to 9 and what versions 10 to 17 have.
 
 Live at <https://weddingv2.ericventor.com>. The pages ask search engines not to index them.
 
@@ -14,11 +14,12 @@ Live at <https://weddingv2.ericventor.com>. The pages ask search engines not to 
 pnpm --filter weddingv2-web dev
 ```
 
-Open <http://127.0.0.1:5191>. The root page links to all seventeen versions and to the first website.
+Open <http://127.0.0.1:5191>. The root page links to all eighteen versions and to the first website.
 
 | Path | Version |
 | --- | --- |
-| `/v17` | **Newest.** Version 14 with no flowers moving, and the note about grass in the dress code answer |
+| `/v18` | **Newest.** Version 17 with booking links for two hotels, the new hotel details, faster handwriting, and a period after the note about grass |
+| `/v17` | **Still flowers.** Version 14 with no flowers moving, and the note about grass in the dress code answer |
 | `/v16` | **Centered bullets.** Version 14 with a small bullet point in front of each centered line under a hotel |
 | `/v15` | **Bullets in a line.** Version 14 with small bullet points under each hotel, one under the other |
 | `/v14` | **Still bouquet.** Version 13 with a still bouquet, quicker handwriting, lime leaves, a squiggle in the schedule and a new line above Home2 Suites |
@@ -44,7 +45,7 @@ A push to `main` deploys it through the repo's Deploy workflow. A scoped release
 
 The first wedding website is its own project (`projects/emma-eric-wedding`), live at <https://emmaand.ericventor.com>.
 
-## Versions 10 to 17: Emma's PDF and her notes
+## Versions 10 to 18: Emma's PDF and her notes
 
 `src/v10/editions.ts` says what each version has. They share `src/v10`, which builds on version 8.
 
@@ -69,13 +70,18 @@ The first wedding website is its own project (`projects/emma-eric-wedding`), liv
 | A version with small bullet points under each hotel | 15, 16 | Two readings. In 15 the lines are left-aligned, so the bullets line up. In 16 they stay centered, with a bullet in front |
 | The flowers on the FAQ and Things to Do should stop moving too | 17 | They neither grow in nor sway |
 | Put "The ceremony will be on grass…" at the end of the dress code answer, in place of indoor or outdoors | 17 | Moved. Versions 10 to 16 keep their FAQ in `site-round-6.ts` |
+| A period in place of the exclamation point after "plan your shoes accordingly" | 18 | Version 17 keeps its FAQ in `site-round-7.ts` |
+| Booking links for the Ambassador and Hotel At Old Town | 18 | Their Book buttons open the room blocks in a new tab. Versions 10 to 17 keep their hotels in `site-round-7.ts` |
+| Change the Ambassador's name, and take away "Marriott Bonvoy Autograph Collection" | 18 | Her wording exactly |
+| Add "Each suite has an in-room kitchen" to Home2 Suites | 18 | The last line of its description |
+| Make the writing animation faster | 18 | Twice as fast again: 1.4 seconds in place of 2.7 |
 
 Things to know:
 
 - **The homepage photo.** It is in her PDF, but Eric and Emma decided against it, so the letter stands alone. Versions 14 and up leave it out even if the file is there.
 - **The time of the wedding.** Leaving it out is intentional.
 - **Flower colors.** Her PDF shows the FAQ drawing with lime leaves. The picture she sent with "want these flower photos" has teal leaves, so versions 10 to 13 use teal. Versions 14 and up are back to lime.
-- **Booking links.** Still to come. Until then each button says the link is coming soon.
+- **Booking links.** The Ambassador's block is open until August 23, 2027 and Hotel At Old Town's until August 27, 2027, both for September 23 to 26. The link for Home2 Suites is still to come, so its button says so.
 - `tools/round5.py` makes the lettering and the squiggles. The PDF and pictures it reads are private and not in the repository.
 
 ## Versions 8 and 9: animation
@@ -173,7 +179,9 @@ Content lives in `apps/web/src/content/`. Historical versions keep their own sna
 | File | What it holds |
 | --- | --- |
 | `site.ts` | Current (v10 and up) names, date, letter, events, travel, hotels, things to do and FAQ |
-| `site-pdf.ts` | The PDF's hotel descriptions, for v10 |
+| `site-round-7.ts` | The hotels of v10 to v17, and the FAQ of v17 |
+| `site-round-6.ts` | The FAQ of v10 to v16 |
+| `site-pdf.ts` | The PDF's hotel descriptions, for v10, and its line above Home2 Suites, for v10 to v13 |
 | `site-round-3.ts` | Frozen text for v6 to v9 |
 | `site-round-2.ts` | Frozen text for v1–v5 |
 | `photos.ts` | The photo slots. This is the one file to edit when the engagement photos arrive |
@@ -200,7 +208,7 @@ Until they are committed, the deployed site shows a placeholder where each of th
 
 ### Things still to decide
 
-- **Hotel booking links.** Set `bookingUrl` for each hotel in `site.ts`. Until then the button says the link is coming soon.
+- **Home2 Suites' booking link.** Set its `bookingUrl` in `site.ts`, in a new version. Until then the button says the link is coming soon.
 - **Welcome party venue.** The venue (Elderslie) is stored but hidden, because the Canva copy says the details come later. Set `venueAnnounced: true` to show it. Confirm the venue name and address first. They came from a web search.
 - **Rehearsal dinner.** It is stored with `guestFacing: false`, so guests do not see it.
 
@@ -260,7 +268,7 @@ projects/weddingv2/
     src/v6/           v6: her third export, exactly
     src/v7/           v7: her third export, recommended layout
     src/v8/           v8 and v9: v7 with animation and her fourth export
-    src/v10/          v10 to v17: her PDF and each round of notes on it
+    src/v10/          v10 to v18: her PDF and each round of notes on it
     test/          content tests
     tools/         screenshot, audit and animation-frame tools
 ```

@@ -13,6 +13,7 @@ const lines = {
   v15: "flourish",
   v16: "flourish",
   v17: "flourish",
+  v18: "flourish",
 };
 
 for (const [version, line] of Object.entries(lines)) {
@@ -80,10 +81,11 @@ test("the upright line stands between Flight and Getting around on a computer", 
   }
 });
 
-for (const version of ["v12", "v13", "v14", "v15", "v16", "v17"]) {
+for (const version of ["v12", "v13", "v14", "v15", "v16", "v17", "v18"]) {
   test(`${version}: the tagline is written letter by letter, once`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
-    await page.goto(`/${version}`);
+    // Loading the pictures can take longer than the writing, so do not wait for them.
+    await page.goto(`/${version}`, { waitUntil: "commit" });
     const tagline = page.locator(".v10-written");
     const svg = tagline.locator("svg");
     await expect(svg).toHaveAttribute("data-state", "writing");

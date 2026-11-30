@@ -1,4 +1,4 @@
-// Emma's notes on version 13, which are versions 14 to 16, and the ones after, 17.
+// Emma's notes on version 13, which are versions 14 to 16, and the ones after, 17 and 18.
 
 import { expect, type Page, test } from "@playwright/test";
 
@@ -9,8 +9,10 @@ const open = async (page: Page, path: string) => {
 };
 
 /** When the pen that writes the tagline lifts for the last time, in milliseconds. */
-const written = (page: Page) =>
-  page
+const written = async (page: Page, version: string) => {
+  // Loading the pictures can take longer than the writing, so do not wait for them.
+  await page.goto(`/${version}`, { waitUntil: "commit" });
+  return page
     .locator(".v10-written")
     .evaluate((tagline) =>
       Math.max(
@@ -19,18 +21,20 @@ const written = (page: Page) =>
           .map((animation) => Number(animation.effect?.getComputedTiming().endTime)),
       ),
     );
+};
 
-test("13 is written in 5.5 seconds, and 14 to 17 in half of that", async ({ page }) => {
+test("13 is written in 5.5 seconds, 14 to 17 in half of that, and 18 in half again", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await open(page, "/v13");
-  expect(await written(page)).toBeCloseTo(5450, -1);
+  expect(await written(page, "v13")).toBeCloseTo(5450, -1);
   for (const version of ["v14", "v15", "v16", "v17"]) {
-    await open(page, `/${version}`);
-    expect(await written(page)).toBeCloseTo(2725, -1);
+    expect(await written(page, version)).toBeCloseTo(2725, -1);
   }
+  expect(await written(page, "v18")).toBeCloseTo(1362.5, -1);
 });
 
-for (const version of ["v14", "v15", "v16", "v17"]) {
+for (const version of ["v14", "v15", "v16", "v17", "v18"]) {
   test(`${version}: the flowers on the homepage do not move`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await open(page, `/${version}`);
@@ -44,7 +48,7 @@ for (const version of ["v14", "v15", "v16", "v17"]) {
       const art = page.locator(".v10-ground__art");
       await expect(art).toBeVisible();
       const moving = await art.evaluate((el) => el.getAnimations({ subtree: true }).length);
-      if (version === "v17") {
+      if (version === "v17" || version === "v18") {
         expect(moving).toBe(0);
         await expect(page.locator(".v8-sway__moving, .v8-grow")).toHaveCount(0);
       } else {

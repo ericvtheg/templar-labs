@@ -9,8 +9,9 @@
 //   - Things to Do: "where you can find grab a coffee" -> "where you can grab a coffee"
 //   - FAQ: "options everyday" -> "options every day"
 //
-// None of the four PDF pages has a booking URL. Version 10 shows the PDF's hotel
-// descriptions, which are in site-pdf.ts.
+// The PDF has no booking URLs. They come from Eric, one hotel at a time. Versions 10
+// to 17 show the hotels in site-round-7.ts, and version 10 the PDF's descriptions of
+// them, which are in site-pdf.ts.
 //
 // Versions 1 to 5 keep site-round-2.ts. Versions 6 to 9 keep site-round-3.ts,
 // preserving their historical wording and measured line breaks.
@@ -165,7 +166,7 @@ export const stay = {
     {
       id: "ambassador-hotel",
       intro: "If you want a luxury boutique hotel in the heart of Downtown:",
-      name: ["Ambassador Hotel Wichita,", "Autograph Collection"],
+      name: ["Ambassador Hotel Wichita Autograph Collection - Marriott"],
       address: "104 S Broadway, Wichita, KS 67202",
       mapUrl: mapUrl("Ambassador Hotel Wichita, 104 S Broadway, Wichita, KS 67202"),
       notes: [
@@ -174,9 +175,9 @@ export const stay = {
         "Food & coffee options within walking distance",
         "Free airport shuttle",
         "Has a speakeasy bar in the basement",
-        "Marriott Bonvoy Autograph Collection",
       ],
-      bookingUrl: null,
+      bookingUrl:
+        "https://www.marriott.com/event-reservations/reservation-link.mi?id=1792681341647&key=GRP&app=resvlink&_p=c11337dc9a027af9e40386",
     },
     {
       id: "hotel-at-old-town",
@@ -191,7 +192,7 @@ export const stay = {
         "More in the “nightlife” part of town",
         "Independent hotel in the historic Old Town nightlife part of town",
       ],
-      bookingUrl: null,
+      bookingUrl: "https://bookings.travelclick.com/12558?groupID=5531299#/guestsandrooms",
     },
     {
       id: "home2-suites",
@@ -205,6 +206,7 @@ export const stay = {
         "3 star hotel",
         "6 minute car ride to wedding venue",
         "In the Delano district with food, coffee and breweries walking distance",
+        "Each suite has an in-room kitchen",
       ],
       bookingUrl: null,
     },
@@ -286,7 +288,7 @@ export const faq = {
       id: "dress-code",
       question: "What is the dress code?",
       answer: [
-        "Cocktail/Semi-Formal. Dresses, midi, maxi or mini, jumpsuits, suits, dress pants, button-downs, and dress shoes are all great options. Please no jeans! The ceremony will be on grass so plan your shoes accordingly!",
+        "Cocktail/Semi-Formal. Dresses, midi, maxi or mini, jumpsuits, suits, dress pants, button-downs, and dress shoes are all great options. Please no jeans! The ceremony will be on grass so plan your shoes accordingly.",
       ],
     },
     {

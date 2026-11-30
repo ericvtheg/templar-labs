@@ -1,12 +1,13 @@
 // Versions 10 and up: Emma's PDF, then each round of her notes on it. editions.ts
 // says what each version has. They start from version 8, which stays as it was.
 // The layout styles are v7's and v8's. v10.css adds the rest of versions 10 to 13,
-// and v14.css what came after.
+// v14.css that of 14 to 17, and v18.css what came after.
 
 import "../v7/v7.css";
 import "../v8/v8.css";
 import "./v10.css";
 import "./v14.css";
+import "./v18.css";
 
 import { Fragment, type ReactNode, useEffect, useRef } from "react";
 import bouquet from "../assets/round-3/bouquet.webp";
@@ -34,6 +35,7 @@ import {
 } from "../content/site.ts";
 import { pdfDelanoIntro, pdfHotelNotes } from "../content/site-pdf.ts";
 import { round6FaqItems } from "../content/site-round-6.ts";
+import { round7FaqItems, round7Hotels } from "../content/site-round-7.ts";
 import { BookButton, useCurrentPage } from "../shared/chrome.tsx";
 import { usePageTitle } from "../shared/hooks.ts";
 import { photoUrl } from "../shared/photoFiles.ts";
@@ -184,6 +186,7 @@ export function Travel() {
   const edition = useEdition();
   usePageTitle(pageById(page === "stay" ? "stay" : "travel").title);
   const [flight, around] = travel.sections;
+  const hotels = edition.hotels === "linked" ? stay.hotels : round7Hotels;
 
   // /stay is the hotels half of this page.
   useEffect(() => {
@@ -230,7 +233,7 @@ export function Travel() {
           ))}
         </p>
         <ul className="v10-hotels" data-roomy={edition.roomyHotels ? "true" : undefined}>
-          {stay.hotels.map((hotel, index) => (
+          {hotels.map((hotel, index) => (
             <li key={hotel.id} className="v10-hotel">
               {index > 0 && <Squiggle className="v8-hotel__rule" />}
               <p className="v10-hotel__intro">
@@ -259,6 +262,12 @@ export function Travel() {
 }
 
 /* ---------- FAQ and Things to Do ---------- */
+
+const faqItems = {
+  "indoor-or-outdoors": round6FaqItems,
+  "dress-code": round7FaqItems,
+  "dress-code-period": faq.items,
+};
 
 type SplitProps = {
   title: string;
@@ -301,11 +310,10 @@ export function Faq() {
   usePageTitle(pageById("faq").title);
   const { faqLeaves, grassNote } = useEdition();
   const flowers = faqLeaves === "lime" ? faqFlowersLime : faqFlowers;
-  const items = grassNote === "dress-code" ? faq.items : round6FaqItems;
 
   return (
     <Split title={faq.title} flowers={flowers} sways={0.68} seconds={7.5}>
-      <FaqAccordion items={items} prefix="v7" divider={<Squiggle />} />
+      <FaqAccordion items={faqItems[grassNote]} prefix="v7" divider={<Squiggle />} />
     </Split>
   );
 }

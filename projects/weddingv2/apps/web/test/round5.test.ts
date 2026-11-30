@@ -79,7 +79,7 @@ test("PDF page 2: flight and rideshare paragraphs match the PDF", () => {
   });
 });
 
-test("PDF page 2: Hotels has the exact introductions, order, addresses and notes", () => {
+test("Hotels preserves the PDF structure and Eric's latest exact descriptions", () => {
   assert.equal(stay.title, "Hotels");
   assert.deepEqual(stay.intro, [
     "Here are three hotel options we have reserved room blocks at.",
@@ -102,9 +102,10 @@ test("PDF page 2: Hotels has the exact introductions, order, addresses and notes
         notes: [
           "4 star hotel",
           "10 minute car ride to wedding venue",
-          "In Downtown Wichita with food & coffee options within walking distance",
-          "Offers free airport shuttle",
-          "Has a fun speakeasy bar in the basement",
+          "Food & coffee options within walking distance",
+          "Free airport shuttle",
+          "Has a speakeasy bar in the basement",
+          "Marriott Bonvoy Autograph Collection",
         ],
       },
       {
@@ -115,7 +116,9 @@ test("PDF page 2: Hotels has the exact introductions, order, addresses and notes
         notes: [
           "3 star hotel",
           "10 minute car ride to wedding venue",
-          "In the historic Old Town with food, coffee and bar options in walking distance",
+          "Food and bar options in walking distance",
+          "More in the “nightlife” part of town",
+          "Independent hotel in the historic Old Town nightlife part of town",
         ],
       },
       {

@@ -37,7 +37,7 @@ A push to `main` deploys it through the repo's Deploy workflow. A scoped release
 The latest supplied **Wedding Website Save the Dates (1).pdf** updates these two versions only:
 
 - Revised welcome-party wording; no wedding time, arrival deadline or parking note is published in the new PDF, so those older details are no longer shown.
-- Revised rideshare advice and three vertically stacked hotel recommendations: Ambassador, Hotel At Old Town, and Home2 Suites by Hilton Wichita Downtown Delano. Each includes the PDF's intro, address and notes.
+- Revised rideshare advice and three vertically stacked hotel recommendations: Ambassador, Hotel At Old Town, and Home2 Suites by Hilton Wichita Downtown Delano. Introductions and addresses follow the PDF; the descriptions use Eric's subsequent exact wording, including Ambassador's Marriott Bonvoy Autograph Collection affiliation and Hotel At Old Town's nightlife and independent-hotel details.
 - Dress code first in the FAQ, the new open-bar answer, updated rental-car guidance and “Our matron of honor” wording.
 - Shallow, brush-painted SVG waves inspired by Emma's latest reference: broader varying thickness, tapered ends and no loops, in the site's coral. Each reveals **once** on first entry, then remains still, including after scrolling away and back. Reduced-motion preference shows the complete static wave immediately. The existing flower and tagline behavior is unchanged.
 - Hotel details have 28–40px of breathing room below each address, responsive from phone to desktop.

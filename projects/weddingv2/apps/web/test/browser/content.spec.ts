@@ -33,7 +33,27 @@ for (const version of ["v8", "v9"]) {
           "Home2 Suites by Hilton Wichita Downtown Delano",
         ]);
         await expect(page.locator(".v8-hotel__intro")).toHaveCount(3);
-        await expect(page.getByText("Offers free airport shuttle", { exact: true })).toBeVisible();
+        const hotels = page.locator(".v7-hotel");
+        await expect(hotels.nth(0).locator("ul > li")).toHaveText([
+          "4 star hotel",
+          "10 minute car ride to wedding venue",
+          "Food & coffee options within walking distance",
+          "Free airport shuttle",
+          "Has a speakeasy bar in the basement",
+          "Marriott Bonvoy Autograph Collection",
+        ]);
+        await expect(hotels.nth(1).locator("ul > li")).toHaveText([
+          "3 star hotel",
+          "10 minute car ride to wedding venue",
+          "Food and bar options in walking distance",
+          "More in the “nightlife” part of town",
+          "Independent hotel in the historic Old Town nightlife part of town",
+        ]);
+        await expect(hotels.nth(2).locator("ul > li")).toHaveText([
+          "3 star hotel",
+          "6 minute car ride to wedding venue",
+          "In the Delano district with food, coffee and breweries walking distance",
+        ]);
         await expect(
           page.getByText("200 N Sycamore St, Wichita, KS 67203", { exact: true }),
         ).toBeVisible();

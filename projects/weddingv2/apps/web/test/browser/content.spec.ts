@@ -42,6 +42,22 @@ for (const version of ["v8", "v9"]) {
           await expect(book).toContainText(/coming soon/i);
           await expect(book.locator("a[href]")).toHaveCount(0);
         }
+        const spacing = await page.locator(".v7-hotel__address").evaluateAll((addresses) =>
+          addresses.map((address) => {
+            const notes = address.nextElementSibling;
+            if (!notes) {
+              throw new Error("Missing hotel details list");
+            }
+            return notes.getBoundingClientRect().top - address.getBoundingClientRect().bottom;
+          }),
+        );
+        expect(spacing).toHaveLength(3);
+        for (const gap of spacing) {
+          expect(
+            gap,
+            "The hotel details need breathing room below the address",
+          ).toBeGreaterThanOrEqual(28);
+        }
         const rects = await page.locator(".v7-hotel").evaluateAll((els) =>
           els.map((el) => {
             const { top, bottom } = el.getBoundingClientRect();

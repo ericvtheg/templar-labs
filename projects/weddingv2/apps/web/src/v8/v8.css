@@ -1,7 +1,7 @@
 /* v8 and v9: v7's layout with Emma's round-four changes.
  *
  * Motion here is slow and small on purpose, so the pages stay easy to read:
- *   - looping squiggles draw in once, then stay completely still
+ *   - painted waves reveal once, then stay completely still
  *   - flower drawings lean a few pixels in a breeze
  *   - "Meet us in Kansas?" writes itself once, when the page opens
  * Everything stops under prefers-reduced-motion (see the end of the file). */
@@ -21,17 +21,18 @@
 }
 
 .v8 {
-  /* A little stronger than the old hairline, so the wave reads. */
-  --squiggle: #ee9a86;
+  /* Keep the painted reference's stronger weight in the site's coral palette. */
+  --squiggle: var(--ink);
 }
 
 /* Squiggly lines, in place of every straight rule */
 
 .v8-squiggle {
+  --wave-hidden: inset(0 100% 0 0);
   position: relative;
   min-width: 0;
   width: 100%;
-  height: clamp(26px, 3vw, 36px);
+  height: clamp(24px, 2.5vw, 32px);
   color: var(--squiggle);
 }
 
@@ -41,35 +42,31 @@
   display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
+  clip-path: var(--wave-hidden);
 }
 
 .v8-squiggle path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+  fill: currentColor;
+  stroke: none;
 }
 
-.v8-squiggle[data-in] path {
+.v8-squiggle[data-in] svg {
   animation: v8-squiggle-draw 1.6s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 .v8-squiggle[data-vertical] {
-  width: clamp(26px, 3vw, 36px);
+  --wave-hidden: inset(0 0 100% 0);
+  width: clamp(24px, 2.5vw, 32px);
   height: auto;
   align-self: stretch;
 }
 
 @keyframes v8-squiggle-draw {
   from {
-    stroke-dashoffset: 1;
+    clip-path: var(--wave-hidden);
   }
   to {
-    stroke-dashoffset: 0;
+    clip-path: inset(0);
   }
 }
 
@@ -239,6 +236,10 @@
   text-wrap: balance;
 }
 
+.v8 .v7-hotel > ul {
+  margin-top: clamp(28px, 3vw, 40px);
+}
+
 .v8-hotel__name {
   font-size: var(--title);
   line-height: 1.2;
@@ -336,9 +337,9 @@
 /* No motion for people who ask for less of it */
 
 @media (prefers-reduced-motion: reduce) {
-  .v8-squiggle path,
-  .v8-squiggle[data-in] path {
-    stroke-dashoffset: 0;
+  .v8-squiggle svg,
+  .v8-squiggle[data-in] svg {
+    clip-path: inset(0);
     animation: none;
   }
 

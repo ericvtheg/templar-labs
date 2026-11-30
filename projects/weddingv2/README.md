@@ -39,7 +39,8 @@ The latest supplied **Wedding Website Save the Dates (1).pdf** updates these two
 - Revised welcome-party wording; no wedding time, arrival deadline or parking note is published in the new PDF, so those older details are no longer shown.
 - Revised rideshare advice and three vertically stacked hotel recommendations: Ambassador, Hotel At Old Town, and Home2 Suites by Hilton Wichita Downtown Delano. Each includes the PDF's intro, address and notes.
 - Dress code first in the FAQ, the new open-bar answer, updated rental-car guidance and “Our matron of honor” wording.
-- Continuous, irregularly looping SVG lines inspired by Emma's reference. Each draws **once** on first entry, then remains still, including after scrolling away and back. Reduced-motion preference shows the complete static line immediately. The existing flower and tagline behavior is unchanged.
+- Shallow, brush-painted SVG waves inspired by Emma's latest reference: broader varying thickness, tapered ends and no loops, in the site's coral. Each reveals **once** on first entry, then remains still, including after scrolling away and back. Reduced-motion preference shows the complete static wave immediately. The existing flower and tagline behavior is unchanged.
+- Hotel details have 28–40px of breathing room below each address, responsive from phone to desktop.
 
 All four PDF pages and its link annotations were checked. It contains no booking URLs, so booking links stay explicitly “coming soon”; no URLs or event details are inferred. The PDF and personal photos are not added to the public repository. Versions 6 and 7 retain their previous text in `src/content/site-round-3.ts`; versions 1 to 5 remain unchanged.
 
@@ -49,7 +50,7 @@ Emma's notes after versions 6 and 7, and her fourth export (`reference/round-4`)
 
 | Her note | What versions 8 and 9 do |
 | --- | --- |
-| Make any of the straight lines an animated squiggly line | Every rule uses `Squiggle` in `src/v8/motion.tsx`. Per her latest request, it now draws a looping stroke once and stops, rather than drifting |
+| Make any of the straight lines an animated squiggly line | Every rule uses `Squiggle` in `src/v8/motion.tsx`. Per her latest reference, it reveals a broad painted wave once and stops, rather than looping curls or drifting |
 | Animate the flowers | The bouquet opens when the page loads. All three drawings then sway a few pixels, as if in a breeze. A planter box or log at the bottom of a drawing stays still |
 | Or animate and write "Meet us in Kansas?" | It writes itself, word by word, when the homepage opens |
 | A line after Getting around, before the hotels | Added, as a squiggle |

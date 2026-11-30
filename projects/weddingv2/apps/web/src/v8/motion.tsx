@@ -40,29 +40,37 @@ function useInView<T extends Element>() {
 
 type SquiggleProps = { className?: string; vertical?: boolean };
 
-// A single continuous, unevenly looped pen stroke inspired by Emma's reference.
-// Unlike a tiled sine wave, the curls vary in size, direction and spacing.
-const loopingLine = [
-  "M 7 28",
-  "C 40 12 76 5 111 16",
-  "C 132 23 145 39 134 40",
-  "C 121 41 129 20 144 17",
-  "C 170 7 181 32 209 31",
-  "C 236 30 245 4 230 5",
-  "C 211 6 212 40 239 41",
-  "C 264 44 287 25 280 17",
-  "C 274 9 262 18 269 27",
-  "C 278 39 302 28 320 18",
-  "C 349 2 386 10 404 22",
-  "C 425 38 414 44 407 36",
-  "C 396 21 413 13 436 19",
-  "C 474 31 501 36 526 26",
-  "C 545 18 537 7 529 13",
-  "C 518 23 537 30 558 26",
-  "C 580 23 599 15 613 21",
+// Original brush silhouette inspired by Emma's latest reference: three shallow,
+// uneven waves, pressure-varying thickness and tapered ends, without any loops.
+const brushWave = [
+  "M 8 29",
+  "C 23 20 43 19 58 12",
+  "C 75 6 90 6 106 11",
+  "C 125 17 136 27 158 29",
+  "C 184 33 208 24 229 19",
+  "L 234 18 231 17",
+  "C 250 12 265 13 284 18",
+  "C 306 23 329 30 354 29",
+  "C 378 30 401 25 420 19",
+  "C 442 12 456 12 474 18",
+  "C 493 24 511 29 532 27",
+  "C 553 27 577 21 612 14",
+  "L 606 21",
+  "C 581 32 554 40 533 40",
+  "C 509 40 491 31 473 27",
+  "C 453 21 442 21 423 27",
+  "L 416 30 418 28",
+  "C 402 36 380 43 354 42",
+  "C 326 42 303 34 282 29",
+  "C 261 24 247 24 229 29",
+  "C 205 36 181 44 157 38",
+  "C 132 34 121 23 104 18",
+  "C 88 13 76 13 60 18",
+  "C 40 24 24 29 8 29",
+  "Z",
 ].join(" ");
 
-/** A looping line that draws on first entry, then stays completely still. */
+/** A painted wave that reveals on first entry, then stays completely still. */
 export function Squiggle({ className, vertical = false }: SquiggleProps) {
   const [ref, inView] = useInView<HTMLDivElement>();
 
@@ -81,7 +89,7 @@ export function Squiggle({ className, vertical = false }: SquiggleProps) {
         focusable="false"
       >
         <g transform={vertical ? "translate(48 0) rotate(90)" : undefined}>
-          <path d={loopingLine} pathLength="1" />
+          <path d={brushWave} />
         </g>
       </svg>
     </div>

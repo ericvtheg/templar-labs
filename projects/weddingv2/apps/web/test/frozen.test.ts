@@ -46,7 +46,7 @@ test("what versions 10 to 13 have does not change", () => {
     hotels: "pdf",
     delanoIntro: "pdf",
     roomyHotels: false,
-    hotelBullets: false,
+    hotelBullets: "none",
     tagline: "wipe",
     penSpeed: 1,
     bouquet: "swaying",

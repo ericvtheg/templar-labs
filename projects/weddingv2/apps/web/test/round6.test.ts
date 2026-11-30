@@ -1,4 +1,4 @@
-// Emma's notes on version 13 are versions 14 and 15. Nothing before them changes.
+// Emma's notes on version 13 are versions 14 to 16. Nothing before them changes.
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -18,8 +18,9 @@ test("14 is 13 with exactly the changes Emma asked for", () => {
   });
 });
 
-test("15 is 14 with bullet points and nothing else", () => {
-  assert.deepEqual(editions.v15, { ...editions.v14, hotelBullets: true });
+test("15 and 16 are 14 with bullet points and nothing else", () => {
+  assert.deepEqual(editions.v15, { ...editions.v14, hotelBullets: "lined-up" });
+  assert.deepEqual(editions.v16, { ...editions.v14, hotelBullets: "centered" });
 });
 
 test("the line above the Home2 Suites is Emma's new one, and the old one is kept for 10 to 13", () => {
@@ -41,6 +42,6 @@ test("the schedule has two days, so one squiggle goes between them", () => {
 test("the newest round is listed on its own, first", () => {
   assert.deepEqual(
     versions.filter((version) => version.round === 6).map((version) => version.id),
-    ["v14", "v15"],
+    ["v14", "v15", "v16"],
   );
 });

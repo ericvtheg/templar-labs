@@ -72,10 +72,10 @@ function hotelGaps(page: Page) {
   );
 }
 
-for (const version of ["v10", "v11", "v12", "v13", "v14", "v15"]) {
+for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16"]) {
   const updated = version !== "v10";
-  const textOnly = ["v12", "v13", "v14", "v15"].includes(version);
-  const latest = version === "v14" || version === "v15";
+  const textOnly = ["v12", "v13", "v14", "v15", "v16"].includes(version);
+  const latest = ["v14", "v15", "v16"].includes(version);
 
   test(`${version}: Emma's PDF and notes, on every page`, async ({ page }) => {
     const errors: string[] = [];
@@ -121,6 +121,7 @@ for (const version of ["v10", "v11", "v12", "v13", "v14", "v15"]) {
             : "For the traveler who wants ease and accessibility in the Delano District:",
         ]);
         await expect(page.locator(".v15-notes")).toHaveCount(version === "v15" ? 3 : 0);
+        await expect(page.locator(".v16-notes")).toHaveCount(version === "v16" ? 3 : 0);
         // No booking links exist yet, so none may be invented.
         await expect(page.locator(".v7-hotel__book a[href]")).toHaveCount(0);
         await expect(page.locator(".v10-button")).toHaveText([/^Book/, /^Book/, /^Book/]);
@@ -180,7 +181,7 @@ for (const version of ["v10", "v11", "v12", "v13", "v14", "v15"]) {
   });
 }
 
-for (const version of ["v12", "v13", "v14", "v15"]) {
+for (const version of ["v12", "v13", "v14", "v15", "v16"]) {
   for (const route of ["faq", "things-to-do"]) {
     test(`${version}/${route}: the flowers are at the bottom of the page`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
@@ -203,7 +204,7 @@ for (const version of ["v12", "v13", "v14", "v15"]) {
 
 test("every version and the first website can be opened from the list", async ({ page }) => {
   await open(page, "/");
-  for (let number = 1; number <= 15; number += 1) {
+  for (let number = 1; number <= 16; number += 1) {
     await expect(page.locator(`a.index__card[href="/v${number}"]`)).toHaveCount(1);
   }
   await expect(page.locator('a[href="https://emmaand.ericventor.com"]')).toBeVisible();

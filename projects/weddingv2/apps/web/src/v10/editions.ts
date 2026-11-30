@@ -12,8 +12,9 @@ export type Edition = {
   delanoIntro: "pdf" | "updated";
   /** More space between a hotel's address and its description. */
   roomyHotels: boolean;
-  /** Small bullet points in front of each line of a hotel's description. */
-  hotelBullets: boolean;
+  /** Small bullet points in front of each line of a hotel's description: one under
+   * the other, or in front of the lines where they are, in the middle. */
+  hotelBullets: "none" | "lined-up" | "centered";
   /** "Meet us in Kansas?" is written with a pen, or wiped in word by word. */
   tagline: "pen" | "wipe";
   /** How many times faster than at first the pen writes it. */
@@ -35,7 +36,7 @@ const pdf: Edition = {
   hotels: "pdf",
   delanoIntro: "pdf",
   roomyHotels: false,
-  hotelBullets: false,
+  hotelBullets: "none",
   tagline: "wipe",
   penSpeed: 1,
   bouquet: "swaying",
@@ -62,7 +63,8 @@ export const editions = {
   v12: handwritten,
   v13: flourish,
   v14: still,
-  v15: { ...still, hotelBullets: true },
+  v15: { ...still, hotelBullets: "lined-up" },
+  v16: { ...still, hotelBullets: "centered" },
 } as const satisfies Record<string, Edition>;
 
 export type EditionId = keyof typeof editions;

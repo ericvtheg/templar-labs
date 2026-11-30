@@ -1,4 +1,4 @@
-/* Versions 14 and 15, on top of v10.css. */
+/* Versions 14 to 16, on top of v10.css. */
 
 /* The pen starts sooner, and PenTagline makes every stroke faster. */
 .v10-written [data-quick] .v10-written__pen {
@@ -30,5 +30,17 @@
   height: 5px;
   border-radius: 50%;
   background: currentColor;
+  content: "";
+}
+
+/* Version 16: the lines stay where they are in version 14, with a bullet in front. */
+.v16-notes > li::before {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 0.5em;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 0.18em;
   content: "";
 }

@@ -47,7 +47,7 @@ const rounds: readonly Variant[] = (["v10", "v11", "v12", "v13"] as const).map((
   className: "v7 v8 v10",
 }));
 // Eric and Emma decided that there is no homepage photo.
-const latest: readonly Variant[] = (["v14", "v15"] as const).map((id) => ({
+const latest: readonly Variant[] = (["v14", "v15", "v16"] as const).map((id) => ({
   ...recommended,
   id,
   className: "v7 v8 v10",

@@ -11,6 +11,7 @@ const lines = {
   v13: "flourish",
   v14: "flourish",
   v15: "flourish",
+  v16: "flourish",
 };
 
 for (const [version, line] of Object.entries(lines)) {
@@ -76,7 +77,7 @@ test("the upright line stands between Flight and Getting around on a computer", 
   }
 });
 
-for (const version of ["v12", "v13", "v14", "v15"]) {
+for (const version of ["v12", "v13", "v14", "v15", "v16"]) {
   test(`${version}: the tagline is written letter by letter, once`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto(`/${version}`);

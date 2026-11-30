@@ -171,6 +171,12 @@ export function Schedule() {
 
 /* ---------- Travel ---------- */
 
+const hotelNotes = {
+  none: "v10-hotel__notes",
+  "lined-up": "v10-hotel__notes v15-notes",
+  centered: "v10-hotel__notes v16-notes",
+};
+
 export function Travel() {
   const { page } = useCurrentPage();
   const stayRef = useRef<HTMLElement>(null);
@@ -235,9 +241,7 @@ export function Travel() {
               <a className="v7-hotel__address" href={hotel.mapUrl} target="_blank" rel="noreferrer">
                 {hotel.address}
               </a>
-              <ul
-                className={edition.hotelBullets ? "v10-hotel__notes v15-notes" : "v10-hotel__notes"}
-              >
+              <ul className={hotelNotes[edition.hotelBullets]}>
                 {(edition.hotels === "pdf" ? pdfHotelNotes[hotel.id] : hotel.notes).map((note) => (
                   <li key={note}>{note}</li>
                 ))}

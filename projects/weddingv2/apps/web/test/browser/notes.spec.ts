@@ -1,4 +1,4 @@
-// Emma's notes on version 13, which are versions 14 and 15.
+// Emma's notes on version 13, which are versions 14 to 16.
 
 import { expect, type Page, test } from "@playwright/test";
 
@@ -20,17 +20,17 @@ const written = (page: Page) =>
       ),
     );
 
-test("13 is written in 5.5 seconds, and 14 and 15 in half of that", async ({ page }) => {
+test("13 is written in 5.5 seconds, and 14 to 16 in half of that", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await open(page, "/v13");
   expect(await written(page)).toBeCloseTo(5450, -1);
-  for (const version of ["v14", "v15"]) {
+  for (const version of ["v14", "v15", "v16"]) {
     await open(page, `/${version}`);
     expect(await written(page)).toBeCloseTo(2725, -1);
   }
 });
 
-for (const version of ["v14", "v15"]) {
+for (const version of ["v14", "v15", "v16"]) {
   test(`${version}: the flowers on the homepage do not move, but the others still do`, async ({
     page,
   }) => {
@@ -99,4 +99,27 @@ test("15: every line under every hotel has a bullet, and the bullets line up", a
       true,
     );
   }
+});
+
+test("16: the lines under each hotel break where they do in 14, with a bullet in front", async ({
+  page,
+}) => {
+  const lines = (version: string) =>
+    open(page, `/${version}/travel`).then(() =>
+      page.locator(".v10-hotel__notes > li").evaluateAll((items) =>
+        items.map((item) => {
+          const range = document.createRange();
+          range.selectNodeContents(item);
+          return {
+            height: item.getBoundingClientRect().height,
+            fits: range.getBoundingClientRect().right <= document.documentElement.clientWidth,
+            dot: getComputedStyle(item, "::before").width,
+            align: getComputedStyle(item).textAlign,
+          };
+        }),
+      ),
+    );
+  const plain = await lines("v14");
+  expect(plain).toHaveLength(14);
+  expect(await lines("v16")).toEqual(plain.map((line) => ({ ...line, dot: "5px" })));
 });

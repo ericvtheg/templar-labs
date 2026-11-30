@@ -1,18 +1,18 @@
-// Every word on the current site lives here. Versions 6 to 9 read from this file.
+// The current wording for the animated versions, 8 and 9.
 //
-// Source of truth: Emma's third and fourth Canva exports
-// (projects/weddingv2/reference/round-3 and round-4).
+// Source of truth: Emma's four-page "Wedding Website Save the Dates (1).pdf".
+// The private source PDF is not checked into this public repository.
 // The text is transcribed exactly, except for these typo fixes:
 //   - Letter: "accomadation" -> "accommodation"
+//   - Travel: "plently of options" -> "plenty of options"
 //   - Things to Do: "where you can find grab a coffee" -> "where you can grab a coffee"
 //   - FAQ: "options everyday" -> "options every day"
 //
-// Round four gave each thing to do a photo. Her page for the Cowtown photo
-// repeats the Watermark Books title and text, so that photo is used with the
-// Cowtown entry here.
+// Keep the round-four artwork and photo behavior, including the v8/v9 distinction
+// for photos of Emma and Eric. None of the four PDF pages has a booking URL.
 //
-// Versions 1 to 5 are earlier rounds. They keep the text they were designed
-// around, in site-round-2.ts.
+// Versions 1 to 5 keep site-round-2.ts. Versions 6 and 7 keep site-round-3.ts,
+// preserving their historical wording and measured line breaks.
 
 export type Venue = {
   name: string;
@@ -39,6 +39,8 @@ export type ScheduleEvent = {
 
 export type Hotel = {
   id: string;
+  /** The PDF's introduction; optional for older hotels using the shared button. */
+  intro?: string;
   name: readonly string[];
   address: string;
   mapUrl: string;
@@ -95,7 +97,7 @@ export const schedule = {
       name: "Welcome Party",
       notes: [],
       details:
-        "We’ll have more information about where and when closer to the date. No pressure to attend but if you are in town Friday evening, we’ll be planning a welcome party to say hi before the big day!",
+        "We’ll have more information about the location and time closer to the date. There’s no pressure to attend, but if you are in town Friday evening, we’d love to see you at a welcome party and say hello before the big day!",
       venue: elderslie,
       venueAnnounced: false,
       guestFacing: true,
@@ -113,11 +115,9 @@ export const schedule = {
       id: "wedding",
       day: "Saturday, September 25",
       name: "The Wedding",
-      time: "5:00 PM - 10:30 PM",
-      notes: ["Please plan to arrive and be seated by 4:45 PM."],
+      notes: [],
       venue: botanica,
       venueAnnounced: true,
-      venueNote: "If you choose to drive, there is a large parking lot",
       guestFacing: true,
     },
   ],
@@ -144,7 +144,7 @@ export const travel = {
       label: "Getting around",
       paragraphs: [
         "Wichita is easiest to get around with a car. But, depending on where you stay, it is possible to do the weekend without a rental car.",
-        "Uber and Lyft are available, although there are fewer drivers than you may be used to in Los Angeles. If you plan to use rideshare for the wedding, we recommend scheduling your ride ahead of time and allowing extra time.",
+        "Uber and Lyft are available, although there are fewer drivers than you may be used to in a bigger city. If you plan to use rideshare for the wedding, we recommend allowing extra time to request your ride.",
         "If you stay at any of the hotels below, there are plenty of food, coffee shops & bars within walking distance.",
       ],
     },
@@ -152,43 +152,56 @@ export const travel = {
 } as const;
 
 export const stay = {
-  title: "Travel",
+  title: "Hotels",
   intro: [
     "Here are three hotel options we have reserved room blocks at.",
-    "Click the button to book a room at the group rate.",
+    "To book a room with the group rate you must use the links below.",
   ],
+  // The shared button also serves v1-v7; keep its existing accessible label.
   bookLabel: "Book a room",
   bookPendingNote: "Booking link coming soon",
   hotels: [
     {
-      id: "hotel-at-old-town",
-      name: ["Hotel At Old Town"],
-      address: "830 E 1st St N, Wichita, KS 67202",
-      mapUrl: mapUrl("Hotel At Old Town, 830 E 1st St N, Wichita, KS 67202"),
-      notes: [
-        "10 minute car ride to wedding venue",
-        "Tons of food and bar options in walking distance",
-      ],
-      bookingUrl: null,
-    },
-    {
       id: "ambassador-hotel",
+      intro: "If you want a luxury boutique hotel in the heart of Downtown:",
       name: ["Ambassador Hotel Wichita,", "Autograph Collection"],
       address: "104 S Broadway, Wichita, KS 67202",
       mapUrl: mapUrl("Ambassador Hotel Wichita, 104 S Broadway, Wichita, KS 67202"),
       notes: [
+        "4 star hotel",
         "10 minute car ride to wedding venue",
-        "Food & coffee options within walking distance",
-        "Offers a free shuttle for a 5 mile radius",
+        "In Downtown Wichita with food & coffee options within walking distance",
+        "Offers free airport shuttle",
+        "Has a fun speakeasy bar in the basement",
       ],
       bookingUrl: null,
     },
     {
-      id: "hilton-garden-inn",
-      name: ["Hilton Garden Inn"],
-      address: "401 E Douglas Ave, Wichita, KS 67202",
-      mapUrl: mapUrl("Hilton Garden Inn, 401 E Douglas Ave, Wichita, KS 67202"),
-      notes: ["8 minute drive to wedding venue", "Some food and coffee within walking distance"],
+      id: "hotel-at-old-town",
+      intro: "If you want to be near nightlife & the historic Old Town:",
+      name: ["Hotel At Old Town"],
+      address: "830 E 1st St N, Wichita, KS 67202",
+      mapUrl: mapUrl("Hotel At Old Town, 830 E 1st St N, Wichita, KS 67202"),
+      notes: [
+        "3 star hotel",
+        "10 minute car ride to wedding venue",
+        "In the historic Old Town with food, coffee and bar options in walking distance",
+      ],
+      bookingUrl: null,
+    },
+    {
+      id: "home2-suites",
+      intro: "For the traveler who wants ease and accessibility in the Delano District:",
+      name: ["Home2 Suites by Hilton Wichita Downtown Delano"],
+      address: "200 N Sycamore St, Wichita, KS 67203",
+      mapUrl: mapUrl(
+        "Home2 Suites by Hilton Wichita Downtown Delano, 200 N Sycamore St, Wichita, KS 67203",
+      ),
+      notes: [
+        "3 star hotel",
+        "6 minute car ride to wedding venue",
+        "In the Delano district with food, coffee and breweries walking distance",
+      ],
       bookingUrl: null,
     },
   ],
@@ -206,7 +219,7 @@ export const thingsToDo = {
     {
       id: "dead-center-vintage",
       title: "Shop at Dead Center Vintage",
-      text: "Thrifting in the Midwest is the best! Emma’s matron of honor, Kenzie, and our officiant, Laz, have owned this store for seven years. Stop by and check out their amazing collection!",
+      text: "Thrifting in the Midwest is the best! Our matron of honor, Kenzie, and our officiant, Laz, have owned this store for seven years. Stop by and check out their amazing collection!",
       photo: {
         file: "dead-center-vintage.jpg",
         alt: "Racks of colorful vintage clothes inside Dead Center Vintage.",
@@ -266,6 +279,13 @@ export const faq = {
   // Each answer is a list of paragraphs.
   items: [
     {
+      id: "dress-code",
+      question: "What is the dress code?",
+      answer: [
+        "Cocktail/Semi-Formal. Dresses, midi, maxi or mini, jumpsuits, suits, dress pants, button-downs, and dress shoes are all great options. Please no jeans!",
+      ],
+    },
+    {
       id: "indoor-or-outdoors",
       question: "Is the wedding indoor or outdoors?",
       answer: [
@@ -277,13 +297,6 @@ export const faq = {
       question: "What is the weather like in Kansas?",
       answer: [
         "Late September in Wichita is usually lovely, with daytime highs around 80°F (27°C) and evening temperatures dropping to around 65°F (18°C). We recommend bringing a light jacket if you get cold at night. Kansas weather can be very unpredictable, so make sure to check the forecast that weekend!",
-      ],
-    },
-    {
-      id: "dress-code",
-      question: "What is the dress code?",
-      answer: [
-        "Cocktail/Semi-Formal. Dresses, midi, maxi or mini, jumpsuits, suits, dress pants, button-downs, and dress shoes are all great options. Please no jeans!",
       ],
     },
     {
@@ -303,7 +316,7 @@ export const faq = {
     {
       id: "open-bar",
       question: "Is there an open bar?",
-      answer: ["Hell yeah! There will be an open bar with beer, wine and cocktail options."],
+      answer: ["Yes, girl!"],
     },
     {
       id: "getting-to-wichita",
@@ -323,8 +336,8 @@ export const faq = {
       id: "rental-car",
       question: "Do I need a rental car in Wichita?",
       answer: [
-        "It’s up to you! You can definitely navigate Wichita without a car but allow extra time for requesting Ubers or Lyfts. There are Ubers in Wichita but definitely not as many as a city like Los Angeles. So if you plan to Uber to the wedding venue, just make sure you arrive extra early.",
-        "Some downtown hotels offer a free airport shuttle if you contact them ahead of time. And if you stay downtown, although the streets aren’t bustling, there are walkable food and coffee options in the area.",
+        "It’s up to you! You can get around using rideshare services like Uber and Lyft, but keep in mind there aren't as many drivers available as you might be used to in a larger city. So if you plan to rideshare to the wedding venue, just make sure you arrive extra early.",
+        "All the hotels we reserved room blocks at are walking distance to food, coffee and bars. Some downtown hotels offer a free airport shuttle if you contact them ahead of time.",
       ],
     },
   ],

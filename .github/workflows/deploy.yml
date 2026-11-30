@@ -18,6 +18,7 @@ on:
         options:
           - all
           - emma-eric-wedding
+          - weddingv2
           - la-property-watch
           - templar-auth
 
@@ -30,8 +31,8 @@ jobs:
     name: Deploy projects
     runs-on: ubuntu-24.04
     concurrency:
-      # Shared-auth-only releases do not touch Property Watch's ingestion DB.
-      group: ${{ inputs.project == 'templar-auth' && 'deploy-templar-auth' || 'la-property-ingestion' }}
+      # Shared-auth and static wedding releases do not touch the ingestion DB.
+      group: ${{ inputs.project == 'weddingv2' && 'deploy-weddingv2' || inputs.project == 'templar-auth' && 'deploy-templar-auth' || 'la-property-ingestion' }}
       cancel-in-progress: false
 
     steps:
@@ -58,6 +59,11 @@ jobs:
             pnpm exec biome lint projects/la-property-watch
             pnpm --filter la-property-watch check
             pnpm --filter la-property-watch-web typecheck
+          elif [ "${{ inputs.project }}" = "weddingv2" ]; then
+            pnpm check:monorepo
+            pnpm format:check
+            pnpm exec biome lint projects/weddingv2
+            pnpm --filter weddingv2 check
           elif [ "${{ inputs.project }}" = "templar-auth" ]; then
             pnpm --filter @templar/auth check
             pnpm --filter templar-auth-web check
@@ -71,6 +77,13 @@ jobs:
           pnpm --filter la-property-watch-web exec playwright install --with-deps chromium
           pnpm --filter la-property-watch-web test:e2e
 
+      - name: Verify wedding design in desktop and mobile browsers
+        if: inputs.project == 'weddingv2'
+        run: |
+          pnpm --filter weddingv2-web exec playwright install --with-deps chromium
+          pnpm --filter weddingv2-web build
+          pnpm --filter weddingv2-web test:e2e
+
       - name: Run database migrations
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -80,6 +93,8 @@ jobs:
             pnpm db:migrate:prod emma-eric-wedding
           elif [ "${{ inputs.project }}" = "la-property-watch" ]; then
             pnpm db:migrate:prod la-property-watch
+          elif [ "${{ inputs.project }}" = "weddingv2" ]; then
+            printf '%s\n' 'Static wedding site: no database migrations.'
           elif [ "${{ inputs.project }}" = "templar-auth" ]; then
             # Shared auth owns package migrations through Alchemy, not scripts/db.mjs.
             printf '%s\n' 'Shared auth migrations are managed by its deployment.'
@@ -108,6 +123,8 @@ jobs:
         run: |
           if [ "${{ inputs.project }}" = "emma-eric-wedding" ]; then
             pnpm --filter emma-eric-wedding run deploy
+          elif [ "${{ inputs.project }}" = "weddingv2" ]; then
+            pnpm --filter weddingv2 run deploy
           elif [ "${{ inputs.project }}" = "la-property-watch" ]; then
             pnpm --filter la-property-watch run deploy
           elif [ "${{ inputs.project }}" = "templar-auth" ]; then
@@ -155,7 +172,7 @@ jobs:
           PY
 
       - name: Upload prepared China audio
-        if: inputs.project != 'emma-eric-wedding' && inputs.project != 'la-property-watch' && inputs.project != 'templar-auth'
+        if: inputs.project != 'emma-eric-wedding' && inputs.project != 'weddingv2' && inputs.project != 'la-property-watch' && inputs.project != 'templar-auth'
         timeout-minutes: 20
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

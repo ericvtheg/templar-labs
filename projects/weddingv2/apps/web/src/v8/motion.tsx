@@ -40,10 +40,29 @@ function useInView<T extends Element>() {
 
 type SquiggleProps = { className?: string; vertical?: boolean };
 
-/**
- * A hand-drawn wavy line, in place of a straight rule. It draws itself when it
- * scrolls into view, then keeps flowing slowly.
- */
+// A single continuous, unevenly looped pen stroke inspired by Emma's reference.
+// Unlike a tiled sine wave, the curls vary in size, direction and spacing.
+const loopingLine = [
+  "M 7 28",
+  "C 40 12 76 5 111 16",
+  "C 132 23 145 39 134 40",
+  "C 121 41 129 20 144 17",
+  "C 170 7 181 32 209 31",
+  "C 236 30 245 4 230 5",
+  "C 211 6 212 40 239 41",
+  "C 264 44 287 25 280 17",
+  "C 274 9 262 18 269 27",
+  "C 278 39 302 28 320 18",
+  "C 349 2 386 10 404 22",
+  "C 425 38 414 44 407 36",
+  "C 396 21 413 13 436 19",
+  "C 474 31 501 36 526 26",
+  "C 545 18 537 7 529 13",
+  "C 518 23 537 30 558 26",
+  "C 580 23 599 15 613 21",
+].join(" ");
+
+/** A looping line that draws on first entry, then stays completely still. */
 export function Squiggle({ className, vertical = false }: SquiggleProps) {
   const [ref, inView] = useInView<HTMLDivElement>();
 
@@ -55,7 +74,16 @@ export function Squiggle({ className, vertical = false }: SquiggleProps) {
       data-in={inView ? "true" : undefined}
       aria-hidden="true"
     >
-      <span />
+      <svg
+        viewBox={vertical ? "0 0 48 620" : "0 0 620 48"}
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <g transform={vertical ? "translate(48 0) rotate(90)" : undefined}>
+          <path d={loopingLine} pathLength="1" />
+        </g>
+      </svg>
     </div>
   );
 }

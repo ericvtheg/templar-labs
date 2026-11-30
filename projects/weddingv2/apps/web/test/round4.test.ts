@@ -17,7 +17,7 @@ test("the newest versions are listed first", () => {
 
 test("Emma's new wording for Dead Center Vintage is in", () => {
   const [first] = thingsToDo.activities;
-  assert.ok(first.text.includes("Emma’s matron of honor, Kenzie, and our officiant, Laz"));
+  assert.ok(first.text.includes("Our matron of honor, Kenzie, and our officiant, Laz"));
 });
 
 test("every thing to do has a photo with a description", () => {

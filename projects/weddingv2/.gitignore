@@ -1,5 +1,6 @@
 scratch/
 __pycache__/
+apps/web/test/.results/
 
 # Personal photos. This repository is public, so photos that show Emma and Eric
 # (and Emma's Canva exports that contain them) stay local until they decide to

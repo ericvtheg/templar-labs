@@ -28,7 +28,7 @@ import {
   stay,
   thingsToDo,
   travel,
-} from "../content/site.ts";
+} from "../content/site-round-3.ts";
 import { BookButton, useCurrentPage } from "../shared/chrome.tsx";
 import { usePageTitle } from "../shared/hooks.ts";
 import { photoUrl } from "../shared/photoFiles.ts";

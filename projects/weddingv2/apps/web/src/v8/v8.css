@@ -1,7 +1,7 @@
 /* v8 and v9: v7's layout with Emma's round-four changes.
  *
  * Motion here is slow and small on purpose, so the pages stay easy to read:
- *   - squiggly lines draw in once, then drift
+ *   - looping squiggles draw in once, then stay completely still
  *   - flower drawings lean a few pixels in a breeze
  *   - "Meet us in Kansas?" writes itself once, when the page opens
  * Everything stops under prefers-reduced-motion (see the end of the file). */
@@ -29,50 +29,47 @@
 
 .v8-squiggle {
   position: relative;
-  height: 10px;
-  overflow: hidden;
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 0;
+  width: 100%;
+  height: clamp(26px, 3vw, 36px);
+  color: var(--squiggle);
 }
 
-.v8-squiggle[data-in] {
-  clip-path: inset(0);
-}
-
-/* The line is one period longer than its box, and slides back by one period. */
-.v8-squiggle span {
+.v8-squiggle svg {
   position: absolute;
-  inset: 0 -96px 0 0;
-  background: var(--squiggle);
-  mask: url("../assets/round-4/squiggle.svg") 0 50% / 96px 10px repeat-x;
-  animation: v8-flow 7s linear infinite;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.v8-squiggle path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.v8-squiggle[data-in] path {
+  animation: v8-squiggle-draw 1.6s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 .v8-squiggle[data-vertical] {
-  width: 10px;
+  width: clamp(26px, 3vw, 36px);
   height: auto;
-  clip-path: inset(0 0 100% 0);
+  align-self: stretch;
 }
 
-.v8-squiggle[data-vertical][data-in] {
-  clip-path: inset(0);
-}
-
-.v8-squiggle[data-vertical] span {
-  inset: 0 0 -96px 0;
-  mask: url("../assets/round-4/squiggle-vertical.svg") 50% 0 / 10px 96px repeat-y;
-  animation-name: v8-flow-down;
-}
-
-@keyframes v8-flow {
-  to {
-    transform: translateX(-96px);
+@keyframes v8-squiggle-draw {
+  from {
+    stroke-dashoffset: 1;
   }
-}
-
-@keyframes v8-flow-down {
   to {
-    transform: translateY(-96px);
+    stroke-dashoffset: 0;
   }
 }
 
@@ -201,8 +198,7 @@
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 }
 
-.v8-columns__level,
-.v8-hotel__rule {
+.v8-columns__level {
   display: none;
 }
 
@@ -212,6 +208,47 @@
 
 .v8-stay.v7-stay {
   padding-top: calc(var(--space) * 0.55);
+}
+
+/* Emma's updated PDF gives each hotel its own centered block. */
+.v8-stay > .v7-heading {
+  margin-bottom: 24px;
+}
+
+.v8 .v7-hotels {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(44px, 6vw, 72px);
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.v8 .v7-hotel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: 0;
+}
+
+.v8-hotel__intro {
+  max-width: 48ch;
+  margin-bottom: 14px;
+  font-size: var(--body);
+  font-style: italic;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.v8-hotel__name {
+  font-size: var(--title);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.v8-hotel__rule {
+  display: block;
+  align-self: stretch;
+  margin-bottom: clamp(28px, 4vw, 48px);
 }
 
 /* Things to Do: text, a squiggle, then the photo */
@@ -299,13 +336,12 @@
 /* No motion for people who ask for less of it */
 
 @media (prefers-reduced-motion: reduce) {
-  .v8-squiggle,
-  .v8-squiggle[data-vertical] {
-    clip-path: none;
-    transition: none;
+  .v8-squiggle path,
+  .v8-squiggle[data-in] path {
+    stroke-dashoffset: 0;
+    animation: none;
   }
 
-  .v8-squiggle span,
   .v8-sway__moving,
   .v8-bloom,
   .v8-grow,

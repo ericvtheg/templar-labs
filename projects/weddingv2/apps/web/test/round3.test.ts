@@ -4,7 +4,15 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { versions } from "../src/content/pages.ts";
 import { heroPhoto } from "../src/content/photos.ts";
-import { faq, guestEvents, home, schedule, stay, thingsToDo, travel } from "../src/content/site.ts";
+import {
+  faq,
+  guestEvents,
+  home,
+  schedule,
+  stay,
+  thingsToDo,
+  travel,
+} from "../src/content/site-round-3.ts";
 import { lineEnds, linesFor, place } from "../src/v6/spec.ts";
 
 const everything = JSON.stringify({ home, schedule, travel, stay, thingsToDo, faq });

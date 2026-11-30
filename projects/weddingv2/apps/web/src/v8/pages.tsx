@@ -211,6 +211,7 @@ export function Travel() {
       <Squiggle className="v8-divider" />
 
       <section ref={stayRef} className="v7-section v7-stay v8-stay">
+        <h2 className="v7-heading">{stay.title}</h2>
         <p className="v7-stay__intro">
           {stay.intro.map((line) => (
             <span key={line}>{line} </span>
@@ -220,11 +221,12 @@ export function Travel() {
           {stay.hotels.map((hotel, index) => (
             <li key={hotel.id} className="v7-hotel">
               {index > 0 && <Squiggle className="v8-hotel__rule" />}
-              <h2>
+              <p className="v8-hotel__intro">{hotel.intro}</p>
+              <h3 className="v8-hotel__name">
                 {hotel.name.map((line) => (
                   <span key={line}>{line} </span>
                 ))}
-              </h2>
+              </h3>
               <a className="v7-hotel__address" href={hotel.mapUrl} target="_blank" rel="noreferrer">
                 {hotel.address}
               </a>

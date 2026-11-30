@@ -12,7 +12,7 @@ Live at <https://weddingv2.ericventor.com>. The pages ask search engines not to 
 pnpm --filter weddingv2-web dev
 ```
 
-Open <http://127.0.0.1:5191>. The root page links to the three versions.
+Open <http://127.0.0.1:5191>. The root page links to all nine versions.
 
 | Path | Version |
 | --- | --- |
@@ -30,15 +30,26 @@ Every page has its own URL in every version: `schedule`, `travel`, `stay`, `thin
 
 ## Deploy it
 
-A push to `main` deploys it through the repo's Deploy workflow. `alchemy.run.ts` publishes the built site to Cloudflare as static assets, with a fallback to the app shell so deep links work. To take it down, run `pnpm --filter weddingv2 run destroy` with the `templar-labs` Alchemy profile. (The Destroy project workflow in GitHub only lists some projects, and this is not one of them.)
+A push to `main` deploys it through the repo's Deploy workflow. A scoped release is also available with `gh workflow run deploy.yml --ref main -f project=weddingv2 -f refresh_sources=false`: it runs wedding-specific checks and desktop/mobile browser acceptance, deploys only this static site, and does not run database migrations or upload another app's assets. `alchemy.run.ts` publishes the built site to Cloudflare as static assets, with a fallback to the app shell so deep links work. To take it down, run `pnpm --filter weddingv2 run destroy` with the `templar-labs` Alchemy profile. (The Destroy project workflow in GitHub only lists some projects, and this is not one of them.)
 
-## Versions 8 and 9: animation and round four
+## Versions 8 and 9: current information and animation
+
+The latest supplied **Wedding Website Save the Dates (1).pdf** updates these two versions only:
+
+- Revised welcome-party wording; no wedding time, arrival deadline or parking note is published in the new PDF, so those older details are no longer shown.
+- Revised rideshare advice and three vertically stacked hotel recommendations: Ambassador, Hotel At Old Town, and Home2 Suites by Hilton Wichita Downtown Delano. Each includes the PDF's intro, address and notes.
+- Dress code first in the FAQ, the new open-bar answer, updated rental-car guidance and “Our matron of honor” wording.
+- Continuous, irregularly looping SVG lines inspired by Emma's reference. Each draws **once** on first entry, then remains still, including after scrolling away and back. Reduced-motion preference shows the complete static line immediately. The existing flower and tagline behavior is unchanged.
+
+All four PDF pages and its link annotations were checked. It contains no booking URLs, so booking links stay explicitly “coming soon”; no URLs or event details are inferred. The PDF and personal photos are not added to the public repository. Versions 6 and 7 retain their previous text in `src/content/site-round-3.ts`; versions 1 to 5 remain unchanged.
+
+### Earlier round-four changes
 
 Emma's notes after versions 6 and 7, and her fourth export (`reference/round-4`), are in both:
 
 | Her note | What versions 8 and 9 do |
 | --- | --- |
-| Make any of the straight lines an animated squiggly line | Every rule is a hand-drawn wavy line (`Squiggle` in `src/v8/motion.tsx`). It draws itself when it scrolls into view, then drifts slowly |
+| Make any of the straight lines an animated squiggly line | Every rule uses `Squiggle` in `src/v8/motion.tsx`. Per her latest request, it now draws a looping stroke once and stops, rather than drifting |
 | Animate the flowers | The bouquet opens when the page loads. All three drawings then sway a few pixels, as if in a breeze. A planter box or log at the bottom of a drawing stays still |
 | Or animate and write "Meet us in Kansas?" | It writes itself, word by word, when the homepage opens |
 | A line after Getting around, before the hotels | Added, as a squiggle |
@@ -70,7 +81,7 @@ Her third export is in `reference/round-3`. What changed from round two, and is 
 - On a phone, the Menu button stays pinned to the top-right corner while the page scrolls (`pinnedMenu` in `src/App.tsx`)
 - The flower beside the open FAQ question is a cosmos (`src/assets/round-3/cosmos.svg`)
 
-Their words are in `src/content/site.ts`. Versions 1 to 5 keep the text they were designed around, in `site-round-2.ts`.
+Their words are frozen in `src/content/site-round-3.ts`. Versions 1 to 5 keep the text they were designed around, in `site-round-2.ts`. Versions 8 and 9 use the latest `site.ts`.
 
 **What version 7 changes from version 6**
 
@@ -122,11 +133,13 @@ The first round used Montserrat, Lustria and Nothing You Could Do for three of t
 
 ## Change the content
 
-All three versions read the same files in `apps/web/src/content/`.
+Content lives in `apps/web/src/content/`. Historical versions keep their own snapshots.
 
 | File | What it holds |
 | --- | --- |
-| `site.ts` | Every word: names, date, letter, events, travel, hotels, things to do and FAQ |
+| `site.ts` | Current v8/v9 names, date, letter, events, travel, hotels, things to do and FAQ |
+| `site-round-3.ts` | Frozen text for v6/v7 |
+| `site-round-2.ts` | Frozen text for v1–v5 |
 | `photos.ts` | The photo slots. This is the one file to edit when the engagement photos arrive |
 | `pages.ts` | Page slugs, nav labels and the version list |
 
@@ -180,6 +193,9 @@ Those three steps apply to versions 1 to 3. **Versions 4 and 5 use Emma's coral 
 
 ```sh
 pnpm --filter weddingv2-web check   # typecheck, lint and content tests
+pnpm --filter weddingv2-web build && pnpm --filter weddingv2-web test:e2e
+# Repeat the same read-only browser acceptance against production:
+WEDDING_BASE_URL=https://weddingv2.ericventor.com pnpm --filter weddingv2-web test:e2e
 pnpm --filter weddingv2-web shots   # screenshots of every page at 1440x900, 1366x768 and 390x844
 node apps/web/tools/audit.mjs       # text contrast and tap-target audit (run from this folder)
 node apps/web/tools/frames.mjs      # the v3 envelope and card animations as stills

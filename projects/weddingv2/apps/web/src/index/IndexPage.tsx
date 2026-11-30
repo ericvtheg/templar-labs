@@ -27,10 +27,12 @@ const stems: Record<VersionId, string> = {
   v18: art.stemBuds,
   v19: art.growCosmos,
   v20: art.stemSprig,
+  v21: art.stemLily,
 };
 
 const rounds = [
-  { round: 8, label: "Emma’s latest notes" },
+  { round: 9, label: "Emma’s latest notes" },
+  { round: 8, label: "Emma’s notes on 17" },
   { round: 7, label: "Emma’s notes on 14 to 16" },
   { round: 6, label: "Emma’s notes on 13" },
   { round: 5, label: "Emma’s PDF and notes" },

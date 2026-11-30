@@ -1,4 +1,4 @@
-// Emma's notes on version 13, which are versions 14 to 16, and the ones after, 17 to 20.
+// Emma's notes on version 13, which are versions 14 to 16, and the ones after, 17 to 21.
 
 import { expect, type Page, test } from "@playwright/test";
 
@@ -23,7 +23,7 @@ const written = async (page: Page, version: string) => {
     );
 };
 
-test("13 is written in 5.5 seconds, 14 to 17 in half of that, and 18 to 20 in half again", async ({
+test("13 is written in 5.5 seconds, 14 to 17 in half of that, and 18 to 21 in half again", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -31,12 +31,12 @@ test("13 is written in 5.5 seconds, 14 to 17 in half of that, and 18 to 20 in ha
   for (const version of ["v14", "v15", "v16", "v17"]) {
     expect(await written(page, version)).toBeCloseTo(2725, -1);
   }
-  for (const version of ["v18", "v19", "v20"]) {
+  for (const version of ["v18", "v19", "v20", "v21"]) {
     expect(await written(page, version)).toBeCloseTo(1362.5, -1);
   }
 });
 
-for (const version of ["v14", "v15", "v16", "v17", "v18", "v19", "v20"]) {
+for (const version of ["v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21"]) {
   test(`${version}: the flowers on the homepage do not move`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await open(page, `/${version}`);
@@ -50,7 +50,7 @@ for (const version of ["v14", "v15", "v16", "v17", "v18", "v19", "v20"]) {
       const art = page.locator(".v10-ground__art");
       await expect(art).toBeVisible();
       const moving = await art.evaluate((el) => el.getAnimations({ subtree: true }).length);
-      if (["v17", "v18", "v19", "v20"].includes(version)) {
+      if (["v17", "v18", "v19", "v20", "v21"].includes(version)) {
         expect(moving).toBe(0);
         await expect(page.locator(".v8-sway__moving, .v8-grow")).toHaveCount(0);
       } else {
@@ -120,6 +120,7 @@ for (const version of ["v15", "v19"]) {
 for (const [version, without] of [
   ["v16", "v14"],
   ["v20", "v18"],
+  ["v21", "v18"],
 ] as const) {
   test(`${version}: the lines under each hotel break as in ${without}, with a bullet in front`, async ({
     page,
@@ -159,4 +160,134 @@ test("17: the flowers on the FAQ and Things to Do are where they are in 14", asy
     }
     expect(boxes[1]).toEqual(boxes[0]);
   }
+});
+
+/** The lines of text in the element, as they are on screen. */
+const linesOf = (page: Page, selector: string) =>
+  page.locator(selector).evaluate((element) => {
+    const lines: string[] = [];
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    let top = Number.NEGATIVE_INFINITY;
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const text = node.textContent ?? "";
+      for (let at = 0; at < text.length; at += 1) {
+        const range = document.createRange();
+        range.setStart(node, at);
+        range.setEnd(node, at + 1);
+        const box = range.getBoundingClientRect();
+        if (box.width > 0) {
+          if (Math.abs(box.top - top) > 5) {
+            lines.push("");
+            top = box.top;
+          }
+          lines.push(`${lines.pop() ?? ""}${text[at]}`);
+        }
+      }
+    }
+    return lines.map((line) => line.trim());
+  });
+
+test("21: the sentence about the group rate starts on its own line at every width", async ({
+  page,
+}) => {
+  const { width = 1440 } = page.viewportSize() ?? {};
+  for (const size of width < 600 ? [320, 360, 390, 430] : [600, 768, 861, 1024, 1440, 1920]) {
+    await page.setViewportSize({ width: size, height: 800 });
+    await open(page, "/v21/travel");
+    const lines = await linesOf(page, ".v7-stay__intro");
+    const second = lines.findIndex((line) => line.startsWith("To book a room"));
+    expect(lines.slice(0, second).join(" "), `at ${size}px`).toBe(
+      "Here are three hotel options we have reserved room blocks at.",
+    );
+    expect(lines.slice(second).join(" "), `at ${size}px`).toBe(
+      "To book a room with the group rate you must use the links below.",
+    );
+  }
+});
+
+for (const route of ["", "schedule"]) {
+  test(`21/${route}: Botanica's address is a map link with the line the hotel addresses have`, async ({
+    page,
+    context,
+  }) => {
+    const line = (selector: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((link) => {
+          const style = getComputedStyle(link);
+          return [
+            style.textDecorationLine,
+            style.textDecorationColor,
+            style.textDecorationThickness,
+            Number.parseFloat(style.textUnderlineOffset) / Number.parseFloat(style.fontSize),
+          ];
+        });
+    await open(page, "/v21/travel");
+    const hotel = await line(".v7-hotel__address");
+    expect(hotel[0]).toBe("underline");
+
+    const address = page.getByRole("link", { name: "701 Amidon St, Wichita, KS 67203" });
+    await open(page, `/v20/${route}`);
+    await expect(address).toHaveCSS("text-decoration-line", "none");
+    const before = await address.boundingBox();
+
+    await open(page, `/v21/${route}`);
+    const venue = await line(".v7-event__venue a");
+    expect(venue.slice(0, 3)).toEqual(hotel.slice(0, 3));
+    expect(Number(venue[3])).toBeCloseTo(Number(hotel[3]), 2);
+    // The line changes nothing about where the address is.
+    const after = await address.boundingBox();
+    expect([after?.x, after?.width, after?.height]).toEqual([
+      before?.x,
+      before?.width,
+      before?.height,
+    ]);
+
+    // Google is not part of this test, so nothing is sent to it.
+    await context.route(/google\.com/, (request) =>
+      request.fulfill({ contentType: "text/html", body: "<title>map</title>" }),
+    );
+    const opened = context.waitForEvent("page");
+    await address.click();
+    const tab = await opened;
+    await tab.waitForURL(/google\.com\/maps\/search\/\?api=1&query=Botanica.*701%20Amidon/);
+  });
+}
+
+test("21: the RSVP question comes after the weather, and opens its answer", async ({ page }) => {
+  await open(page, "/v21/faq");
+  const questions = await page.locator(".v7-faq__item button").allTextContents();
+  const weather = questions.indexOf("What is the weather like in Kansas?");
+  expect(questions.slice(weather, weather + 3)).toEqual([
+    "What is the weather like in Kansas?",
+    "How do I RSVP?",
+    "Are kids allowed?",
+  ]);
+  await page.getByRole("button", { name: "How do I RSVP?", exact: true }).click();
+  await expect(page.locator(".v7-faq__answer")).toHaveText([
+    "Once formal invitations have been mailed, an RSVP option will become available on our wedding website. You’ll be able to submit your response directly through the site!",
+  ]);
+});
+
+test("21: the flower beside the open question has round petals, where 20's has teeth", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const flower = async (version: string) => {
+    await open(page, `/${version}/faq`);
+    const element = page.locator(".v7-faq__flower").first();
+    await expect(element).toHaveCSS("opacity", "1");
+    const box = await element.boundingBox();
+    return {
+      image: await element.evaluate((el) => getComputedStyle(el).backgroundImage),
+      size: await element.evaluate((el) => getComputedStyle(el).backgroundSize),
+      box: [box?.x, box?.y, box?.width, box?.height],
+    };
+  };
+  const before = await flower("v20");
+  const after = await flower("v21");
+  expect(after.image).not.toBe(before.image);
+  expect(after.image).toMatch(/^url\(/);
+  expect([after.size, after.box]).toEqual([before.size, before.box]);
 });

@@ -35,6 +35,18 @@ export type Edition = {
   /** The answer that says the ceremony is on grass, and from version 18 on with a
    * period in place of an exclamation point. */
   grassNote: "indoor-or-outdoors" | "dress-code" | "dress-code-period";
+  /** Whose name is first on the homepage. */
+  names: "emma-first" | "eric-first";
+  /** The two sentences above the hotels run on when the window is narrow, or the
+   * second one always starts on a line of its own. */
+  hotelsIntro: "run-on" | "own-lines";
+  /** A line under the address of the wedding, like the ones under the hotels', so
+   * that it looks like the link it is. */
+  addressLine: boolean;
+  /** The question about how to RSVP, in the FAQ. */
+  rsvpQuestion: boolean;
+  /** How the petals of the flower beside the open FAQ question end. */
+  petals: "toothed" | "round";
 };
 
 const pdf: Edition = {
@@ -52,6 +64,11 @@ const pdf: Edition = {
   thingPhotos: true,
   scheduleSquiggle: false,
   grassNote: "indoor-or-outdoors",
+  names: "emma-first",
+  hotelsIntro: "run-on",
+  addressLine: false,
+  rsvpQuestion: false,
+  petals: "toothed",
 };
 const brush: Edition = { ...pdf, squiggle: "brush", hotels: "updated", roomyHotels: true };
 const handwritten: Edition = { ...brush, tagline: "pen", flowers: "bottom", thingPhotos: false };
@@ -71,6 +88,7 @@ const linked: Edition = {
   penSpeed: 4,
   grassNote: "dress-code-period",
 };
+const linkedCentered: Edition = { ...linked, hotelBullets: "centered" };
 
 export const editions = {
   v10: pdf,
@@ -83,7 +101,15 @@ export const editions = {
   v17: quiet,
   v18: linked,
   v19: { ...linked, hotelBullets: "lined-up" },
-  v20: { ...linked, hotelBullets: "centered" },
+  v20: linkedCentered,
+  v21: {
+    ...linkedCentered,
+    names: "eric-first",
+    hotelsIntro: "own-lines",
+    addressLine: true,
+    rsvpQuestion: true,
+    petals: "round",
+  },
 } as const satisfies Record<string, Edition>;
 
 export type EditionId = keyof typeof editions;

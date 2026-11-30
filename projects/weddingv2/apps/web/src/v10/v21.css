@@ -1,0 +1,21 @@
+/* Version 21, on top of v18.css. */
+
+/* Each of the two sentences above the hotels starts on a line of its own. Where one
+   does not fit on a line, its lines are about equally long. */
+.v21-intro span {
+  display: block;
+  text-wrap: balance;
+}
+
+/* The same line the hotel addresses have. */
+.v21-address {
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+/* The flower beside the open FAQ question, with round petals. */
+.v21-petals .v7-faq__flower {
+  background-image: url("../assets/round-9/cosmos.svg");
+}

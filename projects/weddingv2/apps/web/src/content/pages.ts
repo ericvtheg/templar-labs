@@ -21,7 +21,8 @@ export type VersionId =
   | "v17"
   | "v18"
   | "v19"
-  | "v20";
+  | "v20"
+  | "v21";
 
 export type Page = {
   id: PageId;
@@ -53,28 +54,35 @@ export type Version = {
   name: string;
   blurb: string;
   /** 1 is the first exploration. 2 follows Emma's feedback on it. */
-  round: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+  round: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 };
 
 export const versions: readonly Version[] = [
   {
+    id: "v21",
+    number: "21",
+    name: "Newest",
+    blurb: "20 with Eric first, Botanica’s address underlined, the RSVP question and round petals.",
+    round: 9,
+  },
+  {
     id: "v18",
     number: "18",
-    name: "Newest",
+    name: "Booking links",
     blurb: "17 with two booking links, the new hotel details, faster handwriting and a period.",
     round: 8,
   },
   {
     id: "v19",
     number: "19",
-    name: "Newest, bullets in a line",
+    name: "Links, bullets in a line",
     blurb: "Exactly 18, with small bullet points under each hotel, one under the other.",
     round: 8,
   },
   {
     id: "v20",
     number: "20",
-    name: "Newest, centered bullets",
+    name: "Links, centered bullets",
     blurb: "Exactly 18, with a small bullet point in front of each centered line.",
     round: 8,
   },

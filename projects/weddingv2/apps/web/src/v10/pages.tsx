@@ -1,13 +1,14 @@
 // Versions 10 and up: Emma's PDF, then each round of her notes on it. editions.ts
 // says what each version has. They start from version 8, which stays as it was.
 // The layout styles are v7's and v8's. v10.css adds the rest of versions 10 to 13,
-// v14.css that of 14 to 17, and v18.css what came after.
+// v14.css that of 14 to 17, v18.css that of 18 to 20, and v21.css what came after.
 
 import "../v7/v7.css";
 import "../v8/v8.css";
 import "./v10.css";
 import "./v14.css";
 import "./v18.css";
+import "./v21.css";
 
 import { Fragment, type ReactNode, useEffect, useRef } from "react";
 import bouquet from "../assets/round-3/bouquet.webp";
@@ -36,6 +37,7 @@ import {
 import { pdfDelanoIntro, pdfHotelNotes } from "../content/site-pdf.ts";
 import { round6FaqItems } from "../content/site-round-6.ts";
 import { round7FaqItems, round7Hotels } from "../content/site-round-7.ts";
+import { round8FaqItems } from "../content/site-round-8.ts";
 import { BookButton, useCurrentPage } from "../shared/chrome.tsx";
 import { usePageTitle } from "../shared/hooks.ts";
 import { photoUrl } from "../shared/photoFiles.ts";
@@ -64,6 +66,7 @@ function Handwriting({ src, text, className }: { src: string; text: string; clas
 /* ---------- Home ---------- */
 
 function Event({ event }: { event: ScheduleEvent }) {
+  const { addressLine } = useEdition();
   const day = dayLettering[event.id];
 
   return (
@@ -84,7 +87,12 @@ function Event({ event }: { event: ScheduleEvent }) {
       {event.venueAnnounced && (
         <p className="v7-event__venue">
           <span className="v7-event__line">{event.venue.name}</span>
-          <a className="v7-event__line" href={event.venue.mapUrl} target="_blank" rel="noreferrer">
+          <a
+            className={addressLine ? "v7-event__line v21-address" : "v7-event__line"}
+            href={event.venue.mapUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
             {event.venue.address}
           </a>
           {event.venueNote && <span className="v7-event__note">{event.venueNote}</span>}
@@ -120,13 +128,15 @@ export function Home() {
   // Without the picture the letter stands alone. Emma asked for no placeholders, and
   // from version 14 on there is no photo at all.
   const photo = withUs ? photoUrl(heroPhoto) : null;
+  const [first, second] =
+    edition.names === "eric-first" ? [couple.second, couple.first] : [couple.first, couple.second];
 
   return (
     <div className="v7-page">
       <section className="v7-hero">
         <div className="v7-hero__text">
           <h1 className="v7-names">
-            <span>{couple.first}</span> <span>&amp;</span> <span>{couple.second}</span>
+            <span>{first}</span> <span>&amp;</span> <span>{second}</span>
           </h1>
           <div>
             {edition.tagline === "pen" ? (
@@ -227,7 +237,11 @@ export function Travel() {
 
       <section ref={stayRef} className="v7-section v7-stay v8-stay">
         <h2 className="v7-heading">{stay.title}</h2>
-        <p className="v7-stay__intro">
+        <p
+          className={
+            edition.hotelsIntro === "own-lines" ? "v7-stay__intro v21-intro" : "v7-stay__intro"
+          }
+        >
           {stay.intro.map((line) => (
             <span key={line}>{line} </span>
           ))}
@@ -263,10 +277,11 @@ export function Travel() {
 
 /* ---------- FAQ and Things to Do ---------- */
 
-const faqItems = {
+/** The FAQ before the question about the RSVP. */
+const earlierFaqItems = {
   "indoor-or-outdoors": round6FaqItems,
   "dress-code": round7FaqItems,
-  "dress-code-period": faq.items,
+  "dress-code-period": round8FaqItems,
 };
 
 type SplitProps = {
@@ -308,12 +323,19 @@ function Split({ title, flowers, sways, seconds, className = "", children }: Spl
 
 export function Faq() {
   usePageTitle(pageById("faq").title);
-  const { faqLeaves, grassNote } = useEdition();
+  const { faqLeaves, grassNote, rsvpQuestion, petals } = useEdition();
   const flowers = faqLeaves === "lime" ? faqFlowersLime : faqFlowers;
+  const items = rsvpQuestion ? faq.items : earlierFaqItems[grassNote];
 
   return (
-    <Split title={faq.title} flowers={flowers} sways={0.68} seconds={7.5}>
-      <FaqAccordion items={faqItems[grassNote]} prefix="v7" divider={<Squiggle />} />
+    <Split
+      title={faq.title}
+      flowers={flowers}
+      sways={0.68}
+      seconds={7.5}
+      className={petals === "round" ? "v21-petals" : ""}
+    >
+      <FaqAccordion items={items} prefix="v7" divider={<Squiggle />} />
     </Split>
   );
 }

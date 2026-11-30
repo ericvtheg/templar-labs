@@ -3,8 +3,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { versions } from "../src/content/pages.ts";
-import { faq, type Hotel, stay } from "../src/content/site.ts";
+import { type Hotel, stay } from "../src/content/site.ts";
 import { round7FaqItems, round7Hotels } from "../src/content/site-round-7.ts";
+import { round8FaqItems } from "../src/content/site-round-8.ts";
 import { editions } from "../src/v10/editions.ts";
 
 test("18 is 17 with exactly the changes Emma asked for", () => {
@@ -52,8 +53,8 @@ test("the sentence about grass ends in a period, and nothing else in the FAQ cha
       text.replace("plan your shoes accordingly!", "plan your shoes accordingly."),
     ),
   }));
-  assert.deepEqual(faq.items, changed);
-  assert.ok(faq.items[0].answer[0].endsWith("so plan your shoes accordingly."));
+  assert.deepEqual(round8FaqItems, changed);
+  assert.ok(round8FaqItems[0].answer[0].endsWith("so plan your shoes accordingly."));
 });
 
 test("the versions of this round are listed together", () => {

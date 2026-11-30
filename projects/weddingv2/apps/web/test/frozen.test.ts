@@ -16,9 +16,11 @@ const locked = {
   "src/content/site-pdf.ts": "397a13f715180af80476ba3ad872b246d11a23c67cf9557e1bcaef81d5f161a1",
   "src/content/site-round-6.ts": "887180c7170bd4729bfb150319e8bee46ad7410698839564526eefea835ec4cf",
   "src/content/site-round-7.ts": "2440b316193dd694b00c71117db5d6ee35397040c9d58bba588286a6628aa1a9",
+  "src/content/site-round-8.ts": "232c8284c024a7250b6241cfca2369d20264680e2437dee571915ec853a5d09b",
   "src/v10/v14.css": "71f5a5ae0702266c5ba6484d24a1dff32cc5f5afde842473a14d19db4d896909",
   "src/v10/squiggles.json": "2e580d5a4e1e7f2fd3a1a336538f332e26ead7fdf023fd53fcd7de49236a1841",
   "src/v10/tagline.json": "d68f2b3377cb011c5d2c8be8c879ff965c4bdfda5817b7b493b79ee2b5064a5b",
+  "src/v10/v18.css": "983e31255a9dbc304d1dfd5e6df88591de200ec14028e1f907094bab94bd1ed6",
   "src/v10/v10.css": "3526fb970a7de2cf2cafb8421f57d4e94df5d065e22cca71baeeb6b38d9e8de1",
   "src/v6/pages.tsx": "9bc27bbe87873123fb3b7477f22c425d6c8991c61347628465500cc69a26740d",
   "src/v6/v6.css": "2542f8769cbda8a721fa0d7d9ea7f743b30df6c16689216be8c69bb793094092",
@@ -43,7 +45,7 @@ test("versions 6 to 9 read their own wording, not the newest", () => {
   }
 });
 
-test("what versions 10 to 17 have does not change", () => {
+test("what versions 10 to 20 have does not change", () => {
   const v10 = {
     squiggle: "loops",
     hotels: "pdf",
@@ -59,6 +61,11 @@ test("what versions 10 to 17 have does not change", () => {
     thingPhotos: true,
     scheduleSquiggle: false,
     grassNote: "indoor-or-outdoors",
+    names: "emma-first",
+    hotelsIntro: "run-on",
+    addressLine: false,
+    rsvpQuestion: false,
+    petals: "toothed",
   };
   const v11 = { ...v10, squiggle: "brush", hotels: "updated", roomyHotels: true };
   const v12 = { ...v11, tagline: "pen", flowers: "bottom", thingPhotos: false };
@@ -74,9 +81,13 @@ test("what versions 10 to 17 have does not change", () => {
   const v15 = { ...v14, hotelBullets: "lined-up" };
   const v16 = { ...v14, hotelBullets: "centered" };
   const v17 = { ...v14, otherFlowers: "still", grassNote: "dress-code" };
+  const v18 = { ...v17, hotels: "linked", penSpeed: 4, grassNote: "dress-code-period" };
+  const v19 = { ...v18, hotelBullets: "lined-up" };
+  const v20 = { ...v18, hotelBullets: "centered" };
   const { v10: ten, v11: eleven, v12: twelve, v13: thirteen, ...later } = editions;
   assert.deepEqual([ten, eleven, twelve, thirteen], [v10, v11, v12, v13]);
   assert.deepEqual([later.v14, later.v15, later.v16, later.v17], [v14, v15, v16, v17]);
+  assert.deepEqual([later.v18, later.v19, later.v20], [v18, v19, v20]);
 });
 
 test("versions 10 and up read the PDF's wording, and version 10 its hotel descriptions", () => {

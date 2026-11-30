@@ -306,6 +306,13 @@ export const faq = {
       ],
     },
     {
+      id: "rsvp",
+      question: "How do I RSVP?",
+      answer: [
+        "Once formal invitations have been mailed, an RSVP option will become available on our wedding website. You’ll be able to submit your response directly through the site!",
+      ],
+    },
+    {
       id: "kids",
       question: "Are kids allowed?",
       answer: [

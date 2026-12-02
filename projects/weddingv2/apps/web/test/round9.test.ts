@@ -4,8 +4,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { versions } from "../src/content/pages.ts";
-import { faq, guestEvents, stay } from "../src/content/site.ts";
+import { guestEvents, stay } from "../src/content/site.ts";
 import { round8FaqItems } from "../src/content/site-round-8.ts";
+import { round9FaqItems } from "../src/content/site-round-9.ts";
 import { editions } from "../src/v10/editions.ts";
 
 test("21 is 20 with exactly the changes Emma asked for", () => {
@@ -21,7 +22,7 @@ test("21 is 20 with exactly the changes Emma asked for", () => {
 
 test("the FAQ is 20's with the RSVP question after the one about the weather", () => {
   const weather = round8FaqItems.findIndex((item) => item.id === "weather");
-  assert.deepEqual(faq.items, [
+  assert.deepEqual(round9FaqItems, [
     ...round8FaqItems.slice(0, weather + 1),
     {
       id: "rsvp",

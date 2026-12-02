@@ -1,7 +1,7 @@
 // Versions 10 and up: Emma's PDF, then each round of her notes on it. editions.ts
 // says what each version has. They start from version 8, which stays as it was.
 // The layout styles are v7's and v8's. v10.css adds the rest of versions 10 to 13,
-// v14.css that of 14 to 17, v18.css that of 18 to 20, and v21.css that of 21 and 22.
+// v14.css that of 14 to 17, v18.css that of 18 to 20, v21.css that of 21 and 22, and v23.css what came after.
 
 import "../v7/v7.css";
 import "../v8/v8.css";
@@ -9,6 +9,7 @@ import "./v10.css";
 import "./v14.css";
 import "./v18.css";
 import "./v21.css";
+import "./v23.css";
 
 import { Fragment, type ReactNode, useEffect, useRef } from "react";
 import bouquet from "../assets/round-3/bouquet.webp";
@@ -38,6 +39,7 @@ import { pdfDelanoIntro, pdfHotelNotes } from "../content/site-pdf.ts";
 import { round6FaqItems } from "../content/site-round-6.ts";
 import { round7FaqItems, round7Hotels } from "../content/site-round-7.ts";
 import { round8FaqItems } from "../content/site-round-8.ts";
+import { round9FaqItems, round9StayIntro } from "../content/site-round-9.ts";
 import { BookButton, useCurrentPage } from "../shared/chrome.tsx";
 import { usePageTitle } from "../shared/hooks.ts";
 import { photoUrl } from "../shared/photoFiles.ts";
@@ -249,10 +251,13 @@ export function Travel() {
           className={
             edition.hotelsIntro === "own-lines" ? "v7-stay__intro v21-intro" : "v7-stay__intro"
           }
+          data-rate={edition.groupRateLine === "plain" ? undefined : edition.groupRateLine}
         >
-          {stay.intro.map((line) => (
-            <span key={line}>{line} </span>
-          ))}
+          {(edition.hotelsFirstLine === "these-hotels" ? stay.intro : round9StayIntro).map(
+            (line) => (
+              <span key={line}>{line} </span>
+            ),
+          )}
         </p>
         <ul className="v10-hotels" data-roomy={edition.roomyHotels ? "true" : undefined}>
           {hotels.map((hotel, index) => (
@@ -291,6 +296,21 @@ const earlierFaqItems = {
   "dress-code": round7FaqItems,
   "dress-code-period": round8FaqItems,
 };
+
+/** The answers whose first line Emma asked for in bold, on a line of its own. */
+const boldFirstLines = new Set<string>(
+  faq.items.filter((item) => "boldFirstLine" in item).map((item) => item.id),
+);
+
+/** One line of an answer, as versions before 23 have it. */
+function plainLine(_id: string, _index: number, text: string): ReactNode {
+  return text;
+}
+
+/** One line of an answer, in the FAQ of version 23 and up. */
+function answerLine(id: string, index: number, text: string): ReactNode {
+  return index === 0 && boldFirstLines.has(id) ? <strong>{text}</strong> : text;
+}
 
 type SplitProps = {
   title: string;
@@ -331,9 +351,10 @@ function Split({ title, flowers, sways, seconds, className = "", children }: Spl
 
 export function Faq() {
   useTabTitle("faq");
-  const { faqLeaves, grassNote, rsvpQuestion, petals } = useEdition();
+  const { faqLeaves, grassNote, rsvpQuestion, petals, faqOn22 } = useEdition();
   const flowers = faqLeaves === "lime" ? faqFlowersLime : faqFlowers;
-  const items = rsvpQuestion ? faq.items : earlierFaqItems[grassNote];
+  const earlier = rsvpQuestion ? round9FaqItems : earlierFaqItems[grassNote];
+  const items = faqOn22 ? faq.items : earlier;
 
   return (
     <Split
@@ -343,7 +364,12 @@ export function Faq() {
       seconds={7.5}
       className={petals === "round" ? "v21-petals" : ""}
     >
-      <FaqAccordion items={items} prefix="v7" divider={<Squiggle />} />
+      <FaqAccordion
+        items={items}
+        prefix="v7"
+        paragraph={faqOn22 ? answerLine : plainLine}
+        divider={<Squiggle />}
+      />
     </Split>
   );
 }

@@ -1,0 +1,17 @@
+/* Versions 23 to 25, on top of v21.css. */
+
+/* The sentence about the group rate, in bold and bigger than the one above it. The
+   site's font, Instrument Serif, has no bold, so the browser thickens its letters. */
+.v7-stay__intro[data-rate] span:last-child {
+  font-weight: 700;
+}
+
+/* 23 and 25: a size bigger, as a step in Canva's list of sizes is (21 to 24, 24 to 28). */
+.v7-stay__intro[data-rate="bold-up-a-size"] span:last-child {
+  font-size: 1.15em;
+}
+
+/* 24: the next size of the site's own, the one the hotel names have. */
+.v7-stay__intro[data-rate="bold-hotel-name-size"] span:last-child {
+  font-size: var(--title);
+}

@@ -49,6 +49,16 @@ export type Edition = {
   petals: "toothed" | "round";
   /** Whose name is first in the browser tab. */
   tabNames: "emma-first" | "eric-first";
+  /** Her notes on 22's FAQ: the dress code answer rewritten, with the name of the
+   * dress code in bold on a line of its own; the shorter answer about plus ones; and
+   * the question about parking, last. */
+  faqOn22: boolean;
+  /** The sentence about the group rate, above the hotels: like the one before it, or
+   * in bold and bigger. Her note says one size bigger, which 23 reads as a step in
+   * Canva's list of sizes and 24 as the next size of the site's own, the hotel names'. */
+  groupRateLine: "plain" | "bold-up-a-size" | "bold-hotel-name-size";
+  /** The sentence before it: as it was, or as her note on 22 has it. */
+  hotelsFirstLine: "three-options" | "these-hotels";
 };
 
 const pdf: Edition = {
@@ -72,6 +82,9 @@ const pdf: Edition = {
   rsvpQuestion: false,
   petals: "toothed",
   tabNames: "emma-first",
+  faqOn22: false,
+  groupRateLine: "plain",
+  hotelsFirstLine: "three-options",
 };
 const brush: Edition = { ...pdf, squiggle: "brush", hotels: "updated", roomyHotels: true };
 const handwritten: Edition = { ...brush, tagline: "pen", flowers: "bottom", thingPhotos: false };
@@ -100,6 +113,13 @@ const ericFirst: Edition = {
   rsvpQuestion: true,
   petals: "round",
 };
+const tabbed: Edition = { ...ericFirst, tabNames: "eric-first" };
+const notesOn22: Edition = {
+  ...tabbed,
+  faqOn22: true,
+  groupRateLine: "bold-up-a-size",
+  hotelsFirstLine: "these-hotels",
+};
 
 export const editions = {
   v10: pdf,
@@ -114,7 +134,10 @@ export const editions = {
   v19: { ...linked, hotelBullets: "lined-up" },
   v20: linkedCentered,
   v21: ericFirst,
-  v22: { ...ericFirst, tabNames: "eric-first" },
+  v22: tabbed,
+  v23: notesOn22,
+  v24: { ...notesOn22, groupRateLine: "bold-hotel-name-size" },
+  v25: { ...notesOn22, hotelsFirstLine: "three-options" },
 } as const satisfies Record<string, Edition>;
 
 export type EditionId = keyof typeof editions;

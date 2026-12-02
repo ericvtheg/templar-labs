@@ -8,6 +8,7 @@ import { test } from "node:test";
 import { couple, guestEvents, home, stay, thingsToDo, travel } from "../src/content/site.ts";
 import { round6FaqItems } from "../src/content/site-round-6.ts";
 import { round7Hotels } from "../src/content/site-round-7.ts";
+import { round9StayIntro } from "../src/content/site-round-9.ts";
 
 const root = new URL("..", import.meta.url);
 const source = (path: string) => readFileSync(new URL(path, root), "utf8");
@@ -83,7 +84,8 @@ test("PDF page 2: flight and rideshare paragraphs match the PDF", () => {
 
 test("Hotels preserves the PDF structure and Eric's latest exact descriptions", () => {
   assert.equal(stay.title, "Hotels");
-  assert.deepEqual(stay.intro, [
+  // Versions 10 to 22 have the PDF's two sentences, and 25 the first of them.
+  assert.deepEqual(round9StayIntro, [
     "Here are three hotel options we have reserved room blocks at.",
     "To book a room with the group rate you must use the links below.",
   ]);

@@ -13,6 +13,9 @@
 // to 17 show the hotels in site-round-7.ts, and version 10 the PDF's descriptions of
 // them, which are in site-pdf.ts.
 //
+// Versions 10 to 22 keep their line above the hotels, and 21 and 22 their FAQ, in
+// site-round-9.ts.
+//
 // Versions 1 to 5 keep site-round-2.ts. Versions 6 to 9 keep site-round-3.ts,
 // preserving their historical wording and measured line breaks.
 
@@ -156,7 +159,7 @@ export const travel = {
 export const stay = {
   title: "Hotels",
   intro: [
-    "Here are three hotel options we have reserved room blocks at.",
+    "We’ve reserved room blocks at these hotels.",
     "To book a room with the group rate you must use the links below.",
   ],
   // The shared button also serves v1-v7; keep its existing accessible label.
@@ -287,8 +290,12 @@ export const faq = {
     {
       id: "dress-code",
       question: "What is the dress code?",
+      // Emma asked for the name of the dress code in bold, on a line of its own.
+      boldFirstLine: true,
       answer: [
-        "Cocktail/Semi-Formal. Dresses, midi, maxi or mini, jumpsuits, suits, dress pants, button-downs, and dress shoes are all great options. Please no jeans! The ceremony will be on grass so plan your shoes accordingly.",
+        "Elevated Cocktail Attire",
+        "Dresses (mini, midi, or long), jumpsuits, suits, dress pants, and button-downs are all great options. Please no jeans!",
+        "The ceremony will take place on grass, and parts of the reception will be on cobblestone, so please plan your footwear accordingly.",
       ],
     },
     {
@@ -322,9 +329,7 @@ export const faq = {
     {
       id: "plus-ones",
       question: "Are plus ones allowed?",
-      answer: [
-        "If you have a plus one, they will be listed on your invitation or you’ll have the option to fill in their name.",
-      ],
+      answer: ["If you have a plus one, they will be listed on your invitation."],
     },
     {
       id: "open-bar",
@@ -351,6 +356,13 @@ export const faq = {
       answer: [
         "It’s up to you! You can get around using rideshare services like Uber and Lyft, but keep in mind there aren't as many drivers available as you might be used to in a larger city. So if you plan to rideshare to the wedding venue, just make sure you arrive extra early.",
         "All the hotels we reserved room blocks at are walking distance to food, coffee and bars. Some downtown hotels offer a free airport shuttle if you contact them ahead of time.",
+      ],
+    },
+    {
+      id: "parking",
+      question: "Is there parking at the wedding venue?",
+      answer: [
+        "Yes! There is a large, free parking lot at the venue that will blow the mind of a Californian.",
       ],
     },
   ],

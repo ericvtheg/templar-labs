@@ -1,4 +1,4 @@
-// Emma's notes on version 13, which are versions 14 to 16, and the ones after, 17 to 22.
+// Emma's notes on version 13, which are versions 14 to 16, and the ones after, 17 to 25.
 
 import { expect, type Page, test } from "@playwright/test";
 
@@ -23,7 +23,7 @@ const written = async (page: Page, version: string) => {
     );
 };
 
-test("13 is written in 5.5 seconds, 14 to 17 in half of that, and 18 to 22 in half again", async ({
+test("13 is written in 5.5 seconds, 14 to 17 in half of that, and 18 to 25 in half again", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -31,12 +31,25 @@ test("13 is written in 5.5 seconds, 14 to 17 in half of that, and 18 to 22 in ha
   for (const version of ["v14", "v15", "v16", "v17"]) {
     expect(await written(page, version)).toBeCloseTo(2725, -1);
   }
-  for (const version of ["v18", "v19", "v20", "v21", "v22"]) {
+  for (const version of ["v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25"]) {
     expect(await written(page, version)).toBeCloseTo(1362.5, -1);
   }
 });
 
-for (const version of ["v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21", "v22"]) {
+for (const version of [
+  "v14",
+  "v15",
+  "v16",
+  "v17",
+  "v18",
+  "v19",
+  "v20",
+  "v21",
+  "v22",
+  "v23",
+  "v24",
+  "v25",
+]) {
   test(`${version}: the flowers on the homepage do not move`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await open(page, `/${version}`);
@@ -50,7 +63,7 @@ for (const version of ["v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21", "
       const art = page.locator(".v10-ground__art");
       await expect(art).toBeVisible();
       const moving = await art.evaluate((el) => el.getAnimations({ subtree: true }).length);
-      if (["v17", "v18", "v19", "v20", "v21", "v22"].includes(version)) {
+      if (["v17", "v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25"].includes(version)) {
         expect(moving).toBe(0);
         await expect(page.locator(".v8-sway__moving, .v8-grow")).toHaveCount(0);
       } else {
@@ -122,6 +135,9 @@ for (const [version, without] of [
   ["v20", "v18"],
   ["v21", "v18"],
   ["v22", "v18"],
+  ["v23", "v18"],
+  ["v24", "v18"],
+  ["v25", "v18"],
 ] as const) {
   test(`${version}: the lines under each hotel break as in ${without}, with a bullet in front`, async ({
     page,
@@ -333,4 +349,142 @@ test("22: the browser tab follows the menu and the version switcher", async ({
   await expect(page).toHaveTitle("Travel · Emma & Eric");
   await to("v22");
   await expect(page).toHaveTitle("Travel · Eric & Emma");
+});
+
+const groupRate = "To book a room with the group rate you must use the links below.";
+const firstLines = {
+  v23: "We’ve reserved room blocks at these hotels.",
+  v24: "We’ve reserved room blocks at these hotels.",
+  v25: "Here are three hotel options we have reserved room blocks at.",
+};
+
+test("23 to 25: the sentence about the group rate is bold and bigger than the one above it", async ({
+  page,
+}) => {
+  const intro = (version: string) =>
+    open(page, `/${version}/travel`).then(() =>
+      page.locator(".v7-stay__intro > span").evaluateAll((lines) =>
+        lines.map((line) => {
+          const { fontWeight, fontSize, fontFamily } = getComputedStyle(line);
+          return {
+            text: line.textContent?.trim(),
+            weight: fontWeight,
+            size: Number.parseFloat(fontSize),
+            font: fontFamily,
+          };
+        }),
+      ),
+    );
+  const before = await intro("v22");
+  expect(before.map(({ text }) => text)).toEqual([firstLines.v25, groupRate]);
+  expect(before.map(({ weight }) => weight)).toEqual(["400", "400"]);
+  const [first] = before;
+  const hotelName = Number.parseFloat(
+    await page
+      .locator(".v10-hotel__name")
+      .first()
+      .evaluate((name) => getComputedStyle(name).fontSize),
+  );
+  // One size up in the site's own scale is a good deal more than one step in Canva's.
+  expect(hotelName / (first?.size ?? 1)).toBeGreaterThan(1.2);
+
+  for (const [version, size] of [
+    ["v23", (first?.size ?? 0) * 1.15],
+    ["v24", hotelName],
+    ["v25", (first?.size ?? 0) * 1.15],
+  ] as const) {
+    const [line, rate] = await intro(version);
+    expect(line).toEqual({ ...first, text: firstLines[version] });
+    expect(rate?.text).toBe(groupRate);
+    expect(rate?.weight).toBe("700");
+    expect(rate?.font).toBe(first?.font);
+    expect(rate?.size).toBeCloseTo(size, 1);
+  }
+});
+
+for (const version of ["v23", "v24", "v25"] as const) {
+  test(`${version}: each sentence above the hotels starts on its own line and fits, at every width`, async ({
+    page,
+  }) => {
+    const { width = 1440 } = page.viewportSize() ?? {};
+    for (const size of width < 600 ? [320, 360, 390, 430] : [600, 768, 861, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width: size, height: 800 });
+      await open(page, `/${version}/travel`);
+      const lines = await linesOf(page, ".v7-stay__intro");
+      const second = lines.findIndex((line) => line.startsWith("To book a room"));
+      expect(lines.slice(0, second).join(" "), `at ${size}px`).toBe(firstLines[version]);
+      expect(lines.slice(second).join(" "), `at ${size}px`).toBe(groupRate);
+      const right = await page.locator(".v7-stay__intro > span").evaluateAll((spans) =>
+        Math.max(
+          ...spans.map((span) => {
+            const range = document.createRange();
+            range.selectNodeContents(span);
+            return range.getBoundingClientRect().right;
+          }),
+        ),
+      );
+      expect(right, `at ${size}px`).toBeLessThanOrEqual(size);
+    }
+  });
+
+  test(`${version}: the new dress code answer, with its name in bold on a line of its own`, async ({
+    page,
+  }) => {
+    await open(page, `/${version}/faq`);
+    const lines = page.locator(".v7-faq__answer p");
+    await expect(lines).toHaveText([
+      "Elevated Cocktail Attire",
+      "Dresses (mini, midi, or long), jumpsuits, suits, dress pants, and button-downs are all great options. Please no jeans!",
+      "The ceremony will take place on grass, and parts of the reception will be on cobblestone, so please plan your footwear accordingly.",
+    ]);
+    await expect(lines.first().locator("strong")).toHaveText("Elevated Cocktail Attire");
+    expect(
+      await lines.evaluateAll((paragraphs) =>
+        paragraphs.map((paragraph) => {
+          const words = paragraph.firstElementChild ?? paragraph;
+          return getComputedStyle(words).fontWeight;
+        }),
+      ),
+    ).toEqual(["700", "400", "400"]);
+    // One line, by itself.
+    const heights = await lines.evaluateAll((paragraphs) =>
+      paragraphs.map((paragraph) => [
+        paragraph.getBoundingClientRect().height,
+        Number.parseFloat(getComputedStyle(paragraph).lineHeight),
+      ]),
+    );
+    expect(heights[0]?.[0]).toBeCloseTo(heights[0]?.[1] ?? 0, 0);
+  });
+
+  test(`${version}: parking is the last question, and the answer about plus ones is the shorter one`, async ({
+    page,
+  }) => {
+    await open(page, `/${version}/faq`);
+    const questions = await page.locator(".v7-faq__item button").allTextContents();
+    expect(questions.slice(-2)).toEqual([
+      "Do I need a rental car in Wichita?",
+      "Is there parking at the wedding venue?",
+    ]);
+    await page.getByRole("button", { name: "Is there parking at the wedding venue?" }).click();
+    await expect(page.locator(".v7-faq__answer")).toHaveText([
+      "Yes! There is a large, free parking lot at the venue that will blow the mind of a Californian.",
+    ]);
+    await page.getByRole("button", { name: "Are plus ones allowed?" }).click();
+    await expect(page.locator(".v7-faq__answer")).toHaveText([
+      "If you have a plus one, they will be listed on your invitation.",
+    ]);
+  });
+}
+
+test("22 still has the FAQ and the sentences it had", async ({ page }) => {
+  await open(page, "/v22/faq");
+  await expect(page.locator(".v7-faq__item button")).toHaveCount(10);
+  await expect(page.locator(".v7-faq__answer strong")).toHaveCount(0);
+  await expect(page.locator(".v7-faq__answer")).toContainText("Cocktail/Semi-Formal.");
+  await page.getByRole("button", { name: "Are plus ones allowed?" }).click();
+  await expect(page.getByRole("region", { name: "Are plus ones allowed?" })).toContainText(
+    "fill in their name.",
+  );
+  await open(page, "/v22/travel");
+  await expect(page.locator(".v7-stay__intro")).not.toHaveAttribute("data-rate");
 });

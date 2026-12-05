@@ -59,6 +59,8 @@ export type Edition = {
   groupRateLine: "plain" | "bold-up-a-size" | "bold-hotel-name-size";
   /** The sentence before it: as it was, or as her note on 22 has it. */
   hotelsFirstLine: "three-options" | "these-hotels";
+  /** "Must book by 8/23/27", in small writing under each Book button. */
+  bookBy: boolean;
 };
 
 const pdf: Edition = {
@@ -85,6 +87,7 @@ const pdf: Edition = {
   faqOn22: false,
   groupRateLine: "plain",
   hotelsFirstLine: "three-options",
+  bookBy: false,
 };
 const brush: Edition = { ...pdf, squiggle: "brush", hotels: "updated", roomyHotels: true };
 const handwritten: Edition = { ...brush, tagline: "pen", flowers: "bottom", thingPhotos: false };
@@ -120,6 +123,8 @@ const notesOn22: Edition = {
   groupRateLine: "bold-up-a-size",
   hotelsFirstLine: "these-hotels",
 };
+const biggerLine: Edition = { ...notesOn22, groupRateLine: "bold-hotel-name-size" };
+const firstLineAsBefore: Edition = { ...notesOn22, hotelsFirstLine: "three-options" };
 
 export const editions = {
   v10: pdf,
@@ -136,8 +141,11 @@ export const editions = {
   v21: ericFirst,
   v22: tabbed,
   v23: notesOn22,
-  v24: { ...notesOn22, groupRateLine: "bold-hotel-name-size" },
-  v25: { ...notesOn22, hotelsFirstLine: "three-options" },
+  v24: biggerLine,
+  v25: firstLineAsBefore,
+  v26: { ...notesOn22, bookBy: true },
+  v27: { ...biggerLine, bookBy: true },
+  v28: { ...firstLineAsBefore, bookBy: true },
 } as const satisfies Record<string, Edition>;
 
 export type EditionId = keyof typeof editions;

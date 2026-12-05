@@ -26,7 +26,10 @@ export type VersionId =
   | "v22"
   | "v23"
   | "v24"
-  | "v25";
+  | "v25"
+  | "v26"
+  | "v27"
+  | "v28";
 
 export type Page = {
   id: PageId;
@@ -58,14 +61,35 @@ export type Version = {
   name: string;
   blurb: string;
   /** 1 is the first exploration. 2 follows Emma's feedback on it. */
-  round: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11;
+  round: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 };
 
 export const versions: readonly Version[] = [
   {
+    id: "v26",
+    number: "26",
+    name: "Newest",
+    blurb: "Exactly 23, with “Must book by 8/23/27” under each Book button.",
+    round: 12,
+  },
+  {
+    id: "v27",
+    number: "27",
+    name: "Newest, bigger line",
+    blurb: "Exactly 24, with “Must book by 8/23/27” under each Book button.",
+    round: 12,
+  },
+  {
+    id: "v28",
+    number: "28",
+    name: "Newest, first line as before",
+    blurb: "Exactly 25, with “Must book by 8/23/27” under each Book button.",
+    round: 12,
+  },
+  {
     id: "v23",
     number: "23",
-    name: "Newest",
+    name: "Dress code and parking",
     blurb:
       "22 with the new dress code answer, the parking question, the shorter plus-one answer, and the group rate line in bold, a size bigger.",
     round: 11,
@@ -73,14 +97,14 @@ export const versions: readonly Version[] = [
   {
     id: "v24",
     number: "24",
-    name: "Newest, bigger line",
+    name: "Bigger line",
     blurb: "Exactly 23, with the line about the group rate as big as the hotel names.",
     round: 11,
   },
   {
     id: "v25",
     number: "25",
-    name: "Newest, first line as before",
+    name: "First line as before",
     blurb: "Exactly 23, with “Here are three hotel options…” above the hotels, as before.",
     round: 11,
   },

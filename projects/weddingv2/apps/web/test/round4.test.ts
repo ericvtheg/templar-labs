@@ -11,7 +11,7 @@ const root = new URL("..", import.meta.url);
 test("the newest versions are listed first", () => {
   assert.deepEqual(
     versions.slice(0, 4).map((version) => version.id),
-    ["v23", "v24", "v25", "v22"],
+    ["v26", "v27", "v28", "v23"],
   );
 });
 

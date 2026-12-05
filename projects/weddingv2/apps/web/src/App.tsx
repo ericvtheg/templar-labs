@@ -48,7 +48,23 @@ const rounds: readonly Variant[] = (["v10", "v11", "v12", "v13"] as const).map((
 }));
 // Eric and Emma decided that there is no homepage photo.
 const latest: readonly Variant[] = (
-  ["v14", "v15", "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25"] as const
+  [
+    "v14",
+    "v15",
+    "v16",
+    "v17",
+    "v18",
+    "v19",
+    "v20",
+    "v21",
+    "v22",
+    "v23",
+    "v24",
+    "v25",
+    "v26",
+    "v27",
+    "v28",
+  ] as const
 ).map((id) => ({
   ...recommended,
   id,

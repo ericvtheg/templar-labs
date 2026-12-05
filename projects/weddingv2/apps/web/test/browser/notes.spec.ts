@@ -1,4 +1,4 @@
-// Emma's notes on version 13, which are versions 14 to 16, and the ones after, 17 to 25.
+// Emma's notes on version 13, which are versions 14 to 16, and the ones after, 17 to 28.
 
 import { expect, type Page, test } from "@playwright/test";
 
@@ -23,7 +23,7 @@ const written = async (page: Page, version: string) => {
     );
 };
 
-test("13 is written in 5.5 seconds, 14 to 17 in half of that, and 18 to 25 in half again", async ({
+test("13 is written in 5.5 seconds, 14 to 17 in half of that, and 18 to 28 in half again", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -31,7 +31,19 @@ test("13 is written in 5.5 seconds, 14 to 17 in half of that, and 18 to 25 in ha
   for (const version of ["v14", "v15", "v16", "v17"]) {
     expect(await written(page, version)).toBeCloseTo(2725, -1);
   }
-  for (const version of ["v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25"]) {
+  for (const version of [
+    "v18",
+    "v19",
+    "v20",
+    "v21",
+    "v22",
+    "v23",
+    "v24",
+    "v25",
+    "v26",
+    "v27",
+    "v28",
+  ]) {
     expect(await written(page, version)).toBeCloseTo(1362.5, -1);
   }
 });
@@ -49,6 +61,9 @@ for (const version of [
   "v23",
   "v24",
   "v25",
+  "v26",
+  "v27",
+  "v28",
 ]) {
   test(`${version}: the flowers on the homepage do not move`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -63,7 +78,22 @@ for (const version of [
       const art = page.locator(".v10-ground__art");
       await expect(art).toBeVisible();
       const moving = await art.evaluate((el) => el.getAnimations({ subtree: true }).length);
-      if (["v17", "v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25"].includes(version)) {
+      if (
+        [
+          "v17",
+          "v18",
+          "v19",
+          "v20",
+          "v21",
+          "v22",
+          "v23",
+          "v24",
+          "v25",
+          "v26",
+          "v27",
+          "v28",
+        ].includes(version)
+      ) {
         expect(moving).toBe(0);
         await expect(page.locator(".v8-sway__moving, .v8-grow")).toHaveCount(0);
       } else {
@@ -138,6 +168,9 @@ for (const [version, without] of [
   ["v23", "v18"],
   ["v24", "v18"],
   ["v25", "v18"],
+  ["v26", "v18"],
+  ["v27", "v18"],
+  ["v28", "v18"],
 ] as const) {
   test(`${version}: the lines under each hotel break as in ${without}, with a bullet in front`, async ({
     page,
@@ -488,3 +521,65 @@ test("22 still has the FAQ and the sentences it had", async ({ page }) => {
   await open(page, "/v22/travel");
   await expect(page.locator(".v7-stay__intro")).not.toHaveAttribute("data-rate");
 });
+
+for (const [version, before] of [
+  ["v26", "v23"],
+  ["v27", "v24"],
+  ["v28", "v25"],
+] as const) {
+  test(`${version}: "Must book by 8/23/27" is in small writing under each Book button, and the rest is ${before}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, `/${before}/travel`);
+    await expect(page.locator(".v26-book-by")).toHaveCount(0);
+    const earlier = await page.locator("main").innerText();
+
+    await open(page, `/${version}/travel`);
+    await expect(page.locator(".v26-book-by")).toHaveText([
+      "Must book by 8/23/27",
+      "Must book by 8/23/27",
+      "Must book by 8/23/27",
+    ]);
+    const places = await page.locator(".v7-hotel__book").evaluateAll((books) =>
+      books.map((book) => {
+        const button = book.querySelector(".v10-button")?.getBoundingClientRect();
+        const deadline = book.querySelector(".v26-book-by");
+        const box = deadline?.getBoundingClientRect();
+        const notes = book.closest(".v10-hotel")?.querySelector(".v10-hotel__notes");
+        return {
+          last: book.lastElementChild === deadline,
+          below: (box?.top ?? 0) >= (button?.bottom ?? Number.POSITIVE_INFINITY),
+          centered:
+            Math.abs(
+              (box?.left ?? 0) +
+                (box?.width ?? 0) / 2 -
+                (button?.left ?? 0) -
+                (button?.width ?? 0) / 2,
+            ) < 1,
+          oneLine: Math.round(box?.height ?? 0) === Math.round(16 * 1.3),
+          size: deadline ? getComputedStyle(deadline).fontSize : "",
+          smaller:
+            Number.parseFloat(deadline ? getComputedStyle(deadline).fontSize : "99") <
+            Number.parseFloat(notes ? getComputedStyle(notes).fontSize : "0"),
+        };
+      }),
+    );
+    expect(places).toEqual(
+      Array.from({ length: 3 }, () => ({
+        last: true,
+        below: true,
+        centered: true,
+        oneLine: true,
+        size: "16px",
+        smaller: true,
+      })),
+    );
+    // Home2 Suites still has no link, so its "Booking link coming soon" comes first.
+    await expect(page.locator(".v10-hotel").nth(2).locator(".v7-hotel__book")).toHaveText(
+      /Booking link coming soon\s*Must book by 8\/23\/27$/,
+    );
+    const now = await page.locator("main").innerText();
+    expect(now.replaceAll("\nMust book by 8/23/27", "")).toBe(earlier);
+  });
+}

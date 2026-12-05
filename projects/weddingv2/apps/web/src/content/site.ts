@@ -165,6 +165,8 @@ export const stay = {
   // The shared button also serves v1-v7; keep its existing accessible label.
   bookLabel: "Book a room",
   bookPendingNote: "Booking link coming soon",
+  // Under every hotel's Book button, from version 26 on.
+  bookBy: "Must book by 8/23/27",
   hotels: [
     {
       id: "ambassador-hotel",
@@ -219,6 +221,7 @@ export const stay = {
   intro: readonly string[];
   bookLabel: string;
   bookPendingNote: string;
+  bookBy: string;
   hotels: readonly Hotel[];
 };
 

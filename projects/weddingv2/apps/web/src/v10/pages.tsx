@@ -279,6 +279,9 @@ export function Travel() {
               </ul>
               <div className="v7-hotel__book">
                 <BookButton hotel={hotel} label="Book" className="v10-button" />
+                {edition.bookBy && (
+                  <span className="v10-button-note v26-book-by">{stay.bookBy}</span>
+                )}
               </div>
             </li>
           ))}

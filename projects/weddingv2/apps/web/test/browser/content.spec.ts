@@ -32,7 +32,19 @@ const linkedNotes = [
   [...(updatedNotes[2] ?? []), "Each suite has an in-room kitchen"],
 ];
 
-const linkedVersions = ["v18", "v19", "v20", "v21", "v22", "v23", "v24", "v25"];
+const linkedVersions = [
+  "v18",
+  "v19",
+  "v20",
+  "v21",
+  "v22",
+  "v23",
+  "v24",
+  "v25",
+  "v26",
+  "v27",
+  "v28",
+];
 
 /** Where each Book button goes. Home2's link has not arrived yet. */
 const bookingLinks = [
@@ -98,6 +110,7 @@ for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", .
   const grassInDressCode = version === "v17" || linked;
   const since21 = Number(version.slice(1)) >= 21;
   const since23 = Number(version.slice(1)) >= 23;
+  const since26 = Number(version.slice(1)) >= 26;
 
   test(`${version}: Emma's PDF and notes, on every page`, async ({ page }) => {
     const errors: string[] = [];
@@ -157,6 +170,9 @@ for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", .
           v23: "v16",
           v24: "v16",
           v25: "v16",
+          v26: "v16",
+          v27: "v16",
+          v28: "v16",
         }[version];
         await expect(page.locator(".v15-notes")).toHaveCount(bullets === "v15" ? 3 : 0);
         await expect(page.locator(".v16-notes")).toHaveCount(bullets === "v16" ? 3 : 0);
@@ -167,6 +183,7 @@ for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", .
             .evaluateAll((links) => links.map((link) => link.getAttribute("href"))),
         ).toEqual(linked ? bookingLinks : []);
         await expect(page.getByText("Booking link coming soon")).toHaveCount(linked ? 1 : 3);
+        await expect(page.locator(".v26-book-by")).toHaveCount(since26 ? 3 : 0);
         await expect(page.locator(".v10-button")).toHaveText([/^Book/, /^Book/, /^Book/]);
         for (const gap of await hotelGaps(page)) {
           expect(gap).toBeGreaterThanOrEqual(updated ? 32 : 8);
@@ -263,22 +280,22 @@ for (const version of ["v12", "v13", "v14", "v15", "v16", "v17", ...linkedVersio
 
 test("every version and the first website can be opened from the list", async ({ page }) => {
   await open(page, "/");
-  for (let number = 1; number <= 25; number += 1) {
+  for (let number = 1; number <= 28; number += 1) {
     await expect(page.locator(`a.index__card[href="/v${number}"]`)).toHaveCount(1);
   }
   await expect(page.locator('a[href="https://emmaand.ericventor.com"]')).toBeVisible();
 });
 
 test("the menu works in the newest version", async ({ page }, testInfo) => {
-  await open(page, "/v23");
+  await open(page, "/v26");
   if (testInfo.project.name === "mobile") {
     await page.getByRole("button", { name: "Menu", exact: true }).click();
   }
   await page.getByRole("link", { name: "Travel", exact: true }).click();
-  await expect(page).toHaveURL(/\/v23\/travel$/);
+  await expect(page).toHaveURL(/\/v26\/travel$/);
 });
 
-for (const version of ["v18", "v21", "v22", "v23"]) {
+for (const version of ["v18", "v21", "v22", "v23", "v26"]) {
   test(`${version}: each Book button opens its hotel's page in a new tab`, async ({
     page,
     context,
@@ -299,7 +316,7 @@ for (const version of ["v18", "v21", "v22", "v23"]) {
   });
 }
 
-test("18 to 25: the Book buttons with a link look like the ones without", async ({ page }) => {
+test("18 to 28: the Book buttons with a link look like the ones without", async ({ page }) => {
   const looks = (version: string) =>
     open(page, `/${version}/travel`).then(() =>
       page.locator(".v10-button").evaluateAll((buttons) =>

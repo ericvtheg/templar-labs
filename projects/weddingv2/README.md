@@ -2,9 +2,9 @@
 
 A design exploration for Emma and Eric's wedding website (September 25, 2027, Wichita, Kansas). It covers the landing page and the information guide. It has no RSVP.
 
-Emma designed the site in Canva. The first round (versions 1 to 3) reinterpreted her design, and she did not want that. Versions 4 and 5 reproduce her Canva exactly and add only what she asked for. She liked version 4, then updated her Canva design. Versions 6 and 7 are that update: 6 is exactly what she laid out, and 7 is the same design with sizes and spacing tuned for computers and phones. Versions 8 and 9 add animation to version 7. Versions 10 to 25 are her PDF and each round of her notes on it.
+Emma designed the site in Canva. The first round (versions 1 to 3) reinterpreted her design, and she did not want that. Versions 4 and 5 reproduce her Canva exactly and add only what she asked for. She liked version 4, then updated her Canva design. Versions 6 and 7 are that update: 6 is exactly what she laid out, and 7 is the same design with sizes and spacing tuned for computers and phones. Versions 8 and 9 add animation to version 7. Versions 10 to 28 are her PDF and each round of her notes on it.
 
-**Each round of Emma's notes is a new version.** A version she has seen does not change. `test/frozen.test.ts` locks the files of versions 6 to 9 and what versions 10 to 22 have.
+**Each round of Emma's notes is a new version.** A version she has seen does not change. `test/frozen.test.ts` locks the files of versions 6 to 9 and what versions 10 to 25 have.
 
 Live at <https://weddingv2.ericventor.com>. The pages ask search engines not to index them.
 
@@ -14,13 +14,16 @@ Live at <https://weddingv2.ericventor.com>. The pages ask search engines not to 
 pnpm --filter weddingv2-web dev
 ```
 
-Open <http://127.0.0.1:5191>. The root page links to all twenty-five versions and to the first website.
+Open <http://127.0.0.1:5191>. The root page links to all twenty-eight versions and to the first website.
 
 | Path | Version |
 | --- | --- |
-| `/v23` | **Newest.** Version 22 with Emma's notes on it: the new dress code answer, the parking question, the shorter plus-one answer, and the line about the group rate in bold, a size bigger |
-| `/v24` | **Newest, bigger line.** Version 23 with the line about the group rate as big as the hotel names |
-| `/v25` | **Newest, first line as before.** Version 23 with "Here are three hotel options…" above the hotels |
+| `/v26` | **Newest.** Version 23 with "Must book by 8/23/27" under each Book button |
+| `/v27` | **Newest, bigger line.** Version 24 with the same line |
+| `/v28` | **Newest, first line as before.** Version 25 with the same line |
+| `/v23` | **Dress code and parking.** Version 22 with Emma's notes on it: the new dress code answer, the parking question, the shorter plus-one answer, and the line about the group rate in bold, a size bigger |
+| `/v24` | **Bigger line.** Version 23 with the line about the group rate as big as the hotel names |
+| `/v25` | **First line as before.** Version 23 with "Here are three hotel options…" above the hotels |
 | `/v22` | **Names in the tab.** Version 21 with Eric & Emma in the browser tab too |
 | `/v21` | **Eric & Emma.** Version 20, which Emma picked, with Eric's name first on the homepage, a line under Botanica's address, the group rate sentence on its own line, a question about the RSVP, and round petals on the FAQ flower |
 | `/v20` | **Links, centered bullets.** Version 18 with a small bullet point in front of each centered line under a hotel |
@@ -52,7 +55,7 @@ A push to `main` deploys it through the repo's Deploy workflow. A scoped release
 
 The first wedding website is its own project (`projects/emma-eric-wedding`), live at <https://emmaand.ericventor.com>.
 
-## Versions 10 to 25: Emma's PDF and her notes
+## Versions 10 to 28: Emma's PDF and her notes
 
 `src/v10/editions.ts` says what each version has. They share `src/v10`, which builds on version 8.
 
@@ -94,13 +97,14 @@ The first wedding website is its own project (`projects/emma-eric-wedding`), liv
 | "We’ve reserved room blocks at these hotels." | 23 | Her note has this line in place of "Here are three hotel options we have reserved room blocks at." 25 is 23 with the old line, in case that was not meant as a change. Versions 10 to 22 keep it in `site-round-9.ts` |
 | Add "Is there parking at the wedding venue?" | 23 | Her wording. Her note does not say where, so it is last, after rental cars |
 | Change the answer about plus ones | 23 | Her wording |
+| "Must book by 8/23/27" in small writing under the Book button of each hotel | 26 to 28 | 23, 24 and 25 with the line, since she has not picked one of them. It is the size of "Booking link coming soon", which Home2 Suites still has above it |
 
 Things to know:
 
 - **The homepage photo.** It is in her PDF, but Eric and Emma decided against it, so the letter stands alone. Versions 14 and up leave it out even if the file is there.
 - **The time of the wedding.** Leaving it out is intentional.
 - **Flower colors.** Her PDF shows the FAQ drawing with lime leaves. The picture she sent with "want these flower photos" has teal leaves, so versions 10 to 13 use teal. Versions 14 and up are back to lime.
-- **Booking links.** The Ambassador's block is open until August 23, 2027 and Hotel At Old Town's until August 27, 2027, both for September 23 to 26. The link for Home2 Suites is still to come, so its button says so.
+- **Booking links.** The Ambassador's block is open until August 23, 2027 and Hotel At Old Town's until August 27, 2027, both for September 23 to 26. The link for Home2 Suites is still to come, so its button says so. Versions 26 and up say "Must book by 8/23/27" under every Book button, as Emma asked: the Ambassador's date, and four days before Old Town's. Home2 Suites' date is not known yet.
 - `tools/round5.py` makes the lettering and the squiggles. The PDF and pictures it reads are private and not in the repository.
 
 ## Versions 8 and 9: animation
@@ -290,7 +294,7 @@ projects/weddingv2/
     src/v6/           v6: her third export, exactly
     src/v7/           v7: her third export, recommended layout
     src/v8/           v8 and v9: v7 with animation and her fourth export
-    src/v10/          v10 to v25: her PDF and each round of notes on it
+    src/v10/          v10 to v28: her PDF and each round of notes on it
     test/          content tests
     tools/         screenshot, audit and animation-frame tools
 ```

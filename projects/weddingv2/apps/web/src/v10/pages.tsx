@@ -40,6 +40,7 @@ import { round6FaqItems } from "../content/site-round-6.ts";
 import { round7FaqItems, round7Hotels } from "../content/site-round-7.ts";
 import { round8FaqItems } from "../content/site-round-8.ts";
 import { round9FaqItems, round9StayIntro } from "../content/site-round-9.ts";
+import { round12Hotels } from "../content/site-round-12.ts";
 import { BookButton, useCurrentPage } from "../shared/chrome.tsx";
 import { usePageTitle } from "../shared/hooks.ts";
 import { photoUrl } from "../shared/photoFiles.ts";
@@ -206,7 +207,12 @@ export function Travel() {
   const edition = useEdition();
   useTabTitle(page === "stay" ? "stay" : "travel");
   const [flight, around] = travel.sections;
-  const hotels = edition.hotels === "linked" ? stay.hotels : round7Hotels;
+  const hotels =
+    edition.hotels === "all-linked"
+      ? stay.hotels
+      : edition.hotels === "linked"
+        ? round12Hotels
+        : round7Hotels;
 
   // /stay is the hotels half of this page.
   useEffect(() => {

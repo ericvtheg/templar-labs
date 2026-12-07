@@ -29,7 +29,10 @@ export type VersionId =
   | "v25"
   | "v26"
   | "v27"
-  | "v28";
+  | "v28"
+  | "v29"
+  | "v30"
+  | "v31";
 
 export type Page = {
   id: PageId;
@@ -61,28 +64,49 @@ export type Version = {
   name: string;
   blurb: string;
   /** 1 is the first exploration. 2 follows Emma's feedback on it. */
-  round: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
+  round: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13;
 };
 
 export const versions: readonly Version[] = [
   {
+    id: "v29",
+    number: "29",
+    name: "Newest",
+    blurb: "Exactly 26, with the booking link for Home2 Suites.",
+    round: 13,
+  },
+  {
+    id: "v30",
+    number: "30",
+    name: "Newest, bigger line",
+    blurb: "Exactly 27, with the booking link for Home2 Suites.",
+    round: 13,
+  },
+  {
+    id: "v31",
+    number: "31",
+    name: "Newest, first line as before",
+    blurb: "Exactly 28, with the booking link for Home2 Suites.",
+    round: 13,
+  },
+  {
     id: "v26",
     number: "26",
-    name: "Newest",
+    name: "Date to book by",
     blurb: "Exactly 23, with “Must book by 8/23/27” under each Book button.",
     round: 12,
   },
   {
     id: "v27",
     number: "27",
-    name: "Newest, bigger line",
+    name: "Date to book by, bigger line",
     blurb: "Exactly 24, with “Must book by 8/23/27” under each Book button.",
     round: 12,
   },
   {
     id: "v28",
     number: "28",
-    name: "Newest, first line as before",
+    name: "Date to book by, first line as before",
     blurb: "Exactly 25, with “Must book by 8/23/27” under each Book button.",
     round: 12,
   },

@@ -3,9 +3,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { versions } from "../src/content/pages.ts";
-import { type Hotel, stay } from "../src/content/site.ts";
+import type { Hotel } from "../src/content/site.ts";
 import { round7FaqItems, round7Hotels } from "../src/content/site-round-7.ts";
 import { round8FaqItems } from "../src/content/site-round-8.ts";
+import { round12Hotels } from "../src/content/site-round-12.ts";
 import { editions } from "../src/v10/editions.ts";
 
 test("18 is 17 with exactly the changes Emma asked for", () => {
@@ -36,12 +37,13 @@ test("the hotels are 17's with the new name, the two description changes and the
     "home2-suites": ({ notes }) => ({ notes: [...notes, "Each suite has an in-room kitchen"] }),
   };
   const before: readonly Hotel[] = round7Hotels;
+  // 18 to 28 have them as round12Hotels; Home2's link came later.
   assert.deepEqual(
-    stay.hotels,
+    round12Hotels,
     before.map((hotel) => ({ ...hotel, ...changes[hotel.id]?.(hotel) })),
   );
   assert.deepEqual(
-    stay.hotels.map(({ notes }) => notes.length),
+    round12Hotels.map(({ notes }) => notes.length),
     [5, 5, 4],
   );
 });

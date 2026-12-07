@@ -18,6 +18,8 @@ const locked = {
   "src/content/site-round-7.ts": "2440b316193dd694b00c71117db5d6ee35397040c9d58bba588286a6628aa1a9",
   "src/content/site-round-8.ts": "232c8284c024a7250b6241cfca2369d20264680e2437dee571915ec853a5d09b",
   "src/content/site-round-9.ts": "97768a5bfaee1524766e02e4524eb11159132984e65b79e05f75bf54544efeb1",
+  "src/content/site-round-12.ts":
+    "81d689493ae97a7240115590bdcecaed5aa5e0511dc1c5c326861c4d6486d651",
   "src/v10/v14.css": "71f5a5ae0702266c5ba6484d24a1dff32cc5f5afde842473a14d19db4d896909",
   "src/v10/squiggles.json": "2e580d5a4e1e7f2fd3a1a336538f332e26ead7fdf023fd53fcd7de49236a1841",
   "src/v10/tagline.json": "d68f2b3377cb011c5d2c8be8c879ff965c4bdfda5817b7b493b79ee2b5064a5b",
@@ -48,7 +50,7 @@ test("versions 6 to 9 read their own wording, not the newest", () => {
   }
 });
 
-test("what versions 10 to 25 have does not change", () => {
+test("what versions 10 to 28 have does not change", () => {
   const v10 = {
     squiggle: "loops",
     hotels: "pdf",
@@ -109,11 +111,13 @@ test("what versions 10 to 25 have does not change", () => {
   };
   const v24 = { ...v23, groupRateLine: "bold-hotel-name-size" };
   const v25 = { ...v23, hotelsFirstLine: "three-options" };
+  const [v26, v27, v28] = [v23, v24, v25].map((edition) => ({ ...edition, bookBy: true }));
   const { v10: ten, v11: eleven, v12: twelve, v13: thirteen, ...later } = editions;
   assert.deepEqual([ten, eleven, twelve, thirteen], [v10, v11, v12, v13]);
   assert.deepEqual([later.v14, later.v15, later.v16, later.v17], [v14, v15, v16, v17]);
   assert.deepEqual([later.v18, later.v19, later.v20, later.v21], [v18, v19, v20, v21]);
   assert.deepEqual([later.v22, later.v23, later.v24, later.v25], [v22, v23, v24, v25]);
+  assert.deepEqual([later.v26, later.v27, later.v28], [v26, v27, v28]);
 });
 
 test("versions 10 and up read the PDF's wording, and version 10 its hotel descriptions", () => {

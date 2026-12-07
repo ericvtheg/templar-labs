@@ -9,9 +9,10 @@
 //   - Things to Do: "where you can find grab a coffee" -> "where you can grab a coffee"
 //   - FAQ: "options everyday" -> "options every day"
 //
-// The PDF has no booking URLs. They come from Eric, one hotel at a time. Versions 10
+// The PDF has no booking URLs. They came from Eric, one hotel at a time. Versions 10
 // to 17 show the hotels in site-round-7.ts, and version 10 the PDF's descriptions of
-// them, which are in site-pdf.ts.
+// them, which are in site-pdf.ts. Versions 18 to 28, which have no link for Home2
+// Suites yet, show the hotels in site-round-12.ts.
 //
 // Versions 10 to 22 keep their line above the hotels, and 21 and 22 their FAQ, in
 // site-round-9.ts.
@@ -213,7 +214,7 @@ export const stay = {
         "In the Delano district with food, coffee and breweries walking distance",
         "Each suite has an in-room kitchen",
       ],
-      bookingUrl: null,
+      bookingUrl: "https://www.hilton.com/en/attend-my-event/eric-and-emma-wedding-block/",
     },
   ],
 } as const satisfies {

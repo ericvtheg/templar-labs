@@ -64,6 +64,9 @@ const latest: readonly Variant[] = (
     "v26",
     "v27",
     "v28",
+    "v29",
+    "v30",
+    "v31",
   ] as const
 ).map((id) => ({
   ...recommended,

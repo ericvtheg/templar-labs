@@ -43,6 +43,9 @@ test("13 is written in 5.5 seconds, 14 to 17 in half of that, and 18 to 28 in ha
     "v26",
     "v27",
     "v28",
+    "v29",
+    "v30",
+    "v31",
   ]) {
     expect(await written(page, version)).toBeCloseTo(1362.5, -1);
   }
@@ -64,6 +67,9 @@ for (const version of [
   "v26",
   "v27",
   "v28",
+  "v29",
+  "v30",
+  "v31",
 ]) {
   test(`${version}: the flowers on the homepage do not move`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -92,6 +98,9 @@ for (const version of [
           "v26",
           "v27",
           "v28",
+          "v29",
+          "v30",
+          "v31",
         ].includes(version)
       ) {
         expect(moving).toBe(0);
@@ -171,6 +180,9 @@ for (const [version, without] of [
   ["v26", "v18"],
   ["v27", "v18"],
   ["v28", "v18"],
+  ["v29", "v18"],
+  ["v30", "v18"],
+  ["v31", "v18"],
 ] as const) {
   test(`${version}: the lines under each hotel break as in ${without}, with a bullet in front`, async ({
     page,
@@ -581,5 +593,32 @@ for (const [version, before] of [
     );
     const now = await page.locator("main").innerText();
     expect(now.replaceAll("\nMust book by 8/23/27", "")).toBe(earlier);
+  });
+}
+
+for (const [version, before] of [
+  ["v29", "v26"],
+  ["v30", "v27"],
+  ["v31", "v28"],
+] as const) {
+  test(`${version}: Home2 Suites' Book button goes to its Hilton group page, and the rest is ${before}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, `/${before}/travel`);
+    const earlier = await page.locator("main").innerText();
+
+    await open(page, `/${version}/travel`);
+    const home2 = page.locator(".v10-hotel").nth(2);
+    await expect(home2.getByRole("link", { name: /^Book/ })).toHaveAttribute(
+      "href",
+      "https://www.hilton.com/en/attend-my-event/eric-and-emma-wedding-block/",
+    );
+    await expect(home2.locator(".v7-hotel__book")).toHaveText(
+      /^Book at Home2 Suites by Hilton Wichita Downtown Delano\s*Must book by 8\/23\/27$/,
+    );
+    await expect(page.getByText("Booking link coming soon")).toHaveCount(0);
+    const now = await page.locator("main").innerText();
+    expect(now).toBe(earlier.replace("\nBooking link coming soon", ""));
   });
 }

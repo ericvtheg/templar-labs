@@ -6,9 +6,9 @@
 export type Edition = {
   /** The line the squiggles are drawn with. The flourish is the first website's. */
   squiggle: "loops" | "brush" | "flourish";
-  /** The hotels: from her PDF, with the descriptions of her note after it, or with
-   * her notes on version 17 and the booking links. */
-  hotels: "pdf" | "updated" | "linked";
+  /** The hotels: from her PDF, with the descriptions of her note after it, with her
+   * notes on version 17 and the first two booking links, or with all three links. */
+  hotels: "pdf" | "updated" | "linked" | "all-linked";
   /** The line above the Home2 Suites: from her PDF, or from her note after it. */
   delanoIntro: "pdf" | "updated";
   /** More space between a hotel's address and its description. */
@@ -146,6 +146,9 @@ export const editions = {
   v26: { ...notesOn22, bookBy: true },
   v27: { ...biggerLine, bookBy: true },
   v28: { ...firstLineAsBefore, bookBy: true },
+  v29: { ...notesOn22, bookBy: true, hotels: "all-linked" },
+  v30: { ...biggerLine, bookBy: true, hotels: "all-linked" },
+  v31: { ...firstLineAsBefore, bookBy: true, hotels: "all-linked" },
 } as const satisfies Record<string, Edition>;
 
 export type EditionId = keyof typeof editions;

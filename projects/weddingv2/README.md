@@ -267,6 +267,7 @@ pnpm --filter weddingv2-web build && pnpm --filter weddingv2-web test:e2e
 # Repeat the same read-only browser acceptance against production:
 WEDDING_BASE_URL=https://ericandemma2027.com pnpm --filter weddingv2-web test:e2e
 pnpm --filter weddingv2-web shots   # screenshots of every page at 1440x900, 1366x768 and 390x844
+node apps/web/tools/link-preview.mjs  # public/og.png (the iMessage/Slack preview) from v28's home, and the apple-touch-icon
 node apps/web/tools/audit.mjs       # text contrast and tap-target audit (run from this folder)
 node apps/web/tools/frames.mjs      # the v3 envelope and card animations as stills
 node apps/web/tools/fit-canva.mjs --check   # how far each piece of v6 text is from Emma's Canva, in pixels

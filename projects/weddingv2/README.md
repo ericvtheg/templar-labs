@@ -6,7 +6,7 @@ Emma designed the site in Canva. The first round (versions 1 to 3) reinterpreted
 
 **Each round of Emma's notes is a new version.** A version she has seen does not change. `test/frozen.test.ts` locks the files of versions 6 to 9 and what versions 10 to 25 have.
 
-Live at <https://weddingv2.ericventor.com>. The pages ask search engines not to index them.
+Live at <https://ericandemma2027.com>. `www.ericandemma2027.com` and the original <https://weddingv2.ericventor.com> serve the same site. The pages ask search engines not to index them.
 
 ## Run it
 
@@ -265,7 +265,7 @@ Those three steps apply to versions 1 to 3. **Versions 4 and 5 use Emma's coral 
 pnpm --filter weddingv2-web check   # typecheck, lint and content tests
 pnpm --filter weddingv2-web build && pnpm --filter weddingv2-web test:e2e
 # Repeat the same read-only browser acceptance against production:
-WEDDING_BASE_URL=https://weddingv2.ericventor.com pnpm --filter weddingv2-web test:e2e
+WEDDING_BASE_URL=https://ericandemma2027.com pnpm --filter weddingv2-web test:e2e
 pnpm --filter weddingv2-web shots   # screenshots of every page at 1440x900, 1366x768 and 390x844
 node apps/web/tools/audit.mjs       # text contrast and tap-target audit (run from this folder)
 node apps/web/tools/frames.mjs      # the v3 envelope and card animations as stills

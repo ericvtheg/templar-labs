@@ -1,6 +1,6 @@
 # weddingv2 plan
 
-A design exploration of the landing page and information guide for Emma and Eric's wedding. Three versions share one content module. It is deployed as a static site at `weddingv2.ericventor.com`.
+A design exploration of the landing page and information guide for Emma and Eric's wedding. Three versions share one content module. It is deployed as a static site at `ericandemma2027.com` (it started at `weddingv2.ericventor.com`, which still serves it).
 
 ## Stack
 

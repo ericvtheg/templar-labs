@@ -35,7 +35,10 @@ export type VersionId =
   | "v31"
   | "v32"
   | "v33"
-  | "v34";
+  | "v34"
+  | "v35"
+  | "v36"
+  | "v37";
 
 export type Page = {
   id: PageId;
@@ -69,14 +72,35 @@ export type Version = {
   name: string;
   blurb: string;
   /** 1 is the first exploration. 2 follows Emma's feedback on it. */
-  round: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14;
+  round: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15;
 };
 
 export const versions: readonly Version[] = [
   {
+    id: "v35",
+    number: "35",
+    name: "Newest",
+    blurb: "Exactly 32, with “Coming soon!” on the Registry page.",
+    round: 15,
+  },
+  {
+    id: "v36",
+    number: "36",
+    name: "Newest, bigger line",
+    blurb: "Exactly 33, with “Coming soon!” on the Registry page.",
+    round: 15,
+  },
+  {
+    id: "v37",
+    number: "37",
+    name: "Newest, first line as before",
+    blurb: "Exactly 34, with “Coming soon!” on the Registry page.",
+    round: 15,
+  },
+  {
     id: "v32",
     number: "32",
-    name: "Newest",
+    name: "Dress code pictures",
     blurb:
       "29 with Emma’s notes: the dress code pictures, the FAQ in her order, a Registry page, and her new wording.",
     round: 14,
@@ -84,14 +108,14 @@ export const versions: readonly Version[] = [
   {
     id: "v33",
     number: "33",
-    name: "Newest, bigger line",
+    name: "Dress code pictures, bigger line",
     blurb: "30 with the same notes.",
     round: 14,
   },
   {
     id: "v34",
     number: "34",
-    name: "Newest, first line as before",
+    name: "Dress code pictures, first line as before",
     blurb: "31 with the same notes.",
     round: 14,
   },

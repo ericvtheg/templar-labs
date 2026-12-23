@@ -2,9 +2,9 @@
 
 A design exploration for Emma and Eric's wedding website (September 25, 2027, Wichita, Kansas). It covers the landing page and the information guide. It has no RSVP.
 
-Emma designed the site in Canva. The first round (versions 1 to 3) reinterpreted her design, and she did not want that. Versions 4 and 5 reproduce her Canva exactly and add only what she asked for. She liked version 4, then updated her Canva design. Versions 6 and 7 are that update: 6 is exactly what she laid out, and 7 is the same design with sizes and spacing tuned for computers and phones. Versions 8 and 9 add animation to version 7. Versions 10 to 34 are her PDF and each round of her notes on it, plus the booking links as they arrived.
+Emma designed the site in Canva. The first round (versions 1 to 3) reinterpreted her design, and she did not want that. Versions 4 and 5 reproduce her Canva exactly and add only what she asked for. She liked version 4, then updated her Canva design. Versions 6 and 7 are that update: 6 is exactly what she laid out, and 7 is the same design with sizes and spacing tuned for computers and phones. Versions 8 and 9 add animation to version 7. Versions 10 to 37 are her PDF and each round of her notes on it, plus the booking links as they arrived.
 
-**Each round of Emma's notes is a new version.** A version she has seen does not change. `test/frozen.test.ts` locks the files of versions 6 to 9 and what versions 10 to 31 have.
+**Each round of Emma's notes is a new version.** A version she has seen does not change. `test/frozen.test.ts` locks the files of versions 6 to 9 and what versions 10 to 34 have.
 
 Live at <https://ericandemma2027.com>. `www.ericandemma2027.com` and the original <https://weddingv2.ericventor.com> serve the same site. The pages ask search engines not to index them.
 
@@ -14,13 +14,16 @@ Live at <https://ericandemma2027.com>. `www.ericandemma2027.com` and the origina
 pnpm --filter weddingv2-web dev
 ```
 
-Open <http://127.0.0.1:5191>. The root page links to all thirty-four versions and to the first website.
+Open <http://127.0.0.1:5191>. The root page links to all thirty-seven versions and to the first website.
 
 | Path | Version |
 | --- | --- |
-| `/v32` | **Newest.** Version 29 with Emma's notes on it: her pictures of outfits under the dress code, the FAQ in her order and closed until clicked, a Registry page, and her new wording on the homepage, the schedule and Travel |
-| `/v33` | **Newest, bigger line.** Version 30 with the same notes |
-| `/v34` | **Newest, first line as before.** Version 31 with the same notes |
+| `/v35` | **Newest.** Version 32 with "Coming soon!" on the Registry page |
+| `/v36` | **Newest, bigger line.** Version 33 with the same line |
+| `/v37` | **Newest, first line as before.** Version 34 with the same line |
+| `/v32` | **Dress code pictures.** Version 29 with Emma's notes on it: her pictures of outfits under the dress code, the FAQ in her order and closed until clicked, a Registry page, and her new wording on the homepage, the schedule and Travel |
+| `/v33` | **Dress code pictures, bigger line.** Version 30 with the same notes |
+| `/v34` | **Dress code pictures, first line as before.** Version 31 with the same notes |
 | `/v29` | **All booking links.** Version 26 with the booking link for Home2 Suites |
 | `/v30` | **All booking links, bigger line.** Version 27 with the same link |
 | `/v31` | **All booking links, first line as before.** Version 28 with the same link |
@@ -61,7 +64,7 @@ A push to `main` deploys it through the repo's Deploy workflow. A scoped release
 
 The first wedding website is its own project (`projects/emma-eric-wedding`), live at <https://emmaand.ericventor.com>.
 
-## Versions 10 to 34: Emma's PDF and her notes
+## Versions 10 to 37: Emma's PDF and her notes
 
 `src/v10/editions.ts` says what each version has. They share `src/v10`, which builds on version 8.
 
@@ -112,6 +115,7 @@ The first wedding website is its own project (`projects/emma-eric-wedding`), liv
 | "Here you can find travel and accommodation information. Please reach out to us if you have any questions!" on the homepage | 32 to 34 | The letter is her handwriting font, so it is set again in Biro Script Plus from her PDF, at her size, line spacing and centering (`tools/round14.py`), and smoothed to look like the letter before it. The first paragraph is unchanged |
 | Under Saturday: Wedding Day, Ceremony & Reception | 32 to 34 | In place of "The Wedding", both as large as the lines below them |
 | "Wichita is easiest to get around by car", and take "plenty" out of Getting around | 32 to 34 | "with a car" is now "by car", and the last line reads "there are food, coffee shops & bars within walking distance". The rest of the paragraph stays. Flight still says "plenty of options daily" |
+| An exclamation point after "Coming soon" on the Registry page | 35 to 37 | 32, 33 and 34 with "Coming soon!", since she has not picked one of them. Versions 32 to 34 keep "Coming soon" in `site-round-14.ts` |
 
 Things to know:
 

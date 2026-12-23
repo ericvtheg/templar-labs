@@ -54,6 +54,7 @@ import {
   round13Letter,
   round13WeddingName,
 } from "../content/site-round-13.ts";
+import { round14RegistryNote } from "../content/site-round-14.ts";
 import { BookButton, useCurrentPage } from "../shared/chrome.tsx";
 import { usePageTitle } from "../shared/hooks.ts";
 import { photoUrl } from "../shared/photoFiles.ts";
@@ -488,12 +489,14 @@ export function ThingsToDo() {
 /** From version 32 on. Emma asked for it to say that it is coming soon. */
 export function Registry() {
   useTabTitle("registry");
+  const { comingSoon } = useEdition();
+  const note = comingSoon === "exclaimed" ? registry.note : round14RegistryNote;
 
   return (
     <div className="v7-page">
       <section className="v7-section v32-registry">
         <h1 className="v7-heading">{registry.title}</h1>
-        <p className="v32-registry__note">{registry.note}</p>
+        <p className="v32-registry__note">{note}</p>
       </section>
     </div>
   );

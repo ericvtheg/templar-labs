@@ -77,6 +77,9 @@ export type Edition = {
   faqOn31: boolean;
   /** A Registry page in the menu, which says it is coming soon. */
   registry: boolean;
+  /** The Registry page's line: "Coming soon", or, from the note on 32 to 34,
+   * "Coming soon!". */
+  comingSoon: "plain" | "exclaimed";
 };
 
 const pdf: Edition = {
@@ -109,6 +112,7 @@ const pdf: Edition = {
   gettingAround: "with-a-car",
   faqOn31: false,
   registry: false,
+  comingSoon: "plain",
 };
 const brush: Edition = { ...pdf, squiggle: "brush", hotels: "updated", roomyHotels: true };
 const handwritten: Edition = { ...brush, tagline: "pen", flowers: "bottom", thingPhotos: false };
@@ -182,6 +186,18 @@ export const editions = {
   v32: notesOn31({ ...notesOn22, bookBy: true, hotels: "all-linked" }),
   v33: notesOn31({ ...biggerLine, bookBy: true, hotels: "all-linked" }),
   v34: notesOn31({ ...firstLineAsBefore, bookBy: true, hotels: "all-linked" }),
+  v35: {
+    ...notesOn31({ ...notesOn22, bookBy: true, hotels: "all-linked" }),
+    comingSoon: "exclaimed",
+  },
+  v36: {
+    ...notesOn31({ ...biggerLine, bookBy: true, hotels: "all-linked" }),
+    comingSoon: "exclaimed",
+  },
+  v37: {
+    ...notesOn31({ ...firstLineAsBefore, bookBy: true, hotels: "all-linked" }),
+    comingSoon: "exclaimed",
+  },
 } as const satisfies Record<string, Edition>;
 
 export type EditionId = keyof typeof editions;

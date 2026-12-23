@@ -1,4 +1,4 @@
-// Emma's notes on version 13, which are versions 14 to 16, and the ones after, 17 to 34.
+// Emma's notes on version 13, which are versions 14 to 16, and the ones after, 17 to 37.
 
 import { expect, type Page, test } from "@playwright/test";
 
@@ -49,6 +49,9 @@ test("13 is written in 5.5 seconds, 14 to 17 in half of that, and 18 to 28 in ha
     "v32",
     "v33",
     "v34",
+    "v35",
+    "v36",
+    "v37",
   ]) {
     expect(await written(page, version)).toBeCloseTo(1362.5, -1);
   }
@@ -76,6 +79,9 @@ for (const version of [
   "v32",
   "v33",
   "v34",
+  "v35",
+  "v36",
+  "v37",
 ]) {
   test(`${version}: the flowers on the homepage do not move`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -110,6 +116,9 @@ for (const version of [
           "v32",
           "v33",
           "v34",
+          "v35",
+          "v36",
+          "v37",
         ].includes(version)
       ) {
         expect(moving).toBe(0);
@@ -195,6 +204,9 @@ for (const [version, without] of [
   ["v32", "v18"],
   ["v33", "v18"],
   ["v34", "v18"],
+  ["v35", "v18"],
+  ["v36", "v18"],
+  ["v37", "v18"],
 ] as const) {
   test(`${version}: the lines under each hotel break as in ${without}, with a bullet in front`, async ({
     page,
@@ -783,3 +795,31 @@ test("31 and before have no Registry, and their switcher link from one opens the
     "/v33/registry",
   );
 });
+
+// The note on 32 to 34, "Coming soon!", is versions 35 to 37.
+for (const [version, before] of [
+  ["v35", "v32"],
+  ["v36", "v33"],
+  ["v37", "v34"],
+] as const) {
+  test(`${version}: the Registry page says “Coming soon!”, and the rest is ${before}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const route of ["", "/schedule", "/travel", "/faq", "/things-to-do"]) {
+      await open(page, `/${before}${route}`);
+      const earlier = await page.locator("main").innerText();
+      await open(page, `/${version}${route}`);
+      expect(await page.locator("main").innerText()).toBe(earlier);
+    }
+    await open(page, `/${before}/registry`);
+    await expect(page.locator("main")).toHaveText(/^Registry\s*Coming soon$/);
+    await open(page, `/${version}/registry`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Registry");
+    await expect(page.locator("main")).toHaveText(/^Registry\s*Coming soon!$/);
+    await expect(page).toHaveTitle("Registry · Eric & Emma");
+    await expect(
+      page.locator(`.switcher a[aria-label^="Version ${before.slice(1)}:"]`),
+    ).toHaveAttribute("href", `/${before}/registry`);
+  });
+}

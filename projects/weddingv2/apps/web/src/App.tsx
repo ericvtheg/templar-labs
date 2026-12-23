@@ -76,13 +76,15 @@ const noPhoto: readonly Variant[] = (
   photo: false,
 }));
 // Emma's notes on 29 to 31 add a Registry page, at the end of the menu.
-const withRegistry: readonly Variant[] = (["v32", "v33", "v34"] as const).map((id) => ({
-  ...recommended,
-  id,
-  className: "v7 v8 v10",
-  photo: false,
-  nav: [...roundThreeNav, "registry"],
-}));
+const withRegistry: readonly Variant[] = (["v32", "v33", "v34", "v35", "v36", "v37"] as const).map(
+  (id) => ({
+    ...recommended,
+    id,
+    className: "v7 v8 v10",
+    photo: false,
+    nav: [...roundThreeNav, "registry"],
+  }),
+);
 const latest = [...noPhoto, ...withRegistry];
 
 export function App() {

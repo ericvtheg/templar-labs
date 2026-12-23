@@ -18,6 +18,7 @@ import {
   round13GettingAround,
   round13Letter,
 } from "../src/content/site-round-13.ts";
+import { round14RegistryNote } from "../src/content/site-round-14.ts";
 import { editions } from "../src/v10/editions.ts";
 
 const notes = {
@@ -123,7 +124,9 @@ test("her two pictures of outfits follow the dress code answer", () => {
 
 test("the Registry page says it is coming soon", () => {
   assert.equal(pageById("registry").label, "Registry");
-  assert.deepEqual(registry, { title: "Registry", note: "Coming soon" });
+  // Versions 32 to 34 say it without the "!" that 35 and up add (round15.test.ts).
+  assert.equal(registry.title, "Registry");
+  assert.equal(round14RegistryNote, "Coming soon");
 });
 
 test("the versions of this round are listed together", () => {

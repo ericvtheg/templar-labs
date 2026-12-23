@@ -22,6 +22,9 @@
 // Versions up to 31 keep the letter, Saturday's name, Getting around and the FAQ
 // those notes changed in site-round-13.ts.
 //
+// The note on 32 to 34 (versions 35 and up) adds "!" to the Registry page's "Coming
+// soon". Versions 32 to 34 keep "Coming soon" in site-round-14.ts.
+//
 // Versions 1 to 5 keep site-round-2.ts. Versions 6 to 9 keep site-round-3.ts,
 // preserving their historical wording and measured line breaks.
 
@@ -406,7 +409,7 @@ export const dressCodeExamples = [
 
 export const registry = {
   title: "Registry",
-  note: "Coming soon",
+  note: "Coming soon!",
 } as const;
 
 export type Activity = (typeof thingsToDo.activities)[number];

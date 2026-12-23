@@ -50,6 +50,9 @@ const linkedVersions = [
   "v32",
   "v33",
   "v34",
+  "v35",
+  "v36",
+  "v37",
 ];
 
 /** Where each Book button goes. Home2's link arrived after 28. */
@@ -191,6 +194,9 @@ for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", .
           v32: "v16",
           v33: "v16",
           v34: "v16",
+          v35: "v16",
+          v36: "v16",
+          v37: "v16",
         }[version];
         await expect(page.locator(".v15-notes")).toHaveCount(bullets === "v15" ? 3 : 0);
         await expect(page.locator(".v16-notes")).toHaveCount(bullets === "v16" ? 3 : 0);
@@ -305,22 +311,22 @@ for (const version of ["v12", "v13", "v14", "v15", "v16", "v17", ...linkedVersio
 
 test("every version and the first website can be opened from the list", async ({ page }) => {
   await open(page, "/");
-  for (let number = 1; number <= 34; number += 1) {
+  for (let number = 1; number <= 37; number += 1) {
     await expect(page.locator(`a.index__card[href="/v${number}"]`)).toHaveCount(1);
   }
   await expect(page.locator('a[href="https://emmaand.ericventor.com"]')).toBeVisible();
 });
 
 test("the menu works in the newest version", async ({ page }, testInfo) => {
-  await open(page, "/v32");
+  await open(page, "/v35");
   if (testInfo.project.name === "mobile") {
     await page.getByRole("button", { name: "Menu", exact: true }).click();
   }
   await page.getByRole("link", { name: "Travel", exact: true }).click();
-  await expect(page).toHaveURL(/\/v32\/travel$/);
+  await expect(page).toHaveURL(/\/v35\/travel$/);
 });
 
-for (const version of ["v18", "v21", "v22", "v23", "v26", "v29", "v32"]) {
+for (const version of ["v18", "v21", "v22", "v23", "v26", "v29", "v32", "v35"]) {
   test(`${version}: each Book button opens its hotel's page in a new tab`, async ({
     page,
     context,

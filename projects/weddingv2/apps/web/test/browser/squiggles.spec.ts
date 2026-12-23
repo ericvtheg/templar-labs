@@ -27,6 +27,9 @@ const lines = {
   v29: "flourish",
   v30: "flourish",
   v31: "flourish",
+  v32: "flourish",
+  v33: "flourish",
+  v34: "flourish",
 };
 
 for (const [version, line] of Object.entries(lines)) {
@@ -115,6 +118,9 @@ for (const version of [
   "v29",
   "v30",
   "v31",
+  "v32",
+  "v33",
+  "v34",
 ]) {
   test(`${version}: the tagline is written letter by letter, once`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });

@@ -9,6 +9,11 @@ import { couple, guestEvents, home, stay, thingsToDo, travel } from "../src/cont
 import { round6FaqItems } from "../src/content/site-round-6.ts";
 import { round7Hotels } from "../src/content/site-round-7.ts";
 import { round9StayIntro } from "../src/content/site-round-9.ts";
+import {
+  round13GettingAround,
+  round13Letter,
+  round13WeddingName,
+} from "../src/content/site-round-13.ts";
 
 const root = new URL("..", import.meta.url);
 const source = (path: string) => readFileSync(new URL(path, root), "utf8");
@@ -18,16 +23,21 @@ test("PDF page 1: the names, date and letter stay faithful to Emma's design", ()
   assert.equal(couple.second, "Eric");
   assert.equal(couple.date, "September 25, 2027");
   assert.equal(couple.dateIso, "2027-09-25");
-  assert.deepEqual(home, {
-    tagline: "Meet us in Kansas?",
-    letter: {
-      greeting: "Dear family and friends,",
-      paragraphs: [
-        "We would be delighted for you to join us in Wichita, Kansas to celebrate our marriage together.",
-        "Here you can find travel and accommodation information but reach out to us if you have any questions about getting to Kansas!",
-      ],
+  assert.equal(home.tagline, "Meet us in Kansas?");
+  // Versions 10 to 31. Emma reworded its end on 29 to 31 (round14.test.ts).
+  assert.deepEqual(
+    { tagline: home.tagline, letter: round13Letter },
+    {
+      tagline: "Meet us in Kansas?",
+      letter: {
+        greeting: "Dear family and friends,",
+        paragraphs: [
+          "We would be delighted for you to join us in Wichita, Kansas to celebrate our marriage together.",
+          "Here you can find travel and accommodation information but reach out to us if you have any questions about getting to Kansas!",
+        ],
+      },
     },
-  });
+  );
 });
 
 test("PDF page 1: the welcome party uses the new paragraph and the wedding has no time or parking note", () => {
@@ -48,7 +58,8 @@ test("PDF page 1: the welcome party uses the new paragraph and the wedding has n
   assert.equal(welcome.time, undefined);
   assert.deepEqual(welcome.notes, []);
   assert.equal(wedding.day, "Saturday, September 25");
-  assert.equal(wedding.name, "The Wedding");
+  // Versions 10 to 31. Emma renamed it on 29 to 31 (round14.test.ts).
+  assert.equal(round13WeddingName, "The Wedding");
   assert.equal(wedding.time, undefined);
   assert.deepEqual(wedding.notes, []);
   assert.equal(wedding.venueNote, undefined);
@@ -58,28 +69,37 @@ test("PDF page 1: the welcome party uses the new paragraph and the wedding has n
 });
 
 test("PDF page 2: flight and rideshare paragraphs match the PDF", () => {
-  assert.deepEqual(travel, {
-    title: "Travel",
-    sections: [
-      {
-        id: "flight",
-        label: "Flight",
-        paragraphs: [
-          "Fly into Wichita Dwight D. Eisenhower National Airport - ICT.",
-          "The airport is just 10 minutes away from Downtown Wichita. There are no direct flights from California but plenty of options daily with layovers.",
-        ],
-      },
-      {
-        id: "getting-around",
-        label: "Getting around",
-        paragraphs: [
-          "Wichita is easiest to get around with a car. But, depending on where you stay, it is possible to do the weekend without a rental car.",
-          "Uber and Lyft are available, although there are fewer drivers than you may be used to in a bigger city. If you plan to use rideshare for the wedding, we recommend allowing extra time to request your ride.",
-          "If you stay at any of the hotels below, there are plenty of food, coffee shops & bars within walking distance.",
-        ],
-      },
-    ],
-  });
+  // Versions 10 to 31 have these lines about getting around. Emma changed two of them
+  // on 29 to 31 (round14.test.ts).
+  const [flight, around] = travel.sections;
+  assert.deepEqual(
+    {
+      title: travel.title,
+      sections: [flight, { ...around, paragraphs: round13GettingAround }],
+    },
+    {
+      title: "Travel",
+      sections: [
+        {
+          id: "flight",
+          label: "Flight",
+          paragraphs: [
+            "Fly into Wichita Dwight D. Eisenhower National Airport - ICT.",
+            "The airport is just 10 minutes away from Downtown Wichita. There are no direct flights from California but plenty of options daily with layovers.",
+          ],
+        },
+        {
+          id: "getting-around",
+          label: "Getting around",
+          paragraphs: [
+            "Wichita is easiest to get around with a car. But, depending on where you stay, it is possible to do the weekend without a rental car.",
+            "Uber and Lyft are available, although there are fewer drivers than you may be used to in a bigger city. If you plan to use rideshare for the wedding, we recommend allowing extra time to request your ride.",
+            "If you stay at any of the hotels below, there are plenty of food, coffee shops & bars within walking distance.",
+          ],
+        },
+      ],
+    },
+  );
 });
 
 test("Hotels preserves the PDF structure and Eric's latest exact descriptions", () => {

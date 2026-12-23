@@ -12,6 +12,7 @@ import * as v6 from "./v6/pages.tsx";
 import { sheet as v6Sheet } from "./v6/spec.ts";
 import * as v7 from "./v7/pages.tsx";
 import * as v8 from "./v8/pages.tsx";
+import { editions } from "./v10/editions.ts";
 import * as v10 from "./v10/pages.tsx";
 
 // v4 and v5 are one design. v5 leaves the photo off the homepage.
@@ -47,7 +48,7 @@ const rounds: readonly Variant[] = (["v10", "v11", "v12", "v13"] as const).map((
   className: "v7 v8 v10",
 }));
 // Eric and Emma decided that there is no homepage photo.
-const latest: readonly Variant[] = (
+const noPhoto: readonly Variant[] = (
   [
     "v14",
     "v15",
@@ -74,6 +75,15 @@ const latest: readonly Variant[] = (
   className: "v7 v8 v10",
   photo: false,
 }));
+// Emma's notes on 29 to 31 add a Registry page, at the end of the menu.
+const withRegistry: readonly Variant[] = (["v32", "v33", "v34"] as const).map((id) => ({
+  ...recommended,
+  id,
+  className: "v7 v8 v10",
+  photo: false,
+  nav: [...roundThreeNav, "registry"],
+}));
+const latest = [...noPhoto, ...withRegistry];
 
 export function App() {
   return (
@@ -156,6 +166,9 @@ export function App() {
           <Route path="stay" element={<v10.Travel />} />
           <Route path="things-to-do" element={<v10.ThingsToDo />} />
           <Route path="faq" element={<v10.Faq />} />
+          {editions[variant.id as keyof typeof editions].registry && (
+            <Route path="registry" element={<v10.Registry />} />
+          )}
         </Route>
       ))}
 

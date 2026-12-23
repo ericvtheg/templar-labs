@@ -11,14 +11,26 @@ type FaqAccordionProps = {
   paragraph?: (itemId: string, index: number, text: string) => ReactNode;
   /** Drawn under each question, for versions that replace the straight rule. */
   divider?: ReactNode;
+  /** The first answer starts open. From version 32 on, Emma wants every answer closed
+   * until its question is clicked. */
+  firstOpen?: boolean;
+  /** Anything to show after an answer's paragraphs, such as pictures. */
+  after?: ((itemId: string) => ReactNode) | undefined;
 };
 
 /**
  * The FAQ: click a question to see its answer. One answer is open at a time,
  * and a small cosmos flower blooms beside the open question.
  */
-export function FaqAccordion({ items, prefix, paragraph, divider }: FaqAccordionProps) {
-  const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
+export function FaqAccordion({
+  items,
+  prefix,
+  paragraph,
+  divider,
+  firstOpen = true,
+  after,
+}: FaqAccordionProps) {
+  const [openId, setOpenId] = useState<string | null>(firstOpen ? (items[0]?.id ?? null) : null);
   const base = useId();
 
   return (
@@ -58,6 +70,7 @@ export function FaqAccordion({ items, prefix, paragraph, divider }: FaqAccordion
                     {item.answer.map((text, index) => (
                       <p key={text}>{paragraph ? paragraph(item.id, index, text) : text}</p>
                     ))}
+                    {after?.(item.id)}
                   </div>
                 </motion.div>
               )}

@@ -18,7 +18,8 @@ export type Spot = {
   z: number;
 };
 
-export type SectionId = Exclude<PageId, "home">;
+// Version 3 has no Registry. That page came in version 32.
+export type SectionId = Exclude<PageId, "home" | "registry">;
 
 /** The section cards, in the order they leave the envelope and in reading order. */
 export const sectionOrder: readonly SectionId[] = [

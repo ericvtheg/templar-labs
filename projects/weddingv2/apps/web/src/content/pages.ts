@@ -1,6 +1,6 @@
 // Pages and design versions. Every page has its own URL in every version.
 
-export type PageId = "home" | "schedule" | "travel" | "stay" | "things-to-do" | "faq";
+export type PageId = "home" | "schedule" | "travel" | "stay" | "things-to-do" | "faq" | "registry";
 export type VersionId =
   | "v1"
   | "v2"
@@ -32,7 +32,10 @@ export type VersionId =
   | "v28"
   | "v29"
   | "v30"
-  | "v31";
+  | "v31"
+  | "v32"
+  | "v33"
+  | "v34";
 
 export type Page = {
   id: PageId;
@@ -50,6 +53,8 @@ export const pages: readonly Page[] = [
   { id: "stay", slug: "stay", label: "Stay", title: "Where to Stay" },
   { id: "things-to-do", slug: "things-to-do", label: "Things to Do", title: "Things to Do" },
   { id: "faq", slug: "faq", label: "FAQ", title: "Frequently Asked Questions" },
+  // Versions 32 and up. Emma asked for it to say "Coming soon" for now.
+  { id: "registry", slug: "registry", label: "Registry", title: "Registry" },
 ];
 
 /** Labels for the two halves of Travel, where a version shows them as one section. */
@@ -64,28 +69,50 @@ export type Version = {
   name: string;
   blurb: string;
   /** 1 is the first exploration. 2 follows Emma's feedback on it. */
-  round: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13;
+  round: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14;
 };
 
 export const versions: readonly Version[] = [
   {
+    id: "v32",
+    number: "32",
+    name: "Newest",
+    blurb:
+      "29 with Emma’s notes: the dress code pictures, the FAQ in her order, a Registry page, and her new wording.",
+    round: 14,
+  },
+  {
+    id: "v33",
+    number: "33",
+    name: "Newest, bigger line",
+    blurb: "30 with the same notes.",
+    round: 14,
+  },
+  {
+    id: "v34",
+    number: "34",
+    name: "Newest, first line as before",
+    blurb: "31 with the same notes.",
+    round: 14,
+  },
+  {
     id: "v29",
     number: "29",
-    name: "Newest",
+    name: "All booking links",
     blurb: "Exactly 26, with the booking link for Home2 Suites.",
     round: 13,
   },
   {
     id: "v30",
     number: "30",
-    name: "Newest, bigger line",
+    name: "All booking links, bigger line",
     blurb: "Exactly 27, with the booking link for Home2 Suites.",
     round: 13,
   },
   {
     id: "v31",
     number: "31",
-    name: "Newest, first line as before",
+    name: "All booking links, first line as before",
     blurb: "Exactly 28, with the booking link for Home2 Suites.",
     round: 13,
   },

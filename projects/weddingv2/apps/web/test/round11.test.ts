@@ -3,8 +3,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { versions } from "../src/content/pages.ts";
-import { faq, stay } from "../src/content/site.ts";
+import { stay } from "../src/content/site.ts";
 import { round9FaqItems, round9StayIntro } from "../src/content/site-round-9.ts";
+import { round13FaqItems } from "../src/content/site-round-13.ts";
 import { editions } from "../src/v10/editions.ts";
 
 test("23 is 22 with exactly the changes Emma asked for", () => {
@@ -53,7 +54,8 @@ test("the FAQ is 22's with the new dress code, the shorter plus-one answer, and 
     }
     return item;
   });
-  assert.deepEqual(faq.items, [
+  // Versions 23 to 31 have this FAQ. Emma's notes on 29 to 31 changed it (round14.test.ts).
+  assert.deepEqual(round13FaqItems, [
     ...changed,
     {
       id: "parking",

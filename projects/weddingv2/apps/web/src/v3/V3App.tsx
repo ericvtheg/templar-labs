@@ -562,7 +562,8 @@ export function V3App() {
   const { page } = useCurrentPage();
   const viewport = useViewport();
   const narrow = useMediaQuery(narrowQuery);
-  const active = page === "home" ? null : page;
+  // Version 3 has no Registry page, so its URL never reaches here.
+  const active = page === "home" || page === "registry" ? null : page;
   const [phase, setPhase] = useState<Phase>(() =>
     active !== null || readOpened() || prefersReducedMotion() ? "open" : "closed",
   );

@@ -2,9 +2,9 @@
 
 A design exploration for Emma and Eric's wedding website (September 25, 2027, Wichita, Kansas). It covers the landing page and the information guide. It has no RSVP.
 
-Emma designed the site in Canva. The first round (versions 1 to 3) reinterpreted her design, and she did not want that. Versions 4 and 5 reproduce her Canva exactly and add only what she asked for. She liked version 4, then updated her Canva design. Versions 6 and 7 are that update: 6 is exactly what she laid out, and 7 is the same design with sizes and spacing tuned for computers and phones. Versions 8 and 9 add animation to version 7. Versions 10 to 31 are her PDF and each round of her notes on it, plus the booking links as they arrived.
+Emma designed the site in Canva. The first round (versions 1 to 3) reinterpreted her design, and she did not want that. Versions 4 and 5 reproduce her Canva exactly and add only what she asked for. She liked version 4, then updated her Canva design. Versions 6 and 7 are that update: 6 is exactly what she laid out, and 7 is the same design with sizes and spacing tuned for computers and phones. Versions 8 and 9 add animation to version 7. Versions 10 to 34 are her PDF and each round of her notes on it, plus the booking links as they arrived.
 
-**Each round of Emma's notes is a new version.** A version she has seen does not change. `test/frozen.test.ts` locks the files of versions 6 to 9 and what versions 10 to 28 have.
+**Each round of Emma's notes is a new version.** A version she has seen does not change. `test/frozen.test.ts` locks the files of versions 6 to 9 and what versions 10 to 31 have.
 
 Live at <https://ericandemma2027.com>. `www.ericandemma2027.com` and the original <https://weddingv2.ericventor.com> serve the same site. The pages ask search engines not to index them.
 
@@ -14,13 +14,16 @@ Live at <https://ericandemma2027.com>. `www.ericandemma2027.com` and the origina
 pnpm --filter weddingv2-web dev
 ```
 
-Open <http://127.0.0.1:5191>. The root page links to all thirty-one versions and to the first website.
+Open <http://127.0.0.1:5191>. The root page links to all thirty-four versions and to the first website.
 
 | Path | Version |
 | --- | --- |
-| `/v29` | **Newest.** Version 26 with the booking link for Home2 Suites |
-| `/v30` | **Newest, bigger line.** Version 27 with the same link |
-| `/v31` | **Newest, first line as before.** Version 28 with the same link |
+| `/v32` | **Newest.** Version 29 with Emma's notes on it: her pictures of outfits under the dress code, the FAQ in her order and closed until clicked, a Registry page, and her new wording on the homepage, the schedule and Travel |
+| `/v33` | **Newest, bigger line.** Version 30 with the same notes |
+| `/v34` | **Newest, first line as before.** Version 31 with the same notes |
+| `/v29` | **All booking links.** Version 26 with the booking link for Home2 Suites |
+| `/v30` | **All booking links, bigger line.** Version 27 with the same link |
+| `/v31` | **All booking links, first line as before.** Version 28 with the same link |
 | `/v26` | **Date to book by.** Version 23 with "Must book by 8/23/27" under each Book button |
 | `/v27` | **Date to book by, bigger line.** Version 24 with the same line |
 | `/v28` | **Date to book by, first line as before.** Version 25 with the same line |
@@ -50,7 +53,7 @@ Open <http://127.0.0.1:5191>. The root page links to all thirty-one versions and
 | `/v2` | **Riffed.** The same palette and type, with swaying florals, petals between pages and paper textures |
 | `/v3` | **Super riffed.** The invitation suite, opened on a garden-party table |
 
-Every page has its own URL in every version: `schedule`, `travel`, `stay`, `things-to-do` and `faq`. In v4 and v5 the homepage scrolls down into the schedule, and Travel is one page with the hotels below (`stay` opens it at the hotels). The small pill in the bottom-right corner opens the same page in another version. It is reviewer chrome, not part of the designs.
+Every page has its own URL in every version: `schedule`, `travel`, `stay`, `things-to-do` and `faq`, and from version 32 on `registry`. In v4 and v5 the homepage scrolls down into the schedule, and Travel is one page with the hotels below (`stay` opens it at the hotels). The small pill in the bottom-right corner opens the same page in another version. It is reviewer chrome, not part of the designs.
 
 ## Deploy it
 
@@ -58,7 +61,7 @@ A push to `main` deploys it through the repo's Deploy workflow. A scoped release
 
 The first wedding website is its own project (`projects/emma-eric-wedding`), live at <https://emmaand.ericventor.com>.
 
-## Versions 10 to 31: Emma's PDF and her notes
+## Versions 10 to 34: Emma's PDF and her notes
 
 `src/v10/editions.ts` says what each version has. They share `src/v10`, which builds on version 8.
 
@@ -102,6 +105,13 @@ The first wedding website is its own project (`projects/emma-eric-wedding`), liv
 | Change the answer about plus ones | 23 | Her wording |
 | "Must book by 8/23/27" in small writing under the Book button of each hotel | 26 to 28 | 23, 24 and 25 with the line, since she has not picked one of them. It is the size of "Booking link coming soon", which Home2 Suites still has above it |
 | The booking link for Home2 Suites (from Eric, not a note of hers) | 29 to 31 | 26, 27 and 28 with the link, since she has not picked one of them. Versions 18 to 28 keep the hotels without it in `site-round-12.ts` |
+| Add her two pictures of outfits under the dress code, saying "wear whatever you feel most comfortable in but if you need some examples of ideas here are some below!" | 32 to 34 | Her sentence ends the answer, with a capital W, and the pictures follow it: side by side, one under the other on a phone. 32, 33 and 34 are 29, 30 and 31 with all of this round's notes, since she has not picked one of them. The white rims around the people, the grass at one couple's feet and the white lines where one cutout lies on another were taken out of the pictures (`tools/round14.py`) |
+| The dress code question should not be open automatically | 32 to 34 | Every question is closed until it is clicked |
+| Put the FAQ in her order, add "Are there hotel room blocks?", reword the kids and indoors questions, and the new kids answer | 32 to 34 | Her order and wording. Versions 23 to 31 keep their FAQ in `site-round-13.ts` |
+| A Registry tab that says coming soon | 32 to 34 | Last in the menu. It opens a page that says "Coming soon". Older versions have no Registry, so the version pill takes them to their homepage from it |
+| "Here you can find travel and accommodation information. Please reach out to us if you have any questions!" on the homepage | 32 to 34 | The letter is her handwriting font, so it is set again in Biro Script Plus from her PDF, at her size, line spacing and centering (`tools/round14.py`), and smoothed to look like the letter before it. The first paragraph is unchanged |
+| Under Saturday: Wedding Day, Ceremony & Reception | 32 to 34 | In place of "The Wedding", both as large as the lines below them |
+| "Wichita is easiest to get around by car", and take "plenty" out of Getting around | 32 to 34 | "with a car" is now "by car", and the last line reads "there are food, coffee shops & bars within walking distance". The rest of the paragraph stays. Flight still says "plenty of options daily" |
 
 Things to know:
 

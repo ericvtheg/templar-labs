@@ -1,0 +1,29 @@
+/* Versions 32 and up, on top of v23.css. */
+
+/* Emma's two pictures of outfits, under the dress code answer. Side by side, and one
+   under the other where two would be too narrow to make out. */
+.v32-examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+  margin-top: 1.1em;
+}
+
+.v32-examples img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 560px) {
+  .v32-examples {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Registry: the page heading, and the line that says it is coming soon. */
+.v32-registry__note {
+  margin-top: clamp(18px, 2.4vw, 32px);
+  font-size: var(--lead);
+  line-height: 1.5;
+}

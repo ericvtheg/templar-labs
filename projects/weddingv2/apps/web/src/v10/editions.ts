@@ -61,6 +61,22 @@ export type Edition = {
   hotelsFirstLine: "three-options" | "these-hotels";
   /** "Must book by 8/23/27", in small writing under each Book button. */
   bookBy: boolean;
+  /** How the letter on the homepage ends: "…about getting to Kansas!", or her
+   * rewording on 29 to 31, "…information. Please reach out to us if you have any
+   * questions!" */
+  letterEnd: "getting-to-kansas" | "any-questions";
+  /** Saturday in the schedule: "The Wedding", or "Wedding Day" over "Ceremony &
+   * Reception". */
+  saturday: "the-wedding" | "wedding-day";
+  /** Travel's "Getting around": "with a car" and "plenty of food", or "by car" and
+   * no "plenty". */
+  gettingAround: "with-a-car" | "by-car";
+  /** Her notes on 29 to 31's FAQ: her order, the question about room blocks, the
+   * reworded questions about kids and the venue, her pictures of outfits under the
+   * dress code, and every question closed until it is clicked. */
+  faqOn31: boolean;
+  /** A Registry page in the menu, which says it is coming soon. */
+  registry: boolean;
 };
 
 const pdf: Edition = {
@@ -88,6 +104,11 @@ const pdf: Edition = {
   groupRateLine: "plain",
   hotelsFirstLine: "three-options",
   bookBy: false,
+  letterEnd: "getting-to-kansas",
+  saturday: "the-wedding",
+  gettingAround: "with-a-car",
+  faqOn31: false,
+  registry: false,
 };
 const brush: Edition = { ...pdf, squiggle: "brush", hotels: "updated", roomyHotels: true };
 const handwritten: Edition = { ...brush, tagline: "pen", flowers: "bottom", thingPhotos: false };
@@ -125,6 +146,15 @@ const notesOn22: Edition = {
 };
 const biggerLine: Edition = { ...notesOn22, groupRateLine: "bold-hotel-name-size" };
 const firstLineAsBefore: Edition = { ...notesOn22, hotelsFirstLine: "three-options" };
+/** Her notes on 29 to 31. She has not picked one of them, so each gets them. */
+const notesOn31 = (edition: Edition): Edition => ({
+  ...edition,
+  letterEnd: "any-questions",
+  saturday: "wedding-day",
+  gettingAround: "by-car",
+  faqOn31: true,
+  registry: true,
+});
 
 export const editions = {
   v10: pdf,
@@ -149,6 +179,9 @@ export const editions = {
   v29: { ...notesOn22, bookBy: true, hotels: "all-linked" },
   v30: { ...biggerLine, bookBy: true, hotels: "all-linked" },
   v31: { ...firstLineAsBefore, bookBy: true, hotels: "all-linked" },
+  v32: notesOn31({ ...notesOn22, bookBy: true, hotels: "all-linked" }),
+  v33: notesOn31({ ...biggerLine, bookBy: true, hotels: "all-linked" }),
+  v34: notesOn31({ ...firstLineAsBefore, bookBy: true, hotels: "all-linked" }),
 } as const satisfies Record<string, Edition>;
 
 export type EditionId = keyof typeof editions;

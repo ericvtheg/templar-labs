@@ -47,6 +47,9 @@ const linkedVersions = [
   "v29",
   "v30",
   "v31",
+  "v32",
+  "v33",
+  "v34",
 ];
 
 /** Where each Book button goes. Home2's link arrived after 28. */
@@ -119,6 +122,7 @@ for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", .
   const since23 = Number(version.slice(1)) >= 23;
   const since26 = Number(version.slice(1)) >= 26;
   const since29 = Number(version.slice(1)) >= 29;
+  const since32 = Number(version.slice(1)) >= 32;
 
   test(`${version}: Emma's PDF and notes, on every page`, async ({ page }) => {
     const errors: string[] = [];
@@ -184,6 +188,9 @@ for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", .
           v29: "v16",
           v30: "v16",
           v31: "v16",
+          v32: "v16",
+          v33: "v16",
+          v34: "v16",
         }[version];
         await expect(page.locator(".v15-notes")).toHaveCount(bullets === "v15" ? 3 : 0);
         await expect(page.locator(".v16-notes")).toHaveCount(bullets === "v16" ? 3 : 0);
@@ -205,7 +212,7 @@ for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", .
       if (route === "faq") {
         expect(await leaves(page)).toBe(latest ? "lime" : "teal");
         const questions = page.locator(".v7-faq__item button");
-        await expect(questions).toHaveCount(since23 ? 11 : since21 ? 10 : 9);
+        await expect(questions).toHaveCount(since32 ? 12 : since23 ? 11 : since21 ? 10 : 9);
         await expect(page.getByRole("button", { name: "How do I RSVP?" })).toHaveCount(
           since21 ? 1 : 0,
         );
@@ -217,9 +224,14 @@ for (const version of ["v10", "v11", "v12", "v13", "v14", "v15", "v16", "v17", .
             ? "on grass, and parts of the reception will be on cobblestone, so please plan your footwear accordingly."
             : `on grass so plan your shoes ${ending}`,
         );
-        await expect(page.locator(".v7-faq__answer")).toHaveCount(1);
+        // From 32 on, every answer is closed until its question is clicked.
+        await expect(page.locator(".v7-faq__answer")).toHaveCount(since32 ? 0 : 1);
+        if (since32) {
+          await questions.first().click();
+          await expect(page.locator(".v7-faq__answer")).toHaveCount(1);
+        }
         await expect(grass).toHaveCount(grassInDressCode ? 1 : 0);
-        await page.getByRole("button", { name: /indoor or outdoors/ }).click();
+        await page.getByRole("button", { name: /indoors? or outdoors/ }).click();
         await expect(page.locator(".v7-faq__answer")).toHaveCount(1);
         await expect(page.locator(".v7-faq__answer")).toContainText("move everything indoors.");
         await expect(grass).toHaveCount(grassInDressCode ? 0 : 1);
@@ -293,22 +305,22 @@ for (const version of ["v12", "v13", "v14", "v15", "v16", "v17", ...linkedVersio
 
 test("every version and the first website can be opened from the list", async ({ page }) => {
   await open(page, "/");
-  for (let number = 1; number <= 31; number += 1) {
+  for (let number = 1; number <= 34; number += 1) {
     await expect(page.locator(`a.index__card[href="/v${number}"]`)).toHaveCount(1);
   }
   await expect(page.locator('a[href="https://emmaand.ericventor.com"]')).toBeVisible();
 });
 
 test("the menu works in the newest version", async ({ page }, testInfo) => {
-  await open(page, "/v29");
+  await open(page, "/v32");
   if (testInfo.project.name === "mobile") {
     await page.getByRole("button", { name: "Menu", exact: true }).click();
   }
   await page.getByRole("link", { name: "Travel", exact: true }).click();
-  await expect(page).toHaveURL(/\/v29\/travel$/);
+  await expect(page).toHaveURL(/\/v32\/travel$/);
 });
 
-for (const version of ["v18", "v21", "v22", "v23", "v26", "v29"]) {
+for (const version of ["v18", "v21", "v22", "v23", "v26", "v29", "v32"]) {
   test(`${version}: each Book button opens its hotel's page in a new tab`, async ({
     page,
     context,

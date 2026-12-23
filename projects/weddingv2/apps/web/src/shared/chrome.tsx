@@ -2,6 +2,15 @@ import { useId } from "react";
 import { Link, useLocation } from "react-router";
 import { type PageId, pages, type VersionId, versions } from "../content/pages.ts";
 import { type Hotel, stay } from "../content/site.ts";
+import { type EditionId, editions } from "../v10/editions.ts";
+
+/** Only versions 32 and up have a Registry page. The others open at their homepage. */
+function slugIn(version: VersionId, page: PageId, slug: string): string {
+  if (page !== "registry") {
+    return slug;
+  }
+  return version in editions && editions[version as EditionId].registry ? slug : "";
+}
 
 /** The version and page for the current URL. */
 export function useCurrentPage(): { version: VersionId | null; page: PageId } {
@@ -27,7 +36,11 @@ export function VersionSwitcher() {
         .map((candidate) => (
           <Link
             key={candidate.id}
-            to={slug === "" ? `/${candidate.id}` : `/${candidate.id}/${slug}`}
+            to={
+              slugIn(candidate.id, page, slug) === ""
+                ? `/${candidate.id}`
+                : `/${candidate.id}/${slug}`
+            }
             aria-current={candidate.id === version ? "true" : undefined}
             aria-label={`Version ${candidate.number}: ${candidate.name}`}
           >

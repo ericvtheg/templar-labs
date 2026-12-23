@@ -1,4 +1,4 @@
-// Emma's notes on version 13, which are versions 14 to 16, and the ones after, 17 to 28.
+// Emma's notes on version 13, which are versions 14 to 16, and the ones after, 17 to 34.
 
 import { expect, type Page, test } from "@playwright/test";
 
@@ -46,6 +46,9 @@ test("13 is written in 5.5 seconds, 14 to 17 in half of that, and 18 to 28 in ha
     "v29",
     "v30",
     "v31",
+    "v32",
+    "v33",
+    "v34",
   ]) {
     expect(await written(page, version)).toBeCloseTo(1362.5, -1);
   }
@@ -70,6 +73,9 @@ for (const version of [
   "v29",
   "v30",
   "v31",
+  "v32",
+  "v33",
+  "v34",
 ]) {
   test(`${version}: the flowers on the homepage do not move`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -101,6 +107,9 @@ for (const version of [
           "v29",
           "v30",
           "v31",
+          "v32",
+          "v33",
+          "v34",
         ].includes(version)
       ) {
         expect(moving).toBe(0);
@@ -183,6 +192,9 @@ for (const [version, without] of [
   ["v29", "v18"],
   ["v30", "v18"],
   ["v31", "v18"],
+  ["v32", "v18"],
+  ["v33", "v18"],
+  ["v34", "v18"],
 ] as const) {
   test(`${version}: the lines under each hotel break as in ${without}, with a bullet in front`, async ({
     page,
@@ -622,3 +634,152 @@ for (const [version, before] of [
     expect(now).toBe(earlier.replace("\nBooking link coming soon", ""));
   });
 }
+
+// Emma's notes on 29 to 31 are versions 32 to 34.
+for (const [version, before] of [
+  ["v32", "v29"],
+  ["v33", "v30"],
+  ["v34", "v31"],
+] as const) {
+  test(`${version}: the homepage and schedule have her new wording, and the rest is ${before}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const route of ["", "/schedule"]) {
+      await open(page, `/${before}${route}`);
+      const earlier = await page.locator("main").innerText();
+      await open(page, `/${version}${route}`);
+      const wedding = page.locator(".v7-event").last();
+      await expect(wedding.locator(".v7-event__line").nth(0)).toHaveText("Wedding Day");
+      await expect(wedding.locator(".v7-event__line").nth(1)).toHaveText("Ceremony & Reception");
+      const now = await page.locator("main").innerText();
+      const expected = earlier
+        .replace("The Wedding", "Wedding Day\n\nCeremony & Reception")
+        .replace(
+          "information but reach out to us if you have any questions about getting to Kansas!",
+          "information. Please reach out to us if you have any questions!",
+        );
+      expect(now).toBe(expected);
+    }
+    // The letter is a picture of her handwriting: the new one, not the old.
+    const letter = page.locator(".v7-letter__text img");
+    await open(page, `/${before}`);
+    const old = await letter.getAttribute("src");
+    await open(page, `/${version}`);
+    expect(old).toBeTruthy();
+    await expect(letter).not.toHaveAttribute("src", old ?? "");
+    await expect
+      .poll(() => letter.evaluate((image) => (image as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
+  });
+
+  test(`${version}: Getting around says by car without plenty, and the rest is ${before}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, `/${before}/travel`);
+    const earlier = await page.locator("main").innerText();
+    await open(page, `/${version}/travel`);
+    const now = await page.locator("main").innerText();
+    expect(now).toBe(
+      earlier
+        .replace("get around with a car.", "get around by car.")
+        .replace("there are plenty of food,", "there are food,"),
+    );
+  });
+
+  test(`${version}: the FAQ is in her order, closed, with her pictures under the dress code`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, `/${version}/faq`);
+    const questions = page.locator(".v7-faq__item button");
+    await expect(questions).toHaveText([
+      "What is the dress code?",
+      "How do I RSVP?",
+      "Are plus ones allowed?",
+      "Are kids invited?",
+      "Is the wedding indoors or outdoors?",
+      "What is the weather like in Kansas?",
+      "How do I get to Wichita, Kansas?",
+      "Are there hotel room blocks?",
+      "Do I need a rental car in Wichita?",
+      "Is there parking at the wedding venue?",
+      "What is Wichita like? Is this going to be in the middle of nowhere?",
+      "Is there an open bar?",
+    ]);
+    // Nothing is open until a question is clicked.
+    await expect(page.locator(".v7-faq__answer")).toHaveCount(0);
+    await expect(questions.first()).toHaveAttribute("aria-expanded", "false");
+
+    await questions.first().click();
+    const answer = page.locator(".v7-faq__answer");
+    await expect(answer.locator("p").last()).toHaveText(
+      "Wear whatever you feel most comfortable in but if you need some examples of ideas here are some below!",
+    );
+    const pictures = answer.locator(".v32-examples img");
+    await expect(pictures).toHaveCount(2);
+    for (const picture of await pictures.all()) {
+      await picture.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => picture.evaluate((image) => (image as HTMLImageElement).naturalWidth))
+        .toBeGreaterThan(0);
+      expect(await picture.getAttribute("alt")).toMatch(/^Examples of outfits/);
+    }
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(1);
+
+    // One answer is open at a time; the one closing lingers while it folds away.
+    await page.getByRole("button", { name: "Are kids invited?" }).click();
+    await expect(page.getByRole("region", { name: "Are kids invited?" })).toHaveText(
+      "No. Only children in our immediate family will be attending.",
+    );
+    await page.getByRole("button", { name: "Are there hotel room blocks?" }).click();
+    await expect(page.getByRole("region", { name: "Are there hotel room blocks?" })).toHaveText(
+      "Yes! We’ve reserved room blocks at three hotels. Go to the travel tab and book through those links.",
+    );
+  });
+
+  test(`${version}: the Registry tab opens a page that says it is coming soon`, async ({
+    page,
+  }, testInfo) => {
+    await open(page, `/${version}`);
+    if (testInfo.project.name === "mobile") {
+      await page.getByRole("button", { name: "Menu", exact: true }).click();
+    }
+    const links = page.getByRole("navigation", { name: "Main" }).getByRole("link");
+    await expect(links).toHaveText([
+      "Home",
+      "Schedule",
+      "Travel",
+      "FAQ",
+      "Things to Do",
+      "Registry",
+    ]);
+    await page.getByRole("link", { name: "Registry", exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`/${version}/registry$`));
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Registry");
+    await expect(page.locator("main")).toHaveText(/^Registry\s*Coming soon$/);
+    await expect(page).toHaveTitle("Registry · Eric & Emma");
+  });
+}
+
+test("31 and before have no Registry, and their switcher link from one opens the homepage", async ({
+  page,
+}) => {
+  await open(page, "/v31");
+  await expect(page.getByRole("link", { name: "Registry" })).toHaveCount(0);
+  await page.goto("/v31/registry");
+  await expect(page.locator(".v4")).toHaveCount(0);
+  await open(page, "/v32/registry");
+  await expect(page.locator('.switcher a[aria-label^="Version 31:"]')).toHaveAttribute(
+    "href",
+    "/v31",
+  );
+  await expect(page.locator('.switcher a[aria-label^="Version 33:"]')).toHaveAttribute(
+    "href",
+    "/v33/registry",
+  );
+});

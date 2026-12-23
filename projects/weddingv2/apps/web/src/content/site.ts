@@ -17,6 +17,11 @@
 // Versions 10 to 22 keep their line above the hotels, and 21 and 22 their FAQ, in
 // site-round-9.ts.
 //
+// Emma's notes on 29 to 31 (versions 32 and up) are her wording, with one change:
+//   - Dress code: "wear whatever you feel..." -> "Wear whatever you feel..."
+// Versions up to 31 keep the letter, Saturday's name, Getting around and the FAQ
+// those notes changed in site-round-13.ts.
+//
 // Versions 1 to 5 keep site-round-2.ts. Versions 6 to 9 keep site-round-3.ts,
 // preserving their historical wording and measured line breaks.
 
@@ -30,6 +35,8 @@ export type ScheduleEvent = {
   id: string;
   day: string;
   name: string;
+  /** A second line under the name, as large as it. */
+  subtitle?: string;
   time?: string;
   /** Short lines shown under the time. */
   notes: readonly string[];
@@ -74,7 +81,7 @@ export const home = {
     greeting: "Dear family and friends,",
     paragraphs: [
       "We would be delighted for you to join us in Wichita, Kansas to celebrate our marriage together.",
-      "Here you can find travel and accommodation information but reach out to us if you have any questions about getting to Kansas!",
+      "Here you can find travel and accommodation information. Please reach out to us if you have any questions!",
     ],
   },
 } as const;
@@ -120,7 +127,8 @@ export const schedule = {
     {
       id: "wedding",
       day: "Saturday, September 25",
-      name: "The Wedding",
+      name: "Wedding Day",
+      subtitle: "Ceremony & Reception",
       notes: [],
       venue: botanica,
       venueAnnounced: true,
@@ -149,9 +157,9 @@ export const travel = {
       id: "getting-around",
       label: "Getting around",
       paragraphs: [
-        "Wichita is easiest to get around with a car. But, depending on where you stay, it is possible to do the weekend without a rental car.",
+        "Wichita is easiest to get around by car. But, depending on where you stay, it is possible to do the weekend without a rental car.",
         "Uber and Lyft are available, although there are fewer drivers than you may be used to in a bigger city. If you plan to use rideshare for the wedding, we recommend allowing extra time to request your ride.",
-        "If you stay at any of the hotels below, there are plenty of food, coffee shops & bars within walking distance.",
+        "If you stay at any of the hotels below, there are food, coffee shops & bars within walking distance.",
       ],
     },
   ],
@@ -289,22 +297,42 @@ export const thingsToDo = {
 export const faq = {
   title: "Frequently Asked Questions",
   shortTitle: "FAQ",
-  // Each answer is a list of paragraphs.
+  // Each answer is a list of paragraphs. In the order of Emma's note on 29 to 31.
   items: [
     {
       id: "dress-code",
       question: "What is the dress code?",
       // Emma asked for the name of the dress code in bold, on a line of its own.
       boldFirstLine: true,
+      // Her two pictures of outfits follow the answer (dressCodeExamples).
+      examples: true,
       answer: [
         "Elevated Cocktail Attire",
         "Dresses (mini, midi, or long), jumpsuits, suits, dress pants, and button-downs are all great options. Please no jeans!",
         "The ceremony will take place on grass, and parts of the reception will be on cobblestone, so please plan your footwear accordingly.",
+        "Wear whatever you feel most comfortable in but if you need some examples of ideas here are some below!",
       ],
     },
     {
+      id: "rsvp",
+      question: "How do I RSVP?",
+      answer: [
+        "Once formal invitations have been mailed, an RSVP option will become available on our wedding website. You’ll be able to submit your response directly through the site!",
+      ],
+    },
+    {
+      id: "plus-ones",
+      question: "Are plus ones allowed?",
+      answer: ["If you have a plus one, they will be listed on your invitation."],
+    },
+    {
+      id: "kids",
+      question: "Are kids invited?",
+      answer: ["No. Only children in our immediate family will be attending."],
+    },
+    {
       id: "indoor-or-outdoors",
-      question: "Is the wedding indoor or outdoors?",
+      question: "Is the wedding indoors or outdoors?",
       answer: [
         "The ceremony, cocktail hour, and dancing will be outdoors, while dinner will be held indoors. In the event of bad weather, we’ll move everything indoors.",
       ],
@@ -317,30 +345,6 @@ export const faq = {
       ],
     },
     {
-      id: "rsvp",
-      question: "How do I RSVP?",
-      answer: [
-        "Once formal invitations have been mailed, an RSVP option will become available on our wedding website. You’ll be able to submit your response directly through the site!",
-      ],
-    },
-    {
-      id: "kids",
-      question: "Are kids allowed?",
-      answer: [
-        "No! We are only allowing immediate family to bring their children in order to accommodate the size of the venue.",
-      ],
-    },
-    {
-      id: "plus-ones",
-      question: "Are plus ones allowed?",
-      answer: ["If you have a plus one, they will be listed on your invitation."],
-    },
-    {
-      id: "open-bar",
-      question: "Is there an open bar?",
-      answer: ["Yes, girl!"],
-    },
-    {
       id: "getting-to-wichita",
       question: "How do I get to Wichita, Kansas?",
       answer: [
@@ -348,10 +352,10 @@ export const faq = {
       ],
     },
     {
-      id: "what-is-wichita-like",
-      question: "What is Wichita like? Is this going to be in the middle of nowhere?",
+      id: "room-blocks",
+      question: "Are there hotel room blocks?",
       answer: [
-        "No you little freak! Wichita has its own downtown, restaurants, coffee shops, breweries, museums, shopping, parks and nightlife. You definitely won’t be in the middle of nowhere but you’ll still get the chance to see the beautiful Great Plains if you drive around town.",
+        "Yes! We’ve reserved room blocks at three hotels. Go to the travel tab and book through those links.",
       ],
     },
     {
@@ -369,7 +373,40 @@ export const faq = {
         "Yes! There is a large, free parking lot at the venue that will blow the mind of a Californian.",
       ],
     },
+    {
+      id: "what-is-wichita-like",
+      question: "What is Wichita like? Is this going to be in the middle of nowhere?",
+      answer: [
+        "No you little freak! Wichita has its own downtown, restaurants, coffee shops, breweries, museums, shopping, parks and nightlife. You definitely won’t be in the middle of nowhere but you’ll still get the chance to see the beautiful Great Plains if you drive around town.",
+      ],
+    },
+    {
+      id: "open-bar",
+      question: "Is there an open bar?",
+      answer: ["Yes, girl!"],
+    },
   ],
+} as const;
+
+/** Emma's two pictures of outfits, under the dress code answer, in the order she sent them. */
+export const dressCodeExamples = [
+  {
+    file: "dress-code-1.webp",
+    width: 1080,
+    height: 1920,
+    alt: "Examples of outfits: men in suits in navy, charcoal, brown, olive and cream, and couples with the women in cocktail dresses.",
+  },
+  {
+    file: "dress-code-2.webp",
+    width: 1080,
+    height: 1837,
+    alt: "Examples of outfits: women in midi and long cocktail dresses in orange, pink, red, yellow, green, burgundy and brown.",
+  },
+] as const;
+
+export const registry = {
+  title: "Registry",
+  note: "Coming soon",
 } as const;
 
 export type Activity = (typeof thingsToDo.activities)[number];

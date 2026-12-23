@@ -1,7 +1,8 @@
 // Versions 10 and up: Emma's PDF, then each round of her notes on it. editions.ts
 // says what each version has. They start from version 8, which stays as it was.
 // The layout styles are v7's and v8's. v10.css adds the rest of versions 10 to 13,
-// v14.css that of 14 to 17, v18.css that of 18 to 20, v21.css that of 21 and 22, and v23.css what came after.
+// v14.css that of 14 to 17, v18.css that of 18 to 20, v21.css that of 21 and 22,
+// v23.css that of 23 to 31, and v32.css what came after.
 
 import "../v7/v7.css";
 import "../v8/v8.css";
@@ -10,6 +11,7 @@ import "./v14.css";
 import "./v18.css";
 import "./v21.css";
 import "./v23.css";
+import "./v32.css";
 
 import { Fragment, type ReactNode, useEffect, useRef } from "react";
 import bouquet from "../assets/round-3/bouquet.webp";
@@ -20,15 +22,20 @@ import lily from "../assets/round-3/lily.webp";
 import tagline from "../assets/round-3/tagline.webp";
 import faqFlowers from "../assets/round-4/faq-flowers.webp";
 import faqFlowersLime from "../assets/round-6/faq-flowers.webp";
+import dressCode1 from "../assets/round-14/dress-code-1.webp";
+import dressCode2 from "../assets/round-14/dress-code-2.webp";
+import letterAnyQuestions from "../assets/round-14/letter.webp";
 import { FaqAccordion } from "../canva/FaqAccordion.tsx";
 import { type PageId, pageById } from "../content/pages.ts";
 import { heroPhoto } from "../content/photos.ts";
 import {
   type Activity,
   couple,
+  dressCodeExamples,
   faq,
   guestEvents,
   home,
+  registry,
   type ScheduleEvent,
   schedule,
   stay,
@@ -41,6 +48,12 @@ import { round7FaqItems, round7Hotels } from "../content/site-round-7.ts";
 import { round8FaqItems } from "../content/site-round-8.ts";
 import { round9FaqItems, round9StayIntro } from "../content/site-round-9.ts";
 import { round12Hotels } from "../content/site-round-12.ts";
+import {
+  round13FaqItems,
+  round13GettingAround,
+  round13Letter,
+  round13WeddingName,
+} from "../content/site-round-13.ts";
 import { BookButton, useCurrentPage } from "../shared/chrome.tsx";
 import { usePageTitle } from "../shared/hooks.ts";
 import { photoUrl } from "../shared/photoFiles.ts";
@@ -77,8 +90,11 @@ function useTabTitle(page: PageId): void {
 /* ---------- Home ---------- */
 
 function Event({ event }: { event: ScheduleEvent }) {
-  const { addressLine } = useEdition();
+  const { addressLine, saturday } = useEdition();
   const day = dayLettering[event.id];
+  // From version 32 on, Saturday is "Wedding Day" over "Ceremony & Reception".
+  const weddingDay = saturday === "wedding-day";
+  const name = event.id === "wedding" && !weddingDay ? round13WeddingName : event.name;
 
   return (
     <article className="v7-event">
@@ -87,7 +103,8 @@ function Event({ event }: { event: ScheduleEvent }) {
       ) : (
         <p className="v7-event__line">{event.day}</p>
       )}
-      <h3 className="v7-event__line">{event.name}</h3>
+      <h3 className="v7-event__line">{name}</h3>
+      {weddingDay && event.subtitle && <p className="v7-event__line">{event.subtitle}</p>}
       {event.time && <p className="v7-event__line">{event.time}</p>}
       {event.notes.map((note) => (
         <p key={note} className="v7-event__note">
@@ -135,7 +152,11 @@ export function Home() {
   useTabTitle("home");
   const { photo: withUs } = useVariant();
   const edition = useEdition();
-  const letterText = [home.letter.greeting, ...home.letter.paragraphs].join(" ");
+  // From version 32 on, the letter ends with Emma's rewording, set in her handwriting font.
+  const reworded = edition.letterEnd === "any-questions";
+  const words = reworded ? home.letter : round13Letter;
+  const letterArt = reworded ? letterAnyQuestions : letter;
+  const letterText = [words.greeting, ...words.paragraphs].join(" ");
   // Without the picture the letter stands alone. Emma asked for no placeholders, and
   // from version 14 on there is no photo at all.
   const photo = withUs ? photoUrl(heroPhoto) : null;
@@ -167,14 +188,14 @@ export function Home() {
 
       {photo === null ? (
         <section className="v7-letter v8-letter--alone">
-          <Handwriting src={letter} text={letterText} className="v7-letter__text" />
+          <Handwriting src={letterArt} text={letterText} className="v7-letter__text" />
         </section>
       ) : (
         <section className="v7-letter">
           <figure className="v7-photo">
             <img src={photo} alt={heroPhoto.alt} style={{ objectPosition: heroPhoto.focal }} />
           </figure>
-          <Handwriting src={letter} text={letterText} className="v7-letter__text" />
+          <Handwriting src={letterArt} text={letterText} className="v7-letter__text" />
         </section>
       )}
 
@@ -207,6 +228,7 @@ export function Travel() {
   const edition = useEdition();
   useTabTitle(page === "stay" ? "stay" : "travel");
   const [flight, around] = travel.sections;
+  const aroundLines = edition.gettingAround === "by-car" ? around.paragraphs : round13GettingAround;
   const hotels =
     edition.hotels === "all-linked"
       ? stay.hotels
@@ -240,7 +262,7 @@ export function Travel() {
           {around && (
             <section className="v7-column">
               <h2 className="v7-label">{around.label}</h2>
-              {around.paragraphs.map((text) => (
+              {aroundLines.map((text) => (
                 <p key={text}>{text}</p>
               ))}
             </section>
@@ -316,6 +338,37 @@ function plainLine(_id: string, _index: number, text: string): ReactNode {
   return text;
 }
 
+/** Emma's pictures of outfits, by file. */
+const examplePictures: Record<(typeof dressCodeExamples)[number]["file"], string> = {
+  "dress-code-1.webp": dressCode1,
+  "dress-code-2.webp": dressCode2,
+};
+
+/** The answers her pictures of outfits follow: the dress code's. */
+const withExamples = new Set<string>(
+  faq.items.filter((item) => "examples" in item).map((item) => item.id),
+);
+
+/** Her pictures under the dress code answer, from version 32 on. */
+function examples(id: string): ReactNode {
+  if (!withExamples.has(id)) {
+    return null;
+  }
+  return (
+    <div className="v32-examples">
+      {dressCodeExamples.map((picture) => (
+        <img
+          key={picture.file}
+          src={examplePictures[picture.file]}
+          width={picture.width}
+          height={picture.height}
+          alt={picture.alt}
+        />
+      ))}
+    </div>
+  );
+}
+
 /** One line of an answer, in the FAQ of version 23 and up. */
 function answerLine(id: string, index: number, text: string): ReactNode {
   return index === 0 && boldFirstLines.has(id) ? <strong>{text}</strong> : text;
@@ -360,10 +413,10 @@ function Split({ title, flowers, sways, seconds, className = "", children }: Spl
 
 export function Faq() {
   useTabTitle("faq");
-  const { faqLeaves, grassNote, rsvpQuestion, petals, faqOn22 } = useEdition();
+  const { faqLeaves, grassNote, rsvpQuestion, petals, faqOn22, faqOn31 } = useEdition();
   const flowers = faqLeaves === "lime" ? faqFlowersLime : faqFlowers;
   const earlier = rsvpQuestion ? round9FaqItems : earlierFaqItems[grassNote];
-  const items = faqOn22 ? faq.items : earlier;
+  const items = faqOn31 ? faq.items : faqOn22 ? round13FaqItems : earlier;
 
   return (
     <Split
@@ -378,6 +431,8 @@ export function Faq() {
         prefix="v7"
         paragraph={faqOn22 ? answerLine : plainLine}
         divider={<Squiggle />}
+        firstOpen={!faqOn31}
+        after={faqOn31 ? examples : undefined}
       />
     </Split>
   );
@@ -425,5 +480,21 @@ export function ThingsToDo() {
         ))}
       </ul>
     </Split>
+  );
+}
+
+/* ---------- Registry ---------- */
+
+/** From version 32 on. Emma asked for it to say that it is coming soon. */
+export function Registry() {
+  useTabTitle("registry");
+
+  return (
+    <div className="v7-page">
+      <section className="v7-section v32-registry">
+        <h1 className="v7-heading">{registry.title}</h1>
+        <p className="v32-registry__note">{registry.note}</p>
+      </section>
+    </div>
   );
 }

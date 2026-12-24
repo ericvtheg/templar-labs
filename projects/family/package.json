@@ -1,0 +1,24 @@
+{
+  "name": "family",
+  "displayName": "Ventor family archive",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm --filter family-web build",
+    "check": "pnpm typecheck && pnpm lint && pnpm test",
+    "deploy": "alchemy deploy alchemy.run.ts --stage prod --profile templar-labs",
+    "destroy": "alchemy destroy alchemy.run.ts --stage prod --profile templar-labs",
+    "dev": "pnpm --filter family-web dev",
+    "lint": "biome lint . && oxlint .",
+    "test": "pnpm --filter family-web test",
+    "typecheck": "tsc --noEmit && pnpm --filter family-web typecheck"
+  },
+  "dependencies": {
+    "@templar/deploy": "workspace:*"
+  },
+  "devDependencies": {
+    "@templar/tsconfig": "workspace:*",
+    "alchemy": "^0.93.7",
+    "typescript": "6.0.3"
+  }
+}

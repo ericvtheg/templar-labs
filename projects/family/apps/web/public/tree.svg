@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#304a37">
+  <title>Branching tree</title>
+  <defs>
+    <path id="leaf" d="M0 0Q-7-7 0-13Q7-6 0 0"/>
+    <g id="bough">
+      <path d="M32 53Q30 40 13 34M32 44Q21 39 20 25M32 38Q23 28 27 17M24 37Q12 36 10 27M29 32Q16 26 14 20" stroke="#304a37" stroke-width="1.5" fill="none"/>
+      <use href="#leaf" transform="translate(9 29) rotate(-22) scale(.82)"/>
+      <use href="#leaf" transform="translate(16 37) rotate(-68) scale(.92)"/>
+      <use href="#leaf" transform="translate(21 43) rotate(-102) scale(.8)"/>
+      <use href="#leaf" transform="translate(21 27) rotate(-12) scale(.82)"/>
+      <use href="#leaf" transform="translate(16 23) rotate(-34) scale(.72)"/>
+      <use href="#leaf" transform="translate(26 17) rotate(-23) scale(.83)"/>
+      <use href="#leaf" transform="translate(19 15) rotate(-23) scale(.58)"/>
+      <use href="#leaf" transform="translate(28 25) rotate(-8) scale(.53)"/>
+    </g>
+  </defs>
+  <use href="#bough"/><use href="#bough" transform="translate(64) scale(-1 1)"/>
+  <use href="#leaf" transform="translate(32 15)"/>
+  <path d="M32 13C33 43 32 52 39 55L47 59Q35 57 32 55Q29 57 17 59L25 55C32 52 31 43 32 13Z"/>
+</svg>

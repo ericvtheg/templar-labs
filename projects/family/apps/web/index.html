@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f9f7ef" />
+    <title>The Ventor Family · A family archive</title>
+    <meta name="description" content="Explore the Ventor, Matusek, Bernstein, Fedorug and Fasth family histories. Read stories from Mattapoisett, Chicago and Stockholm alongside handwritten records." />
+    <link rel="canonical" href="https://family.ericventor.com/" />
+    <link rel="icon" href="/tree.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="/images/new-bedford.webp" />
+    <meta property="og:title" content="The Ventor Family" />
+    <meta property="og:description" content="Family stories, photographs of the places they lived, and the handwriting in the margins." />
+    <meta property="og:image" content="https://family.ericventor.com/images/new-bedford.webp" />
+    <meta property="og:type" content="website" />
+    <style>
+      .edition { max-width: 43rem; margin: 2rem auto; padding: 0 1rem; font: 1.07rem/1.55 Georgia, serif; color: #243a2c; }
+      .edition article { border-top: 1px solid #b3bfae; padding: 2rem 0; margin-top: 2rem; }
+      .edition h1,.edition h2 { font: 2.6rem/1.1 Georgia,serif; margin: .35em 0; }
+      .edition h3 { font: italic 1.35rem/1.2 Georgia,serif; margin: .7em 0; }
+      .edition figure, .edition p { margin: 1em 0; }
+      .edition img { max-width: 100%; }
+      .edition figcaption,.edition .kin,.edition li { font: .9em/1.5 system-ui,sans-serif; }
+      .edition a { color: #324f3c; text-decoration: underline; }
+      @media print {
+        .edition { font-size: 10pt; padding: 0; margin: auto; }
+        .edition article { break-before: page; padding: 0; margin: 0; border: none; }
+        .edition article:first-of-type { break-before: auto; margin-top: 1.5em; }
+        .edition h1,.edition h2 { font-size: 22pt; }
+        .edition h3 { font-size: 13pt; }
+        .edition img { max-height: 9rem; }
+        .edition figure,.edition li { break-inside: avoid; }
+        .edition > div a { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"><!--edition--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -5,6 +5,7 @@ export const devPorts = {
   "confer-web": 5189,
   "cardiff-split-web": 5177,
   "emma-eric-wedding-web": 5180,
+  "family-web": 5193,
   "hello-world-web": 5173,
   "launch-room-web": 5175,
   "china-web": 5187,

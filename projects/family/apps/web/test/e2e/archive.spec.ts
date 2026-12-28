@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Locator, type Page, test } from "@playwright/test";
 import { ids } from "../../src/archive.ts";
 
 async function fits(page: Page) {
@@ -83,7 +83,7 @@ test("Find Bengt, keep the query, open the portrait and share a direct link", as
   await expect(box).toHaveValue("Grastorp");
   await page.goto(`${link.split("#")[0]}?visit=direct#person/bengt`);
   await panel.getByRole("button", { name: "Close" }).click();
-  await expect(page).toHaveURL(/#fasth$/);
+  await expect(page).toHaveURL(/#tree$/);
   await fits(page);
   await page.getByRole("link", { name: /Enlarge Bengt/ }).click();
   const image = panel.getByRole("img", { name: /Bengt Fasth/ });
@@ -136,7 +136,8 @@ test("Follow Bengt’s family to Bastorp and back through the household records"
   page,
 }) => {
   await page.goto("/#fasth");
-  await expect(page.getByRole("heading", { name: "Parents of Bengt Fasth" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Eric Ventor" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Manuel R. Ventor/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /Matilda Teresia Stockman/ })).toBeVisible();
   await fits(page);
   await page.getByRole("link", { name: /Bengt Fasth Eric/ }).click();
@@ -164,6 +165,7 @@ test("Distinguish both Manuels and follow Joseph’s parents to the town reports
   page,
 }) => {
   await page.goto("/");
+  await page.getByRole("button", { name: "Expand all" }).click();
   await page.getByRole("link", { name: "Manuel Ventor Joseph’s father · Portugal" }).click();
   const panel = page.getByRole("dialog");
   await expect(panel).toHaveAccessibleName("Manuel Ventor");
@@ -217,4 +219,53 @@ test("Read the story, see both households and browse every archival image", asyn
   await imagesLoad(page);
   await fits(page);
   expect(errors).toEqual([]);
+});
+
+async function center(item: Locator) {
+  await expect(item).toBeVisible();
+  return item.evaluate((el) => {
+    const rect = el.getBoundingClientRect();
+    return rect.left + rect.width / 2;
+  });
+}
+
+test("One tree centers Eric between both lines and reaches every profile", async ({ page }) => {
+  await page.goto("/#tree");
+  const root = page.getByRole("heading", { name: "Eric Ventor" });
+  const father = page.getByRole("heading", {
+    name: /Father’s side.*Possible paternal grandparents/,
+  });
+  const mother = page.getByRole("heading", { name: /Mother’s side/ });
+  const [x, left, right] = await Promise.all([center(root), center(father), center(mother)]);
+  expect(Math.abs(x - (left + right) / 2)).toBeLessThan(2);
+  expect(left).toBeLessThan(right);
+  await page.getByRole("button", { name: "Expand all" }).click();
+  const links = page.locator(".explore a.person-link");
+  await expect(links).toHaveCount(ids.length);
+  expect(
+    (await links.evaluateAll((items) => items.map((item) => item.getAttribute("href")))).toSorted(),
+  ).toEqual(ids.map((id) => `#person/${id}`).toSorted());
+  await fits(page);
+  await page.getByRole("button", { name: "Hide parents of Beata Andreasdotter Hazard" }).click();
+  const andreas = page.getByRole("link", { name: /Andreas Eriksson Hazard/ });
+  await expect(andreas).toHaveCount(0);
+  await page.getByRole("button", { name: "Show parents of Beata Andreasdotter Hazard" }).click();
+  await page.setViewportSize({ width: 320, height: 710 });
+  await fits(page);
+  await andreas.click();
+  const panel = page.getByRole("dialog");
+  await expect(panel.getByRole("link", { name: /Beata’s childhood home in Sal/ })).toHaveAttribute(
+    "href",
+    /00078229_00056$/,
+  );
+  await expect(panel.getByRole("link", { name: /The Hazard family on page 100/ })).toHaveAttribute(
+    "href",
+    /00078230_00101$/,
+  );
+  await fits(page);
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Collapse all" }).click();
+  await expect(andreas).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /Bengt Fasth Eric/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Delphine Matusek/ })).toBeVisible();
 });

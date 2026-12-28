@@ -30,7 +30,7 @@ import {
   TreeDeciduous,
   X,
 } from "lucide-react";
-import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   type Clipping,
@@ -55,6 +55,12 @@ const symbols = {
   svea: Flower2,
   helmer: TreeDeciduous,
   augustsdotter: BookOpen,
+  jonas: TreeDeciduous,
+  beata: Flower2,
+  august: Landmark,
+  kristina: Flower2,
+  andreas: BookOpen,
+  maja: TreeDeciduous,
   gustaf: Landmark,
   malmqvist: Flower2,
   anders: Landmark,
@@ -120,8 +126,8 @@ function ArchiveLink({ entry: id, expanded = false }: { entry: Source; expanded?
   );
 }
 
-function Hero({ swedish }: { swedish: boolean }) {
-  const [index, show] = useState(swedish ? 1 : 0);
+function Hero() {
+  const [index, show] = useState(0);
   const id = gallery[index] ?? "new-bedford";
   const scene = pictures[id];
   return (
@@ -169,27 +175,12 @@ function Hero({ swedish }: { swedish: boolean }) {
 
 function People({ query }: { query: string }) {
   const matches = searchPeople(query);
-  const showSwedish = ["fasth", "fast", "stockholm", "sweden", "swedish"].some((x) =>
-    x.includes(query.toLowerCase().trim()),
-  );
   return (
     <div className="people-list">
       {matches.map((id) => (
         <PersonLink entry={id} key={id} />
       ))}
-      {showSwedish && (
-        <a className="person-link" href="#fasth">
-          <span className="emblem">
-            <TreeDeciduous size={24} />
-          </span>
-          <span>
-            <strong>Fasth family</strong>
-            <small>Sweden · Maternal branch</small>
-          </span>
-          <ChevronRight size={16} className="disclosure" />
-        </a>
-      )}
-      {!matches.length && !showSwedish && (
+      {!matches.length && (
         <p role="status">
           No public entry matches that search. Try a surname, place or occupation.
         </p>
@@ -221,54 +212,89 @@ function FindPerson({ query, change }: { query: string; change: (s: string) => v
   );
 }
 
-function Branch({ side }: { side: "ventor" | "matusek" }) {
-  const first = side === "ventor";
+const paternal: Id[] = ["manuel", "delphine"];
+const maternal: Id[] = ["bengt"];
+const grandparents = [...paternal, ...maternal];
+
+function parentIds(id: Id): Id[] {
+  return person(id).parents.filter((key): key is Id => ids.includes(key as Id));
+}
+
+function expandable(id: Id): Id[] {
+  const parents = parentIds(id);
+  return parents.length ? [id, ...parents.flatMap(expandable)] : [];
+}
+const withParents = grandparents.flatMap(expandable);
+
+type TreeState = { open: ReadonlySet<Id>; toggle: (id: Id) => void };
+
+function Ancestors({
+  entries,
+  state,
+  first = false,
+}: {
+  entries: Id[];
+  state: TreeState;
+  first?: boolean;
+}) {
   return (
-    <div className={`branch ${side}`}>
-      <div className="pair">
-        <PersonLink entry={first ? "manuel" : "delphine"} />
-      </div>
-      <div className="fork">
-        <span>Parents</span>
-      </div>
-      <div className="parents">
-        <div>
-          <PersonLink entry={first ? "joseph" : "alexander"} />
-        </div>
-        <div>
-          <PersonLink entry={first ? "ethel" : "margaret"} />
-        </div>
-      </div>
-      {first ? (
-        <div className="parents">
-          {(["joseph", "ethel"] as const).map((child) => (
-            <div className="grandparents" key={child}>
-              <div className="fork single">
-                <span>{child === "joseph" ? "Joseph’s parents" : "Ethel’s parents"}</span>
-              </div>
-              <RelativeLinks entry={child} relationship="Parent" />
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="ancestors maternal-line">
-          <div className="fork single">
-            <span>Margaret’s mother</span>
-          </div>
-          <PersonLink entry="mary" />
-        </div>
-      )}
-    </div>
+    <ul className={first ? "first-generation" : "earlier-generation"}>
+      {entries.map((id) => {
+        const parents = parentIds(id);
+        const expanded = state.open.has(id);
+        const label = parents.length === 1 ? "Parent" : "Parents";
+        return (
+          <li key={id}>
+            <PersonLink entry={id} />
+            {parents.length > 0 && (
+              <>
+                <button
+                  type="button"
+                  className="show-parents"
+                  aria-expanded={expanded}
+                  aria-label={`${expanded ? "Hide" : "Show"} ${label.toLowerCase()} of ${person(id).name}`}
+                  onClick={() => state.toggle(id)}
+                >
+                  {expanded ? <Minus size={14} /> : <Plus size={14} />}
+                  {label}
+                </button>
+                {expanded && <Ancestors entries={parents} state={state} />}
+              </>
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
 function Tree() {
   const note = useRef<HTMLHeadingElement>(null);
+  const fatherId = useId();
+  const motherId = useId();
+  const [open, setOpen] = useState(
+    () => new Set<Id>(window.matchMedia("(max-width: 760px)").matches ? [] : grandparents),
+  );
+  const all = withParents.every((id) => open.has(id));
+  function toggle(id: Id) {
+    setOpen((previous) => {
+      const next = new Set(previous);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
+  }
+  const state = { open, toggle };
   return (
     <>
-      <p className="lineage">
-        <strong>Eric Ventor</strong>
-        <span aria-hidden="true"> / </span>Possible paternal grandparents
+      <div className="tree-actions">
+        <button type="button" onClick={() => setOpen(new Set(all ? [] : withParents))}>
+          {all ? <Minus size={16} /> : <Plus size={16} />}
+          {all ? "Collapse all" : "Expand all"}
+        </button>
         <button
           type="button"
           onClick={() => {
@@ -278,13 +304,25 @@ function Tree() {
         >
           How they connect
         </button>
-      </p>
+      </div>
       <div className="family-chart">
-        <div className="marriage">
-          <span>Index match</span>
+        <h3 className="tree-root">
+          <span aria-hidden="true">EV</span>Eric Ventor
+        </h3>
+        <div className="lineages">
+          <section className="paternal" aria-labelledby={fatherId}>
+            <h4 id={fatherId}>
+              Father’s side <small>Possible paternal grandparents</small>
+            </h4>
+            <Ancestors entries={paternal} state={state} first />
+          </section>
+          <section aria-labelledby={motherId}>
+            <h4 id={motherId}>
+              Mother’s side <small>Maternal grandfather</small>
+            </h4>
+            <Ancestors entries={maternal} state={state} first />
+          </section>
         </div>
-        <Branch side="ventor" />
-        <Branch side="matusek" />
       </div>
       <aside className="tree-note">
         <div>
@@ -292,16 +330,29 @@ function Tree() {
             How these families connect
           </h3>
           <p>
-            A California index pairs Manuel Ventor and Delphine J. Matusek. The census sheets show
-            each childhood household. The match between those children and the California couple is
-            likely, but still open. The link to Eric’s father also needs confirmation.
+            <strong>Father’s side.</strong> The dashed line marks an open question. A California
+            index pairs Manuel Ventor and Delphine J. Matusek. The two children in the census
+            records may be that couple. Their connection to Eric’s father still needs confirmation.
+          </p>
+          <p>
+            <strong>Mother’s side.</strong> Eric identified his grandfather Bengt Fasth in this
+            portrait. His signature appears to end in an h. The family read Fast in the Flo parish
+            book. The names of his parents, Johan Algot Fast and Svea Katarina Stockman, come from
+            that transcription and await a second reading.
           </p>
         </div>
-        <div>
-          <span className="overline">Manuel’s sister</span>
-          <PersonLink entry="carole" />
-        </div>
+        <Portrait />
       </aside>
+      <section className="siblings">
+        <h3>Brothers and sisters</h3>
+        <div className="people-list">
+          {(["manuel", "svea", "gustaf"] as const).flatMap((entry) =>
+            relatives(entry)
+              .filter((relative) => relative.role === "Sibling")
+              .map(({ id }) => <PersonLink entry={id} key={id} />),
+          )}
+        </div>
+      </section>
     </>
   );
 }
@@ -322,60 +373,6 @@ function Portrait() {
         Ventor family collection
       </figcaption>
     </figure>
-  );
-}
-
-function RelativeLinks({ entry, relationship }: { entry: Id; relationship: "Parent" | "Sibling" }) {
-  return relatives(entry)
-    .filter((relative) => relative.role === relationship)
-    .map((relative) => <PersonLink entry={relative.id} key={relative.id} />);
-}
-
-function FamilyGroup({ child, siblings = false }: { child: Id; siblings?: boolean }) {
-  const role = siblings ? "Sibling" : "Parent";
-  return (
-    <section className="family-group">
-      <h3>
-        {siblings ? "Siblings" : "Parents"} of {person(child).name}
-      </h3>
-      <div className="relations">
-        <RelativeLinks entry={child} relationship={role} />
-      </div>
-    </section>
-  );
-}
-
-function Swedish() {
-  return (
-    <>
-      <section className="swedish">
-        <Portrait />
-        <div>
-          <span className="overline">Sweden · Maternal branch</span>
-          <h2>
-            Fasth, with an <em>h</em>
-          </h2>
-          <p>
-            Eric identified the young man in this portrait as his grandfather. The signature beneath
-            the photograph appears to read Bengt Fasth.
-          </p>
-          <p>
-            In the Flo parish book the family read his surname as Fast. That transcription,
-            including the names of his parents, awaits a second reading. Follow the earlier parish
-            records back to a soldier’s cottage at Bastorp.
-          </p>
-          <PersonLink entry="bengt" />
-        </div>
-      </section>
-      <div className="pedigree">
-        <FamilyGroup child="bengt" />
-        <FamilyGroup child="johan" />
-        <FamilyGroup child="svea" />
-        <FamilyGroup child="gustaf" />
-        <FamilyGroup child="svea" siblings />
-        <FamilyGroup child="gustaf" siblings />
-      </div>
-    </>
   );
 }
 
@@ -543,7 +540,7 @@ function Profile({ entry: id }: { entry: Id }) {
       )}
       <h3>Family connections</h3>
       {id === "bengt" && (
-        <a href="#fasth" className="person-link">
+        <a href="#tree" className="person-link">
           <TreeDeciduous aria-hidden="true" />
           <span>
             <strong>Eric Ventor’s maternal line</strong>
@@ -696,7 +693,7 @@ function Story() {
   );
 }
 
-const pages = ["tree", "fasth", "list", "story", "records"] as const;
+const pages = ["tree", "list", "story", "records"] as const;
 type Page = (typeof pages)[number];
 type Detail =
   | { type: "person"; id: Id }
@@ -723,13 +720,8 @@ function detail(hash: string): Detail | null {
 function getLocation() {
   const hash = window.location.hash.slice(1);
   const selected = detail(hash);
-  const fallback =
-    selected?.type === "portrait" ||
-    (selected?.type === "person" && person(selected.id).branch === "Fasth")
-      ? "fasth"
-      : "tree";
   const page: Page =
-    pages.find((item) => item === hash) ?? (selected ? history.state?.page : undefined) ?? fallback;
+    pages.find((item) => item === hash) ?? (selected ? history.state?.page : undefined) ?? "tree";
   return { page, selected, hash, depth: selected ? Number(history.state?.depth ?? 0) : 0 };
 }
 function useRoute() {
@@ -768,7 +760,7 @@ function useRoute() {
       }
       update();
       if (!isDetail) {
-        if (hash === "list" || hash === "fasth" || link?.closest(".branch-tabs")) {
+        if (hash === "list" || hash === "tree") {
           requestAnimationFrame(() => document.querySelector(".explore")?.scrollIntoView());
         } else {
           window.scrollTo(0, 0);
@@ -899,9 +891,7 @@ function App() {
           ? "One day apart"
           : page === "records"
             ? "Records"
-            : page === "fasth"
-              ? "Fasth family"
-              : "The Ventor Family";
+            : "The Ventor Family";
     document.title =
       heading === "The Ventor Family"
         ? "The Ventor Family · A family archive"
@@ -935,19 +925,10 @@ function App() {
       <main>
         {tree ? (
           <>
-            <Hero key={page === "fasth" ? "se" : "us"} swedish={page === "fasth"} />
+            <Hero />
             <section className="explore width">
               <div className="toolbar">
                 <h2>{page === "list" ? "Family directory" : "Family tree"}</h2>
-                <nav className="branch-tabs" aria-label="Family branches">
-                  <a href="#tree" aria-current={page === "tree" ? "page" : undefined}>
-                    Ventor &amp; Matusek
-                  </a>
-                  <a href="#fasth" aria-current={page === "fasth" ? "page" : undefined}>
-                    <img src="/images/bengt.jpg" alt="" />
-                    Fasth
-                  </a>
-                </nav>
                 <div className="switch">
                   <a
                     href="#tree"
@@ -967,7 +948,7 @@ function App() {
                   </a>
                 </div>
               </div>
-              {page === "tree" ? <Tree /> : page === "fasth" ? <Swedish /> : <People query="" />}
+              {page === "list" ? <People query="" /> : <Tree />}
             </section>
             <aside className="feature width">
               <a href="#story">

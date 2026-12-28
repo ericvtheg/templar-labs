@@ -57,6 +57,9 @@ test("Each published person has a source and consistent, acyclic family links", 
   assert.equal(relatives("joseph").find((r) => r.id === "manuel")?.role, "Child");
   assert.equal(relatives("joseph").find((r) => r.id === "manuel-elder")?.role, "Parent");
   assert.deepEqual(person("johan").parents, ["helmer", "augustsdotter"]);
+  assert.deepEqual(person("helmer").parents, ["jonas", "beata"]);
+  assert.deepEqual(person("augustsdotter").parents, ["august", "kristina"]);
+  assert.deepEqual(person("beata").parents, ["andreas", "maja"]);
   assert.deepEqual(person("svea").parents, ["gustaf", "malmqvist"]);
   assert.deepEqual(person("gustaf").parents, ["anders", "katrina"]);
   assert.deepEqual(

@@ -94,6 +94,43 @@ test("Find Bengt, keep the query, open the portrait and share a direct link", as
   await fits(page);
 });
 
+test("Bengt’s family transcription links each fact to the Swedish records in both editions", async ({
+  page,
+}) => {
+  async function checkTranscription() {
+    const profile = page.getByRole("article").filter({
+      has: page.getByRole("heading", { name: "Bengt Fasth", exact: true }),
+    });
+    await expect(profile.getByText(/family’s July 2026 transcription/)).toBeVisible();
+    await expect(profile.getByText(/awaits a second reading/)).toBeVisible();
+    const records = {
+      "Bengt Helmer Villy Fast": "00078199_00043",
+      "8 February 1937": "00078199_00043",
+      "Vänersborg, Sweden": "00078199_00043",
+      "the household on page 250": "00078199_00258",
+      "Johan Algot Fast": "A0030684_00447",
+      "Svea Katarina Stockman": "00086492_00038",
+    };
+    await Promise.all(
+      Object.entries(records).map(async ([name, image]) => {
+        const link = profile.getByRole("link", { name, exact: true });
+        await expect(link).toBeVisible();
+        await expect(link).toHaveAttribute(
+          "href",
+          `https://sok.riksarkivet.se/bildvisning/${image}`,
+        );
+      }),
+    );
+    await fits(page);
+  }
+  await page.goto("/#person/bengt");
+  await expect(page.getByRole("dialog")).toHaveAccessibleName("Bengt Fasth");
+  await checkTranscription();
+  await page.goto("/?edition=print");
+  await expect(page.locator(".edition")).toBeVisible();
+  await checkTranscription();
+});
+
 test("Read the story, see both households and browse every archival image", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));

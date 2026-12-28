@@ -28,6 +28,11 @@ test("Each published person has a source and consistent, acyclic family links", 
     for (const source of p.evidence) {
       assert.match(sources[source].url, /^https:\/\//);
     }
+    for (const part of p.transcription ?? []) {
+      if (typeof part !== "string") {
+        assert.ok(p.evidence.includes(part.source));
+      }
+    }
     for (const key of p.scans) {
       assert.ok(p.evidence.includes(clippings[key].source));
     }
@@ -53,6 +58,9 @@ test("Each published person has a source and consistent, acyclic family links", 
 test("Search accepts names, occupations, Swedish diacritics and place names", () => {
   assert.deepEqual(searchPeople("  Fasth GRÄSTORP  "), ["bengt"]);
   assert.deepEqual(searchPeople("Grastorp"), ["bengt"]);
+  assert.deepEqual(searchPeople("Villy Fast Vanersborg"), ["bengt"]);
+  assert.deepEqual(searchPeople("Svea Stockman"), ["bengt"]);
+  assert.deepEqual(searchPeople("Johan Algot"), ["bengt"]);
   assert.ok(searchPeople("Portugal").includes("joseph"));
   assert.ok(searchPeople("retirees").includes("ethel"));
   assert.deepEqual(searchPeople("no_such_entry"), []);

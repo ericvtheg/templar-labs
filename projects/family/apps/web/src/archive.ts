@@ -48,6 +48,30 @@ function sheet(state: string, roll: string, page: string) {
 }
 
 export const sources = {
+  flo33: {
+    title: "Bengt’s entry in the Flo parish book",
+    publisher: "Riksarkivet · Flo, 1936–1945 · p. 33, image 43",
+    note: "Flo kyrkoarkiv, SE/GLA/13116/A II a/4. The family transcription reads the birth date and place from Bengt’s row. Flo is the parish that kept the book. Sign-in required.",
+    url: "https://sok.riksarkivet.se/bildvisning/00078199_00043",
+  },
+  flo250: {
+    title: "The Fast household in Flo",
+    publisher: "Riksarkivet · Flo, 1936–1945 · p. 250, image 258",
+    note: "Flo kyrkoarkiv, SE/GLA/13116/A II a/4. The family transcription places Bengt with Johan Algot Fast and Svea Katarina Stockman here. Both pages belong to the same volume. Sign-in required.",
+    url: "https://sok.riksarkivet.se/bildvisning/00078199_00258",
+  },
+  johanBirth: {
+    title: "Johan Algot in the Flo birth register extract",
+    publisher: "Riksarkivet · Flo, 1905 · entry 7, image 447",
+    note: "Statistics Sweden (SCB), SE/RA/420401/01/H 1 AA/1442. The child’s given names are Johan Algot. The father’s surname is Fast.",
+    url: "https://sok.riksarkivet.se/bildvisning/A0030684_00447",
+  },
+  sveaBirth: {
+    title: "Svea Katarina in the Gärdhem birth and baptism register",
+    publisher: "Riksarkivet · Gärdhem, 1898 · p. 34, entry 62, image 38",
+    note: "Gärdhems kyrkoarkiv, SE/GLA/13176/C/9. The last entry on the page gives the child’s names as Svea Katarina and her father’s surname as Stockman.",
+    url: "https://sok.riksarkivet.se/bildvisning/00086492_00038",
+  },
   district: {
     title: "The Grästorp district in the 1951 proposal",
     publisher: "Swedish Parliament · Proposition 1951:140, p. 55",
@@ -188,6 +212,7 @@ export type Person = {
   branch: "Ventor" | "Matusek" | "Fasth";
   picture: Picture;
   life: string;
+  transcription?: (string | { text: string; source: Source })[];
   story: string[];
   evidence: Source[];
   scans: Clipping[];
@@ -201,15 +226,30 @@ export const people = {
     byline: "Eric’s maternal grandfather",
     branch: "Fasth",
     picture: "stockholm",
-    life: "A clue in a passport stamp",
+    life: "The Fast family in Flo",
+    transcription: [
+      "According to the family’s July 2026 transcription of the Flo parish book, ",
+      { text: "Bengt Helmer Villy Fast", source: "flo33" },
+      " was born on ",
+      { text: "8 February 1937", source: "flo33" },
+      " in ",
+      { text: "Vänersborg, Sweden", source: "flo33" },
+      ". The transcription of ",
+      { text: "the household on page 250", source: "flo250" },
+      " names his parents as ",
+      { text: "Johan Algot Fast", source: "johanBirth" },
+      " and ",
+      { text: "Svea Katarina Stockman", source: "sveaBirth" },
+      ".",
+    ],
     story: [
+      "The transcription awaits a second reading. Riksarkivet requires sign-in to view the two Flo pages. The links on the parents’ names open their own birth records.",
       "In an undated Swedish passport photograph, Bengt wears a dark suit and a narrow tie. The raised impression of an official seal crosses his lapel. His grandson Eric identified him in the family photograph.",
       "Just below the portrait, the signature appears to read Bengt Fasth. Farther down the page a circular stamp bears three crowns. The lettering around them appears to read “Landsfiskalen i Grästorps distrikt,” the local official for the Grästorp district.",
-      "A Swedish parliamentary proposal from 1951 groups three municipalities under that name — Grästorp, Tun and Essunga. That gives the family three places to look for records, well beyond Stockholm.",
+      "A Swedish parliamentary proposal from 1951 groups three municipalities under that name — Grästorp, Tun and Essunga. That helps locate the office named on the stamp.",
     ],
-    question:
-      "The stamp appears to name a district office. It does not tell us where Bengt was born, where he lived or when the photograph was taken.",
-    evidence: ["district"],
+    question: "When did Bengt start signing his surname with an h?",
+    evidence: ["flo33", "flo250", "johanBirth", "sveaBirth", "district"],
     scans: [],
     parents: [],
   },
@@ -405,8 +445,13 @@ export function searchPeople(query: string) {
   const words = normalize(query).split(/\s+/);
   return ids.filter((id) => {
     const p = person(id);
+    const reading = p.transcription
+      ?.map((part) => (typeof part === "string" ? part : part.text))
+      .join("");
     const terms = normalize(
-      [p.name, p.byline, p.life, p.branch, ...p.story, pictures[p.picture].title].join(" "),
+      [p.name, p.byline, p.life, p.branch, reading, ...p.story, pictures[p.picture].title].join(
+        " ",
+      ),
     );
     return words.every((word) => terms.includes(word));
   });

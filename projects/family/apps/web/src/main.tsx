@@ -170,7 +170,7 @@ function People({ query }: { query: string }) {
           </span>
           <span>
             <strong>Fasth family</strong>
-            <small>Stockholm · Maternal branch</small>
+            <small>Sweden · Maternal branch</small>
           </span>
           <ChevronRight size={16} className="disclosure" />
         </a>
@@ -320,12 +320,12 @@ function Swedish() {
           Fasth, with an <em>h</em>
         </h2>
         <p>
-          The Swedish side of Eric Ventor’s family traces back to Stockholm. An old passport takes
-          the search west, to a district near Lake Vänern.
+          Eric identified the young man in this portrait as his grandfather. The signature beneath
+          the photograph appears to read Bengt Fasth.
         </p>
         <p>
-          Eric identified the young man in the portrait as his grandfather. Below the original
-          photograph, his signature preserves the spelling the family still uses today.
+          In the family’s transcription of the Flo parish book, his surname appears as Fast. Bengt’s
+          profile links to the two household entries and his parents’ birth records.
         </p>
         <PersonLink entry="bengt" />
         <small>The family keeps details about living relatives private.</small>
@@ -471,6 +471,19 @@ function Profile({ entry: id }: { entry: Id }) {
       </div>
       {id === "bengt" && <Portrait />}
       <h3>{p.life}</h3>
+      {p.transcription && (
+        <p>
+          {p.transcription.map((part) =>
+            typeof part === "string" ? (
+              part
+            ) : (
+              <External key={part.text} url={sources[part.source].url}>
+                {part.text}
+              </External>
+            ),
+          )}
+        </p>
+      )}
       {p.story.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
       ))}
@@ -502,8 +515,8 @@ function Profile({ entry: id }: { entry: Id }) {
       <h3>From the archives</h3>
       {id === "bengt" && (
         <p>
-          Eric Ventor supplied the family portrait and identified Bengt. The location below
-          illustrates the family’s Stockholm branch.
+          Eric Ventor supplied the family portrait and identified Bengt. This view of Stockholm
+          shows the city decades before Bengt’s birth.
         </p>
       )}
       {id !== "louis" && id !== "anne" && <Landscape entry={p.picture} />}

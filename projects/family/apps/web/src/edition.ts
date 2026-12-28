@@ -24,6 +24,14 @@ function entry(id: Id) {
           el("figcaption", {}, "Undated passport portrait · Ventor family collection"),
         )
       : null,
+    p.transcription &&
+      el(
+        "p",
+        {},
+        ...p.transcription.map((part) =>
+          typeof part === "string" ? part : el("a", { href: sources[part.source].url }, part.text),
+        ),
+      ),
     ...p.story.map((text) => el("p", {}, text)),
     ...p.scans.map((key) =>
       el(

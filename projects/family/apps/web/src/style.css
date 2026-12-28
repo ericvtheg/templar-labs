@@ -514,11 +514,13 @@ header {
   padding: 2px 9px;
   line-height: 1.4;
 }
-.fork.shifted::before {
-  left: calc(75% + var(--pair-gap) / 4);
+.grandparents {
+  display: grid;
+  grid-template-rows: auto 1fr 1fr;
 }
-.fork.shifted::after {
-  border-top-right-radius: 0;
+.grandparents .person-link + .person-link {
+  margin-top: 10px;
+  height: auto;
 }
 .maternal-line {
   width: calc(50% - var(--pair-gap) / 2);
@@ -597,6 +599,21 @@ header {
 .swedish h2,
 .record-portrait h2 {
   margin-top: 12px;
+}
+.pedigree {
+  max-width: 875px;
+  margin: 36px auto;
+}
+.family-group {
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+}
+.family-group h3 {
+  font: 400 1.2rem / 1.4 var(--book);
+  margin-bottom: 14px;
+}
+.profile > .person-link + .relations {
+  margin-top: 10px;
 }
 .feature {
   margin-block: 50px 70px;
@@ -1257,7 +1274,7 @@ dialog.viewer {
   .fork span {
     font-size: 0.77rem;
   }
-  .maternal-line .fork span {
+  .single span {
     font-size: 0.72rem;
     text-align: center;
     padding-inline: 3px;

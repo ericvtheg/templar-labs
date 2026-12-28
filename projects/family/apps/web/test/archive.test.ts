@@ -52,15 +52,34 @@ test("Each published person has a source and consistent, acyclic family links", 
   }
   assert.equal(relatives("manuel").find((r) => r.id === "delphine")?.role, "Index match");
   assert.equal(relatives("carole").find((r) => r.id === "manuel")?.role, "Sibling");
-  assert.deepEqual(relatives("bengt"), []);
+  assert.deepEqual(person("bengt").parents, ["johan", "svea"]);
+  assert.deepEqual(person("joseph").parents, ["manuel-elder", "sylvia"]);
+  assert.equal(relatives("joseph").find((r) => r.id === "manuel")?.role, "Child");
+  assert.equal(relatives("joseph").find((r) => r.id === "manuel-elder")?.role, "Parent");
+  assert.deepEqual(person("johan").parents, ["helmer", "augustsdotter"]);
+  assert.deepEqual(person("svea").parents, ["gustaf", "malmqvist"]);
+  assert.deepEqual(person("gustaf").parents, ["anders", "katrina"]);
+  assert.deepEqual(
+    relatives("svea")
+      .filter((r) => r.role === "Sibling")
+      .map((r) => r.id),
+    ["sven", "matilda", "karl"],
+  );
 });
 
 test("Search accepts names, occupations, Swedish diacritics and place names", () => {
   assert.deepEqual(searchPeople("  Fasth GRÄSTORP  "), ["bengt"]);
   assert.deepEqual(searchPeople("Grastorp"), ["bengt"]);
   assert.deepEqual(searchPeople("Villy Fast Vanersborg"), ["bengt"]);
-  assert.deepEqual(searchPeople("Svea Stockman"), ["bengt"]);
-  assert.deepEqual(searchPeople("Johan Algot"), ["bengt"]);
+  for (const [query, id] of [
+    ["Svea Stockman", "svea"],
+    ["Johan Algot", "johan"],
+  ] as const) {
+    assert.ok(searchPeople(query).includes("bengt"));
+    assert.ok(searchPeople(query).includes(id));
+  }
+  assert.ok(searchPeople("Malmqvist Sylte").includes("malmqvist"));
+  assert.ok(searchPeople("Gustaf Gardhem").includes("gustaf"));
   assert.ok(searchPeople("Portugal").includes("joseph"));
   assert.ok(searchPeople("retirees").includes("ethel"));
   assert.deepEqual(searchPeople("no_such_entry"), []);

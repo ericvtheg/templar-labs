@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { ids } from "../../src/archive.ts";
 
 async function fits(page: Page) {
   expect(
@@ -131,6 +132,57 @@ test("Bengt’s family transcription links each fact to the Swedish records in b
   await checkTranscription();
 });
 
+test("Follow Bengt’s family to Bastorp and back through the household records", async ({
+  page,
+}) => {
+  await page.goto("/#fasth");
+  await expect(page.getByRole("heading", { name: "Parents of Bengt Fasth" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Matilda Teresia Stockman/ })).toBeVisible();
+  await fits(page);
+  await page.getByRole("link", { name: /Bengt Fasth Eric/ }).click();
+  const panel = page.getByRole("dialog");
+  async function followParent(name: string) {
+    await panel.getByRole("link", { name: `${name} Parent` }).click();
+    await expect(panel).toHaveAccessibleName(name);
+    await fits(page);
+  }
+  await followParent("Svea Katarina Stockman");
+  await followParent("Gustaf Alfred Stockman");
+  await followParent("Anders Larsson Stockman");
+  await expect(panel.getByRole("link", { name: /soldier’s cottage/ })).toHaveAttribute(
+    "href",
+    /A0022822_00072$/,
+  );
+  await page.goto("/?edition=print#svea");
+  await page.locator("#svea").getByRole("link", { name: "Anna Malmqvist (parent)" }).click();
+  await expect(page).toHaveURL(/#malmqvist$/);
+  await expect(page.locator("#malmqvist h2")).toBeInViewport();
+  await expect(page.locator("#malmqvist a[href$='A0030747_00349']")).toBeVisible();
+});
+
+test("Distinguish both Manuels and follow Joseph’s parents to the town reports", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Manuel Ventor Joseph’s father · Portugal" }).click();
+  const panel = page.getByRole("dialog");
+  await expect(panel).toHaveAccessibleName("Manuel Ventor");
+  await expect(panel.getByRole("link", { name: /Joseph Ventor at Naskatucket/ })).toHaveAttribute(
+    "href",
+    "https://fairhavencemeteries.org/grave/1393",
+  );
+  await panel.getByRole("link", { name: "Mary Sylvia Joseph’s mother" }).click();
+  await expect(panel.getByRole("link", { name: /George Venter in/ })).toHaveAttribute(
+    "href",
+    /1907fair.pdf#page=66$/,
+  );
+  await panel.getByRole("link", { name: "Joseph Ventor Child" }).click();
+  await expect(panel.getByRole("link", { name: "Manuel R. Ventor Child" })).toBeVisible();
+  await expect(panel.getByRole("link", { name: "Manuel Ventor Parent" })).toBeVisible();
+  await expect(panel.getByRole("link", { name: "Mary Sylvia Parent" })).toBeVisible();
+  await fits(page);
+});
+
 test("Read the story, see both households and browse every archival image", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
@@ -161,7 +213,7 @@ test("Read the story, see both households and browse every archival image", asyn
   );
   await panel.getByRole("button", { name: "Close" }).click();
   await page.getByRole("link", { name: "Printable edition" }).click();
-  await expect(page.locator(".edition article")).toHaveCount(11);
+  await expect(page.locator(".edition article")).toHaveCount(ids.length);
   await imagesLoad(page);
   await fits(page);
   expect(errors).toEqual([]);

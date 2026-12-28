@@ -63,14 +63,86 @@ export const sources = {
   johanBirth: {
     title: "Johan Algot in the Flo birth register extract",
     publisher: "Riksarkivet · Flo, 1905 · entry 7, image 447",
-    note: "Statistics Sweden (SCB), SE/RA/420401/01/H 1 AA/1442. The child’s given names are Johan Algot. The father’s surname is Fast.",
+    note: "Statistics Sweden (SCB), SE/RA/420401/01/H 1 AA/1442. Read across from Johan Algot to the two lines marked Fader and Moder. They name Johan Helmer Fast and Anna Augustsdotter.",
     url: "https://sok.riksarkivet.se/bildvisning/A0030684_00447",
   },
   sveaBirth: {
     title: "Svea Katarina in the Gärdhem birth and baptism register",
     publisher: "Riksarkivet · Gärdhem, 1898 · p. 34, entry 62, image 38",
-    note: "Gärdhems kyrkoarkiv, SE/GLA/13176/C/9. The last entry on the page gives the child’s names as Svea Katarina and her father’s surname as Stockman.",
+    note: "Gärdhems kyrkoarkiv, SE/GLA/13176/C/9. The last entry on the page names Svea Katarina. The reference to page 29 leads to the whole family.",
     url: "https://sok.riksarkivet.se/bildvisning/00086492_00038",
+  },
+  sveaExtract: {
+    title: "A second reading of Svea’s parents’ names",
+    publisher: "Riksarkivet · Gärdhem, 1898 · entry 62, image 51",
+    note: "SCB, SE/RA/420401/01/H 1 AA/1228. The copy sent to the statistics office spells out Gustaf Alfred Stockman and Anna Malmqvist. It derives from the parish register.",
+    url: "https://sok.riksarkivet.se/bildvisning/A0030470_00051",
+  },
+  household29: {
+    title: "The Stockman household with three children",
+    publisher: "Riksarkivet · Gärdhem, 1881–1902 · p. 29, lines 10–12",
+    note: "Gärdhems kyrkoarkiv, SE/GLA/13176/A I/11. Sven Maurits, Matilda Teresia and Svea Katarina appear together. The parish clerk directs the reader to page 557 in the next volume.",
+    url: "https://sok.riksarkivet.se/bildvisning/A0022822_00038",
+  },
+  household557: {
+    title: "The move from page 29 in 1899",
+    publisher: "Riksarkivet · Gärdhem, 1881–1902 · p. 557, lines 8–11",
+    note: "Gärdhems kyrkoarkiv, SE/GLA/13176/A I/12. The same five names appear beside the reference back to page 29. The next reference is to page 340.",
+    url: "https://sok.riksarkivet.se/bildvisning/A0022823_00239",
+  },
+  household340: {
+    title: "A fourth child joins the household",
+    publisher: "Riksarkivet · Gärdhem, 1881–1902 · p. 340, image 20",
+    note: "Gärdhems kyrkoarkiv, SE/GLA/13176/A I/12. Find 557 in the arrival column. Karl Viktor appears just below Svea Katarina.",
+    url: "https://sok.riksarkivet.se/bildvisning/A0022823_00020",
+  },
+  svenBirth: {
+    title: "Sven Maurits in the Trollhättan birth extract",
+    publisher: "Riksarkivet · Trollhättan, 1894 · image 35, right page",
+    note: "SCB, SE/RA/420401/01/H 1 AA/1108. The entry for 15 September lists the parents with their surnames first. Compare the date and parish on page 29 in Gärdhem.",
+    url: "https://sok.riksarkivet.se/bildvisning/A0036607_00035",
+  },
+  matildaBirth: {
+    title: "Matilda Teresia in the Gärdhem birth extract",
+    publisher: "Riksarkivet · Gärdhem, 1896 · entry 46, image 46",
+    note: "SCB, SE/RA/420401/01/H 1 AA/1166. The right page names Gustaf Alfred Stockman and Anna Malmqvist as Matilda’s parents.",
+    url: "https://sok.riksarkivet.se/bildvisning/A0036665_00046",
+  },
+  karlBirth: {
+    title: "Karl Viktor in the Gärdhem birth extract",
+    publisher: "Riksarkivet · Gärdhem, 1901 · entry 77, image 52",
+    note: "SCB, SE/RA/420401/01/H 1 AA/1319. The first entry on this page names Karl Viktor and both parents. Compare the last child on household page 340.",
+    url: "https://sok.riksarkivet.se/bildvisning/A0030561_00052",
+  },
+  annaDeath: {
+    title: "Anna Malmqvist at Sylte Skattegård",
+    publisher: "Riksarkivet · Gärdhem, 1907 · entry 4, image 349",
+    note: "SCB, SE/RA/420401/01/H 1 AA/1505. The death extract identifies Anna as the wife of Gustaf Stockman. Her birth date matches the household entries.",
+    url: "https://sok.riksarkivet.se/bildvisning/A0030747_00349",
+  },
+  gustafBirth: {
+    title: "Gustaf Alfred’s birth at Bastorp",
+    publisher: "Riksarkivet · Gärdhem, 1865 · entry 51, image 24",
+    note: "SCB, SE/RA/420401/01/H 1 AA/191. On the left page the clerk gives the parents’ surnames first. The entry places the family at Bastorp.",
+    url: "https://sok.riksarkivet.se/bildvisning/A0035690_00024",
+  },
+  almaBirth: {
+    title: "Alma Gustava’s birth at Bastorp",
+    publisher: "Riksarkivet · Gärdhem, 1868 · entry 18, image 21",
+    note: "SCB, SE/RA/420401/01/H 1 AA/292. The left page names the child’s father as Anders Larsson Stockman, a corporal, and her mother as Catrina Johansdotter.",
+    url: "https://sok.riksarkivet.se/bildvisning/A0035791_00021",
+  },
+  bastorp: {
+    title: "The family at the soldier’s cottage, No. 386",
+    publisher: "Riksarkivet · Gärdhem, 1881–1902 · Bastorp, p. 64, lines 1–4",
+    note: "Gärdhems kyrkoarkiv, SE/GLA/13176/A I/11. Under Soldatboställe No 386 are Anders Larsson Stockman, Katrina Johansdotter, Gustaf Alfred and Alma Gustava.",
+    url: "https://sok.riksarkivet.se/bildvisning/A0022822_00072",
+  },
+  andersDeath: {
+    title: "Anders Stockman in the Gärdhem death register",
+    publisher: "Riksarkivet · Gärdhem, 1881 · entry 27, image 177",
+    note: "Gärdhems kyrkoarkiv, SE/GLA/13176/C/8. Look for Stockman Anders and Bastorp. His recorded age was 62 years, two months and fifteen days.",
+    url: "https://sok.riksarkivet.se/bildvisning/00128764_00177",
   },
   district: {
     title: "The Grästorp district in the 1951 proposal",
@@ -96,10 +168,40 @@ export const sources = {
     note: "Under V, the index gives Joseph, Ethel and Manuel. It lists names in alphabetical order, so it cannot establish a household on its own.",
     url: "https://ldsgenealogy.com/MA/1940-Census-Mattapoisett-MA.htm",
   },
+  josephGrave: {
+    title: "Joseph Ventor at Naskatucket Cemetery",
+    publisher: "Fairhaven Cemetery Records · New Section B, East · record 1393",
+    note: "The catalog names his wife Ethel Bernstein and his parents Manuel Ventor and Mary Sylvia. It gives 22 December 1912 and 23 December 1994. The stone itself gives years only.",
+    url: "https://fairhavencemeteries.org/grave/1393",
+  },
+  ethelGrave: {
+    title: "Ethel Ventor at Naskatucket Cemetery",
+    publisher: "Fairhaven Cemetery Records · New Section B, East · record 1392",
+    note: "The catalog names Joseph Ventor, Louis Bernstein and Anne Waldfish. It gives 10 October 1911 and 26 August 2010. The transcribed inscription leaves Ethel’s death year blank.",
+    url: "https://fairhavencemeteries.org/grave/1392",
+  },
+  helenTown: {
+    title: "Helen Ventor in the Fairhaven town report",
+    publisher: "Fairhaven town clerk · 1905 births, p. 70 · PDF page 78",
+    note: "10 February. The fifth row names the parents as Manuel and Mary (Sylvia). The report does not list their other children.",
+    url: "https://archive.org/download/annualreportofto1905fair/annualreportofto1905fair.pdf#page=78",
+  },
+  georgeTown: {
+    title: "George Venter in the Fairhaven town report",
+    publisher: "Fairhaven town clerk · 1907 births, p. 64 · PDF page 66",
+    note: "20 July. The clerk printed Venter with an e. The parents’ names match the 1905 entry for Helen Ventor.",
+    url: "https://archive.org/download/annualreportofto1907fair/annualreportofto1907fair.pdf#page=66",
+  },
+  agnesTown: {
+    title: "Agnes Venter in the Fairhaven town report",
+    publisher: "Fairhaven town clerk · 1909 births, p. 81 · PDF page 81",
+    note: "10 April. Read across from Agnes Venter to Manuel and Mary (Sylvia). The matching names make this a lead for Joseph’s family.",
+    url: "https://archive.org/download/annualreportofto1909fair/annualreportofto1909fair.pdf#page=81",
+  },
   ethel: {
     title: "Ethel Bernstein Ventor’s obituary",
     publisher: "Legacy Remembers · August 29, 2010",
-    note: "Names her parents, husband and children, and describes her schooling, union work and travels. The notice includes a photograph.",
+    note: "Names her parents, husband, children and five siblings, and describes her schooling, union work and travels. The notice includes a photograph.",
     url: "https://www.legacy.com/us/obituaries/legacyremembers/ethel-ventor-obituary?id=23022242",
   },
   margaret: {
@@ -210,7 +312,7 @@ export type Person = {
   name: string;
   byline: string;
   branch: "Ventor" | "Matusek" | "Fasth";
-  picture: Picture;
+  picture?: Picture;
   life: string;
   transcription?: (string | { text: string; source: Source })[];
   story: string[];
@@ -251,7 +353,182 @@ export const people = {
     question: "When did Bengt start signing his surname with an h?",
     evidence: ["flo33", "flo250", "johanBirth", "sveaBirth", "district"],
     scans: [],
+    parents: ["johan", "svea"],
+  },
+  johan: {
+    name: "Johan Algot Fast",
+    byline: "Bengt’s father · Flo",
+    branch: "Fasth",
+    life: "Two Johans on a single line",
+    story: [
+      "The family’s transcription of the Flo household on page 250 names Johan Algot Fast as Bengt’s father. That page still needs a second reading.",
+      "In the earlier Flo birth extract, entry 7 gives the baby’s names as Johan Algot. His father was also Johan. The second names, Algot and Helmer, distinguish the two generations. The line underneath names the baby’s mother, Anna Augustsdotter.",
+    ],
+    evidence: ["johanBirth", "flo250"],
+    scans: [],
+    parents: ["helmer", "augustsdotter"],
+  },
+  svea: {
+    name: "Svea Katarina Stockman",
+    byline: "Bengt’s mother · Gärdhem",
+    branch: "Fasth",
+    life: "Three pages from Svea’s childhood",
+    story: [
+      "The family’s transcription of the Flo household names Svea Katarina Stockman as Bengt’s mother. That page still needs a second reading.",
+      "A small number beside Svea’s birth entry leads to page 29 of the Gärdhem household book. There she is the youngest child, below Sven Maurits and Matilda Teresia. The clerk carried the family to page 557 in 1899 and then to page 340 in 1901. On that last page a younger brother, Karl Viktor, appears below her.",
+      "Svea was eight when her mother, Anna Malmqvist, died in January 1907.",
+    ],
+    evidence: [
+      "sveaBirth",
+      "sveaExtract",
+      "household29",
+      "household557",
+      "household340",
+      "annaDeath",
+      "flo250",
+    ],
+    scans: [],
+    parents: ["gustaf", "malmqvist"],
+  },
+  helmer: {
+    name: "Johan Helmer Fast",
+    byline: "Johan Algot’s father",
+    branch: "Fasth",
+    life: "The name Helmer",
+    story: [
+      "The Flo clerk wrote Johan Helmer Fast in the father’s column of Johan Algot’s birth entry. Helmer appears again two generations later, among Bengt’s given names in the family transcription.",
+    ],
+    question: "Which household book gives Johan Helmer’s own birth parish and parents?",
+    evidence: ["johanBirth", "flo33"],
+    scans: [],
     parents: [],
+  },
+  augustsdotter: {
+    name: "Anna Augustsdotter",
+    byline: "Johan Algot’s mother",
+    branch: "Fasth",
+    life: "The line below Johan Helmer",
+    story: [
+      "In the Flo birth extract, the line marked Moder names Johan Algot’s mother. We read the handwriting as Anna Augustsdotter. A household entry could clarify the spelling.",
+    ],
+    question: "Where was Anna born? The parish that registered her son gives us a starting point.",
+    evidence: ["johanBirth"],
+    scans: [],
+    parents: [],
+  },
+  gustaf: {
+    name: "Gustaf Alfred Stockman",
+    byline: "Svea’s father · b. 1865",
+    branch: "Fasth",
+    life: "From the cottage at Bastorp",
+    story: [
+      "Gustaf Alfred was born on 20 October 1865 in Gärdhem. The birth extract places his parents at Bastorp. A later household book lists him there with his younger sister Alma Gustava, under the heading for a soldier’s cottage.",
+      "The same name, birth date and parish appear on page 29, where Gustaf is now a father. The clerk described him as a worker and recorded Anna Malmqvist and their children beside him.",
+    ],
+    evidence: ["gustafBirth", "bastorp", "household29", "household340", "sveaExtract", "annaDeath"],
+    scans: [],
+    parents: ["anders", "katrina"],
+    partner: "malmqvist",
+  },
+  malmqvist: {
+    name: "Anna Malmqvist",
+    byline: "Svea’s mother · 1867 – 1907",
+    branch: "Fasth",
+    life: "A surname written across four childhoods",
+    story: [
+      "Anna’s surname can be hard to read in Svea’s birth register. The entries for her other children help. The clerks in Trollhättan and Gärdhem wrote Malmqvist, as did the clerk who recorded her death.",
+      "The household books give her birth date as 9 December 1867. The death extract repeats that date and identifies her as Gustaf Stockman’s wife at Sylte Skattegård. She died on 16 January 1907, aged 39.",
+    ],
+    question: "Which birth or marriage entry names Anna’s parents?",
+    evidence: [
+      "sveaExtract",
+      "svenBirth",
+      "matildaBirth",
+      "karlBirth",
+      "household557",
+      "household340",
+      "annaDeath",
+    ],
+    scans: [],
+    parents: [],
+    partner: "gustaf",
+  },
+  anders: {
+    name: "Anders Larsson Stockman",
+    byline: "Gustaf’s father · 1819 – 1881",
+    branch: "Fasth",
+    life: "A corporal at Bastorp",
+    story: [
+      "When Alma Gustava was born, the parish described her father as a corporal. The household book places Anders, his wife and two children under the heading Soldatboställe No 386, the soldier’s cottage at Bastorp.",
+      "On 26 September 1881, the Gärdhem death register records Anders Stockman of Bastorp. His age of 62 years, two months and fifteen days agrees with the birth year in the household book.",
+    ],
+    question: "Can a military roll for cottage 386 trace Anders before he used the name Stockman?",
+    evidence: ["bastorp", "gustafBirth", "almaBirth", "andersDeath"],
+    scans: [],
+    parents: [],
+    partner: "katrina",
+  },
+  katrina: {
+    name: "Katrina Johansdotter",
+    byline: "Gustaf’s mother · b. 1825",
+    branch: "Fasth",
+    life: "Catrina and Katrina",
+    story: [
+      "The birth extracts for Gustaf Alfred and Alma Gustava use Catrina. The household book at Bastorp uses Katrina. Her husband, the children’s names and both birth dates tie those entries together.",
+      "The household book gives 1825 as her birth year and Naglum as her birth parish. The clerk later marked her as a widow.",
+    ],
+    evidence: ["gustafBirth", "almaBirth", "bastorp", "andersDeath"],
+    scans: [],
+    parents: [],
+    partner: "anders",
+  },
+  alma: {
+    name: "Alma Gustava Stockman",
+    byline: "Gustaf’s sister · b. 1868",
+    branch: "Fasth",
+    life: "The younger child at Bastorp",
+    story: [
+      "Alma Gustava was born on 10 May 1868 in Gärdhem. Her birth entry gives her father’s full name, rank and home at Bastorp. The household book lists her just below her brother Gustaf Alfred.",
+    ],
+    evidence: ["almaBirth", "bastorp"],
+    scans: [],
+    parents: ["anders", "katrina"],
+  },
+  sven: {
+    name: "Sven Maurits Stockman",
+    byline: "Svea’s brother · b. 1894",
+    branch: "Fasth",
+    life: "The Trollhättan entry",
+    story: [
+      "Sven Maurits was born on 15 September 1894. His birth entry is in Trollhättan. The Gärdhem household book gives the same date and names Trollhättan alongside him, while his younger siblings have Gärdhem in that column.",
+    ],
+    evidence: ["svenBirth", "household29", "household557"],
+    scans: [],
+    parents: ["gustaf", "malmqvist"],
+  },
+  matilda: {
+    name: "Matilda Teresia Stockman",
+    byline: "Svea’s sister · b. 1896",
+    branch: "Fasth",
+    life: "Two sisters in Gärdhem",
+    story: [
+      "Matilda Teresia’s September 1896 birth entry names Gustaf Alfred Stockman and Anna Malmqvist. Two years later, the clerk added Svea Katarina directly below Matilda in the family’s household entry.",
+    ],
+    evidence: ["matildaBirth", "household29", "household557"],
+    scans: [],
+    parents: ["gustaf", "malmqvist"],
+  },
+  karl: {
+    name: "Karl Viktor Stockman",
+    byline: "Svea’s brother · b. 1901",
+    branch: "Fasth",
+    life: "A December arrival",
+    story: [
+      "Karl Viktor was born on 26 December 1901. His is the first of two entries on the last sheet of that year’s Gärdhem birth extract. It gives the same parents as the household book on page 340.",
+    ],
+    evidence: ["karlBirth", "household340"],
+    scans: [],
+    parents: ["gustaf", "malmqvist"],
   },
   manuel: {
     name: "Manuel R. Ventor",
@@ -260,12 +537,12 @@ export const people = {
     picture: "los-angeles",
     life: "From a school desk to the Navy",
     story: [
-      "The 1950 census has a small surprise in the occupation columns beside Manuel’s name. Where his parents have trades, the enumerator wrote “Pupil” and “School.”",
+      "Manuel was 15 in the 1950 census. Where his parents have trades, the enumerator wrote “Pupil” and “School.” Joseph’s cemetery entry gives us an earlier Manuel Ventor in the family, this schoolboy’s grandfather.",
       "Eight years after Ethel’s obituary named her son Manuel R. Ventor, the Sheriffs’ Relief Association remembered a retired deputy of the same name. He served in the U.S. Navy during the Korean War, joined the department on January 15, 1959, and retired from the Narcotics Bureau on September 17, 1981. He died on October 16, 2018.",
     ],
     question:
       "The unusual name and family records point to the same man. A service or marriage record naming his parents would confirm it.",
-    evidence: ["plymouth", "ethel", "deputy", "couple", "directory"],
+    evidence: ["plymouth", "ethel", "josephGrave", "deputy", "couple", "directory"],
     scans: ["manuel"],
     parents: ["joseph", "ethel"],
     partner: "delphine",
@@ -296,13 +573,47 @@ export const people = {
     story: [
       "Joseph spent 48 hours working the week before the census. The enumerator put “Odd Jobs” in one column and “Mason” in the next. In the birthplace column, he wrote Massachusetts.",
       "A second entry for Joseph appears well below his household. The census asked a sample of residents a longer set of questions. On Joseph’s line, the enumerator wrote Portugal twice, once for each parent.",
+      "The Naskatucket Cemetery catalog supplies the names that the census leaves out. It names his father as Manuel Ventor, his mother as Mary Sylvia and his wife as Ethel Bernstein. Their son Manuel shared his grandfather’s name.",
+      "Joseph died on 23 December 1994, a day after his 82nd birthday according to the cemetery dates. The New Bedford newspaper index lists his notice two days later, on Christmas Day.",
     ],
     question:
-      "The sheet gives a country. It leaves the parish, island or town open. The same sheet gives Joseph’s age as 38, one year above the age implied by a later biographical index.",
-    evidence: ["plymouth", "joseph", "dates", "ethel", "directory"],
+      "Which Portuguese parishes did Manuel and Mary come from? Joseph’s birth record could also help explain why the 1950 census gives his age as 38 when the cemetery birth date implies 37.",
+    evidence: ["josephGrave", "plymouth", "ethelGrave", "joseph", "dates", "ethel", "directory"],
     scans: ["portugal", "ventor"],
-    parents: [],
+    parents: ["manuel-elder", "sylvia"],
     partner: "ethel",
+  },
+  "manuel-elder": {
+    name: "Manuel Ventor",
+    byline: "Joseph’s father · Portugal",
+    branch: "Ventor",
+    life: "Two generations of Manuels",
+    story: [
+      "Joseph Ventor’s cemetery entry identifies Manuel Ventor as his father. The 1950 census tells us two things about the name. Joseph’s father was born in Portugal, and Joseph and Ethel had a son named Manuel in Massachusetts.",
+      "In Fairhaven, the town clerk recorded a Helen Ventor in 1905 with the same pair of parents’ names that appear in Joseph’s cemetery record. The town printed Venter in two later entries, for George in 1907 and Agnes in 1909.",
+    ],
+    question:
+      "Were Helen, George and Agnes Joseph’s older siblings? A census household with the children together would help settle it.",
+    evidence: ["josephGrave", "plymouth", "helenTown", "georgeTown", "agnesTown"],
+    scans: ["portugal"],
+    parents: [],
+    partner: "sylvia",
+  },
+  sylvia: {
+    name: "Mary Sylvia",
+    byline: "Joseph’s mother · Portugal",
+    branch: "Ventor",
+    life: "A name in the Fairhaven birth lists",
+    story: [
+      "Joseph’s entry at Naskatucket names his mother as Mary Sylvia. The census gives Portugal as her birthplace. A town clerk in Fairhaven used the form Mary (Sylvia) in three birth lists before Joseph was born.",
+      "The dates to look for are 10 February 1905 for Helen Ventor, 20 July 1907 for George Venter and 10 April 1909 for Agnes Venter. In each row the father’s name is Manuel. Whether all three entries belong to Joseph’s family remains open.",
+    ],
+    question:
+      "How was Mary’s name written in Portugal? A marriage entry naming her own parents would give us a way to distinguish women with similar names.",
+    evidence: ["josephGrave", "plymouth", "helenTown", "georgeTown", "agnesTown"],
+    scans: ["portugal"],
+    parents: [],
+    partner: "manuel-elder",
   },
   ethel: {
     name: "Ethel Bernstein",
@@ -311,10 +622,11 @@ export const people = {
     picture: "new-bedford",
     life: "A stitcher who led her union’s retirees",
     story: [
-      "Ethel had five siblings. Born in Jamaica, Queens, she studied at Corlears Business School in New York City. In Massachusetts, the 1950 census caught her midway through a career in the garment trade.",
+      "Ethel was born in Jamaica, Queens, on 10 October 1911, according to her obituary and the Fairhaven cemetery catalog. She studied at Corlears Business School in New York City. In Massachusetts, the 1950 census caught her midway through a career in the garment trade.",
+      "Her family named all five of her siblings in her obituary. Her sisters were Rose Cutolo and Margaret Brier. Her brothers were George, Irving and Abraham Bernstein.",
       "After retiring in 1976, Ethel served as both treasurer and president of the retirees’ club of the International Ladies’ Garment Workers’ Union. Her family remembered trips around the United States and Europe, and her fondness for bingo.",
     ],
-    evidence: ["ethel", "plymouth", "dates", "carole"],
+    evidence: ["ethel", "ethelGrave", "plymouth", "dates", "carole"],
     scans: ["ventor"],
     parents: ["louis", "anne"],
     partner: "joseph",
@@ -326,7 +638,7 @@ export const people = {
     picture: "chicago",
     life: "Paper shipments and a full house",
     story: [
-      "Alexander handled shipping for a paper company in Chicago. The census records a forty-hour workweek. His wife Margaret worked just as many hours running her own shop.",
+      "On Talcott Avenue in Chicago, the census lists Alexander as 43 and born in Illinois. He handled shipping for a paper company. His wife Margaret worked just as many hours running her own shop.",
       "Seven people shared the household on the census sheet. Alexander’s mother-in-law appears last, on line 19. Her name takes the story back another generation.",
     ],
     evidence: ["cook", "margaret"],
@@ -345,7 +657,7 @@ export const people = {
       "Decades later, her notice in the San Gabriel Valley Tribune named five children, twelve grandchildren and fifteen great-grandchildren. A grandchild signed the guest book with a memory of her grandmother, calling her Busia.",
     ],
     question:
-      "Mary Fedorug was Margaret’s mother. The two records leave Margaret’s own birth surname unresolved.",
+      "The census lists New York as Margaret’s birthplace and her age as 33. Her obituary gives 14 August 1915, which would make her 34 that April. What name and date appear on her birth record?",
     evidence: ["cook", "margaret"],
     scans: ["matusek", "mary"],
     parents: ["mary"],
@@ -355,14 +667,13 @@ export const people = {
     name: "Louis Bernstein",
     byline: "Ethel’s father",
     branch: "Ventor",
-    picture: "harbor",
     life: "A family of six children",
     story: [
-      "Ethel’s obituary names Louis Bernstein as her father. Her siblings help distinguish this family from others with the same surname. Ethel had two sisters, Rose and Margaret, and three brothers, George, Irving and Abraham.",
+      "Ethel’s obituary and the Naskatucket Cemetery catalog both name Louis Bernstein as her father. The surnames of her sisters, Rose Cutolo and Margaret Brier, give us two more ways to look for this family in New York.",
     ],
     question:
       "A household record with the same children would help identify Louis in New York. His birthplace is still an open question.",
-    evidence: ["ethel"],
+    evidence: ["ethel", "ethelGrave"],
     scans: [],
     parents: [],
     partner: "anne",
@@ -371,13 +682,12 @@ export const people = {
     name: "Anne Waldfish",
     byline: "Ethel’s mother",
     branch: "Ventor",
-    picture: "harbor",
     life: "A name preserved in parentheses",
     story: [
       "Ethel’s family recorded her mother as Anne (Waldfish) Bernstein. That one word in parentheses preserves a surname that the next two generations of Ventors did not carry.",
       "Her daughter was born in Jamaica, in the New York City borough of Queens. That gives us a place to start looking for a birth record naming Anne.",
     ],
-    evidence: ["ethel"],
+    evidence: ["ethel", "ethelGrave"],
     scans: [],
     parents: [],
     partner: "louis",
@@ -390,7 +700,7 @@ export const people = {
     life: "The seventh person on the page",
     story: [
       "A different surname appears beneath six members of the Matusek household. The 1950 census describes Mary as Alexander’s mother-in-law. She was widowed and shared the home with her daughter and four granddaughters.",
-      "Margaret’s obituary, published 56 years later, names her mother and repeats the unusual spelling Fedorug.",
+      "The clerk recorded Mary as 61 and born in Illinois. Margaret’s obituary, published 56 years later, names her mother and repeats the unusual spelling Fedorug.",
     ],
     evidence: ["cook", "margaret"],
     scans: ["mary"],
@@ -430,6 +740,9 @@ export function relatives(id: Id) {
       return [{ id: other, role: "Child" }];
     }
     if (current.partner === other) {
+      if (id === "manuel-elder" || id === "sylvia") {
+        return [{ id: other, role: id === "sylvia" ? "Joseph’s father" : "Joseph’s mother" }];
+      }
       return [{ id: other, role: id === "manuel" || id === "delphine" ? "Index match" : "Spouse" }];
     }
     if (candidate.parents.some((parent) => current.parents.includes(parent))) {
@@ -449,9 +762,15 @@ export function searchPeople(query: string) {
       ?.map((part) => (typeof part === "string" ? part : part.text))
       .join("");
     const terms = normalize(
-      [p.name, p.byline, p.life, p.branch, reading, ...p.story, pictures[p.picture].title].join(
-        " ",
-      ),
+      [
+        p.name,
+        p.byline,
+        p.life,
+        p.branch,
+        reading,
+        ...p.story,
+        p.picture && pictures[p.picture].title,
+      ].join(" "),
     );
     return words.every((word) => terms.includes(word));
   });

@@ -8,7 +8,7 @@ function entry(id: Id) {
   const p = person(id);
   return el(
     "article",
-    {},
+    { id },
     el("small", {}, p.branch, " branch · ", p.byline),
     el("h2", {}, p.name),
     el("h3", {}, p.life),
@@ -45,11 +45,15 @@ function entry(id: Id) {
     el(
       "p",
       { className: "kin" },
-      id === "bengt"
-        ? "Bengt → Eric’s mother → Eric Ventor"
-        : relatives(id)
-            .map((r) => `${person(r.id).name} (${r.role.toLowerCase()})`)
-            .join(" · "),
+      id === "bengt" ? "Bengt → Eric’s mother → Eric Ventor · " : null,
+      ...relatives(id).map((r, index) =>
+        el(
+          "span",
+          {},
+          index ? " · " : "",
+          el("a", { href: `#${r.id}` }, `${person(r.id).name} (${r.role.toLowerCase()})`),
+        ),
+      ),
     ),
     el("h3", {}, "Sources"),
     el(

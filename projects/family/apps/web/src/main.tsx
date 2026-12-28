@@ -51,10 +51,24 @@ import {
 
 const symbols = {
   bengt: TreeDeciduous,
+  johan: BookOpen,
+  svea: Flower2,
+  helmer: TreeDeciduous,
+  augustsdotter: BookOpen,
+  gustaf: Landmark,
+  malmqvist: Flower2,
+  anders: Landmark,
+  katrina: TreeDeciduous,
+  alma: Flower2,
+  sven: BookOpen,
+  matilda: Flower2,
+  karl: BookOpen,
   manuel: Anchor,
   delphine: BookOpen,
   ethel: Spool,
   joseph: Landmark,
+  "manuel-elder": Ship,
+  sylvia: BookOpen,
   alexander: Glasses,
   margaret: Scissors,
   mary: Flower2,
@@ -226,14 +240,15 @@ function Branch({ side }: { side: "ventor" | "matusek" }) {
         </div>
       </div>
       {first ? (
-        <div className="ancestors">
-          <div className="fork shifted">
-            <span>Ethel’s parents</span>
-          </div>
-          <div className="parents">
-            <PersonLink entry="louis" />
-            <PersonLink entry="anne" />
-          </div>
+        <div className="parents">
+          {(["joseph", "ethel"] as const).map((child) => (
+            <div className="grandparents" key={child}>
+              <div className="fork single">
+                <span>{child === "joseph" ? "Joseph’s parents" : "Ethel’s parents"}</span>
+              </div>
+              <RelativeLinks entry={child} relationship="Parent" />
+            </div>
+          ))}
         </div>
       ) : (
         <div className="ancestors maternal-line">
@@ -310,27 +325,57 @@ function Portrait() {
   );
 }
 
-function Swedish() {
+function RelativeLinks({ entry, relationship }: { entry: Id; relationship: "Parent" | "Sibling" }) {
+  return relatives(entry)
+    .filter((relative) => relative.role === relationship)
+    .map((relative) => <PersonLink entry={relative.id} key={relative.id} />);
+}
+
+function FamilyGroup({ child, siblings = false }: { child: Id; siblings?: boolean }) {
+  const role = siblings ? "Sibling" : "Parent";
   return (
-    <section className="swedish">
-      <Portrait />
-      <div>
-        <span className="overline">Sweden · Maternal branch</span>
-        <h2>
-          Fasth, with an <em>h</em>
-        </h2>
-        <p>
-          Eric identified the young man in this portrait as his grandfather. The signature beneath
-          the photograph appears to read Bengt Fasth.
-        </p>
-        <p>
-          In the family’s transcription of the Flo parish book, his surname appears as Fast. Bengt’s
-          profile links to the two household entries and his parents’ birth records.
-        </p>
-        <PersonLink entry="bengt" />
-        <small>The family keeps details about living relatives private.</small>
+    <section className="family-group">
+      <h3>
+        {siblings ? "Siblings" : "Parents"} of {person(child).name}
+      </h3>
+      <div className="relations">
+        <RelativeLinks entry={child} relationship={role} />
       </div>
     </section>
+  );
+}
+
+function Swedish() {
+  return (
+    <>
+      <section className="swedish">
+        <Portrait />
+        <div>
+          <span className="overline">Sweden · Maternal branch</span>
+          <h2>
+            Fasth, with an <em>h</em>
+          </h2>
+          <p>
+            Eric identified the young man in this portrait as his grandfather. The signature beneath
+            the photograph appears to read Bengt Fasth.
+          </p>
+          <p>
+            In the Flo parish book the family read his surname as Fast. That transcription,
+            including the names of his parents, awaits a second reading. Follow the earlier parish
+            records back to a soldier’s cottage at Bastorp.
+          </p>
+          <PersonLink entry="bengt" />
+        </div>
+      </section>
+      <div className="pedigree">
+        <FamilyGroup child="bengt" />
+        <FamilyGroup child="johan" />
+        <FamilyGroup child="svea" />
+        <FamilyGroup child="gustaf" />
+        <FamilyGroup child="svea" siblings />
+        <FamilyGroup child="gustaf" siblings />
+      </div>
+    </>
   );
 }
 
@@ -496,7 +541,7 @@ function Profile({ entry: id }: { entry: Id }) {
           <p>{p.question}</p>
         </aside>
       )}
-      {id !== "bengt" && <h3>Family connections</h3>}
+      <h3>Family connections</h3>
       {id === "bengt" && (
         <a href="#fasth" className="person-link">
           <TreeDeciduous aria-hidden="true" />
@@ -519,7 +564,7 @@ function Profile({ entry: id }: { entry: Id }) {
           shows the city decades before Bengt’s birth.
         </p>
       )}
-      {id !== "louis" && id !== "anne" && <Landscape entry={p.picture} />}
+      {p.picture && <Landscape entry={p.picture} />}
       {p.evidence.map((key) => (
         <ArchiveLink key={key} entry={key} expanded />
       ))}
@@ -679,7 +724,8 @@ function getLocation() {
   const hash = window.location.hash.slice(1);
   const selected = detail(hash);
   const fallback =
-    selected?.type === "portrait" || (selected?.type === "person" && selected.id === "bengt")
+    selected?.type === "portrait" ||
+    (selected?.type === "person" && person(selected.id).branch === "Fasth")
       ? "fasth"
       : "tree";
   const page: Page =

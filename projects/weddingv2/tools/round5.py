@@ -1,21 +1,13 @@
-"""Round five: the pen-written tagline and Emma's three squiggles, as vector data.
+"""Round five: the pen-written tagline, as vector data.
 
-    python3 tools/round5.py <save-the-dates.pdf> <brush-reference.jpg>
+    python3 tools/round5.py <save-the-dates.pdf>
 
-Needs numpy, scipy, pillow, pymupdf and fonttools, plus potrace on the PATH. The
-PDF and the reference pictures are private, so they are not in the repository.
-Only the shapes below come out of them.
+Needs pymupdf and fonttools. The PDF is private, so it is not in the repository. Only
+the shapes below come out of it.
 
-Writes apps/web/src/v10/tagline.json and apps/web/src/v10/squiggles.json.
-
-- Tagline. The PDF embeds her handwriting font (Biro Script Plus), so the letters
-  are its real outlines. `PEN` is the path a pen takes through each one, in the
-  order a hand would write it. The page reveals the letters along those paths.
-- Brush. Traced from the orange brush stroke she sent.
-- Loops. The thin looping line she sent first, as one pen stroke. (The thick blue
-  one in the same picture is a watermarked Canva Pro element, so it is not used.)
-- Flourish. The line of the first website, which she likes best. It is that site's
-  own path (`LineFlourish` in projects/emma-eric-wedding), moved up to trim the box.
+Writes apps/web/src/tagline.json. The PDF embeds Emma's handwriting font (Biro Script
+Plus), so the letters are its real outlines. `PEN` is the path a pen takes through each
+one, in the order a hand would write it. The page reveals the letters along those paths.
 """
 
 import io
@@ -23,21 +15,15 @@ import json
 import math
 import pathlib
 import re
-import subprocess
 import sys
-import tempfile
 
-import numpy as np
 import pymupdf
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
-from PIL import Image
-from scipy import ndimage as ndi
-from scipy.interpolate import splev, splprep
 
-OUT = pathlib.Path(__file__).parent.parent / "apps/web/src/v10"
+OUT = pathlib.Path(__file__).parent.parent / "apps/web/src/tagline.json"
 
 # The pen strokes of each letter, in the units of the tagline drawing.
 E = [
@@ -105,25 +91,6 @@ PEN = [
         "938,151 944,149 947,153 944,158",
     ],
 ]
-
-# The looping line, in the units of her reference picture.
-LOOPS = (
-    "40,150 90,130 150,114 225,106 290,113 325,130 343,150 345,160 335,170 318,168 310,155 "
-    "316,140 330,127 355,112 385,108 415,118 440,142 465,155 490,158 515,154 540,138 556,112 "
-    "550,90 530,82 512,92 503,115 504,140 515,162 540,182 575,190 615,186 650,168 668,145 "
-    "668,122 650,109 633,118 632,136 645,155 668,162 700,155 735,130 780,102 850,91 915,97 "
-    "960,116 980,137 987,155 975,167 955,160 951,145 962,125 990,108 1030,103 1080,113 "
-    "1130,131 1185,140 1235,132 1270,118 1283,103 1270,90 1252,95 1246,112 1258,132 1290,144 "
-    "1340,138 1400,125 1435,125 1462,133"
-)
-
-FLOURISH = {
-    "width": 520,
-    "height": 48,
-    "pen": "M3 23c66-28 104 25 172-2 40-16 60-28 86-10 24 17 18 37-1 35-22-2-13-34 21-37 "
-    "44-4 68 28 112 16 40-11 70-29 124-17",
-    "nib": 2,
-}
 
 
 def num(value):
@@ -218,57 +185,5 @@ def tagline(pdf):
     }
 
 
-def brush(picture):
-    image = np.asarray(Image.open(picture).convert("RGB")).astype(float)
-    paper = np.median(image[:40].reshape(-1, 3), 0)
-    ink = np.array([255, 69, 0.0]) - paper
-    cover = np.clip(((image - paper) @ ink) / (ink @ ink), 0, 1)
-    ys, xs = np.where(cover > 0.5)
-    x0, x1, y0, y1 = xs.min() - 4, xs.max() + 5, ys.min() - 4, ys.max() + 5
-    k = 8
-    crop = Image.fromarray((cover[y0:y1, x0:x1] * 255).astype(np.uint8))
-    crop = crop.resize((crop.width * k, crop.height * k), Image.LANCZOS)
-    shape = ndi.gaussian_filter(np.asarray(crop).astype(float), k * 0.3) > 128
-    with tempfile.TemporaryDirectory() as folder:
-        bitmap = pathlib.Path(folder) / "brush.pbm"
-        Image.fromarray(np.where(shape, 0, 255).astype(np.uint8)).convert("1").save(bitmap)
-        svg = subprocess.run(
-            ["potrace", "-b", "svg", "-a", "1.3", "-O", "0.8", "-t", "24", str(bitmap), "-o", "-"],
-            check=True,
-            capture_output=True,
-            text=True,
-        ).stdout
-    rows = [(x / k, np.where(shape[:, x])[0].mean() / k) for x in range(shape.shape[1]) if shape[:, x].any()]
-    middle = ndi.gaussian_filter1d([y for _, y in rows], 30)
-    points = [(rows[i][0], middle[i]) for i in np.linspace(0, len(rows) - 1, 18).astype(int)]
-    return {
-        "width": int(x1 - x0),
-        "height": int(y1 - y0),
-        # potrace draws in tenths of a pixel of the enlarged bitmap, upside down.
-        "transform": f"translate(0 {y1 - y0}) scale({1 / (10 * k)} {-1 / (10 * k)})",
-        "ink": " ".join(part.split('"')[0] for part in svg.split('<path d="')[1:]).replace("\n", " "),
-        "middle": smooth(points),
-    }
-
-
-def loops():
-    # Iron out the small kinks of points picked by eye.
-    knots, _ = splprep(np.array(parse(LOOPS)).T, s=90)
-    points = list(zip(*splev(np.linspace(0, 1, 220), knots)))
-    # Her picture is enlarged 2.5 times. Leave room for the round ends of the pen.
-    scale, left, top = 0.4, min(x for x, _ in points) - 9, min(y for _, y in points) - 9
-    return {
-        "width": round((max(x for x, _ in points) + 9 - left) * scale),
-        "height": round((max(y for _, y in points) + 9 - top) * scale),
-        "pen": smooth(points, scale, (left, top)),
-        "nib": 3.6,
-    }
-
-
 if __name__ == "__main__":
-    pdf, picture = sys.argv[1:]
-    OUT.mkdir(exist_ok=True)
-    (OUT / "tagline.json").write_text(json.dumps(tagline(pdf), indent=2) + "\n")
-    (OUT / "squiggles.json").write_text(
-        json.dumps({"brush": brush(picture), "loops": loops(), "flourish": FLOURISH}, indent=2) + "\n"
-    )
+    OUT.write_text(json.dumps(tagline(sys.argv[1]), indent=2) + "\n")

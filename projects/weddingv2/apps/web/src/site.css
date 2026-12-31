@@ -1,0 +1,985 @@
+/* Emma's Canva design, on computers and phones. */
+
+:root {
+  /* Sampled from her design. Coral on cream is 2.6:1, which is faint for small text.
+     It is her choice. To make text easier to read, deepen --ink. */
+  --cream: #f6ede6;
+  --ink: #f16e50;
+  --rule: #e6b0a4;
+  --pink: #ffa5a3;
+
+  --font-serif: "Instrument Serif", "Times New Roman", serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --pad: clamp(22px, 5.6vw, 84px);
+  --space: clamp(64px, 9vw, 124px);
+
+  /* The type scale. Every size has a floor for phones and a ceiling for big monitors. */
+  --heading: clamp(40px, 4.3vw, 60px); /* page headings */
+  --big: clamp(23px, 2.35vw, 32px); /* schedule lines */
+  --title: clamp(25px, 2.3vw, 31px); /* hotel names */
+  --lead: clamp(20px, 1.8vw, 25px); /* travel text, questions */
+  --mid: clamp(18.5px, 1.7vw, 23px); /* addresses, buttons, food list */
+  --body: clamp(18px, 1.5vw, 21px); /* answers, hotel notes, descriptions */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.site {
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+.site a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.stage:focus {
+  outline: none;
+}
+
+/* Navigation: links on a computer, a menu on a phone */
+
+.nav {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: 12px var(--pad) 0;
+}
+
+.nav__links {
+  display: flex;
+  gap: clamp(20px, 2.6vw, 36px);
+  font-size: clamp(18px, 1.5vw, 21px);
+}
+
+.nav__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.nav__links a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.26em;
+}
+
+.nav__toggle,
+.menu {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .nav {
+    min-height: 52px;
+    padding: 0;
+  }
+
+  .nav__links {
+    display: none;
+  }
+
+  /* The button stays in the corner while the page scrolls, so the menu is always one
+     tap away. Its outline and paper background keep it readable over what is under it. */
+  .nav__toggle {
+    position: fixed;
+    top: max(8px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+    z-index: 40;
+    display: block;
+    min-width: 76px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: rgb(246 237 230 / 0.92);
+    backdrop-filter: blur(6px);
+    font-size: 19px;
+  }
+
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    background: var(--cream);
+  }
+
+  .menu nav {
+    display: grid;
+    gap: 4px;
+    font-size: 34px;
+    text-align: center;
+  }
+
+  .menu nav a {
+    padding: 10px 24px;
+  }
+
+  .menu nav a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .menu__close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    min-width: 64px;
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 19px;
+  }
+}
+
+/* Every page */
+
+.page {
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: 0 var(--pad) var(--space);
+}
+
+.section {
+  padding-top: var(--space);
+}
+
+.page > .section:first-child {
+  padding-top: clamp(22px, 3.4vw, 48px);
+}
+
+.heading {
+  font-size: var(--heading);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* An address that opens a map, or another link in the text */
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+/* One line under a heading: the Registry page, and a page that does not exist */
+.note {
+  margin-top: clamp(18px, 2.4vw, 32px);
+  font-size: var(--lead);
+  line-height: 1.5;
+}
+
+/* Squiggles, in place of straight rules. They keep their own proportions, so they are
+   never stretched. They are drawn once and then stay completely still. */
+
+.squiggle {
+  width: 100%;
+  max-width: 660px;
+  margin-inline: auto;
+  color: var(--pink);
+}
+
+.squiggle svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.squiggle[data-vertical] {
+  position: relative;
+  align-self: stretch;
+  width: 44px;
+  max-width: none;
+  /* It takes up less room than it is wide, so the columns keep their line breaks. */
+  margin-inline: -17px;
+}
+
+.squiggle[data-vertical] svg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.squiggle__pen {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Where it is drawn small, the pen is a little wider so the line does not fade. */
+.squiggle[data-vertical] .squiggle__pen {
+  stroke-width: 3;
+}
+
+@media (max-width: 480px) {
+  .squiggle__pen {
+    stroke-width: 2.6;
+  }
+}
+
+.squiggle[data-state="waiting"] svg {
+  visibility: hidden;
+}
+
+.squiggle[data-state="drawing"] .squiggle__pen {
+  stroke-dasharray: 1 2;
+  animation: draw 1.7s cubic-bezier(0.45, 0.05, 0.3, 1) both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Home: names, tagline and date beside the bouquet */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(24px, 4vw, 60px);
+  min-height: clamp(500px, 74svh, 700px);
+  padding-top: clamp(18px, 2.6vw, 40px);
+}
+
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.names {
+  font-size: clamp(58px, 7vw, 98px);
+  line-height: 1.04;
+  letter-spacing: 0.077em;
+  text-transform: uppercase;
+}
+
+.names span {
+  display: block;
+}
+
+.date {
+  font-size: clamp(36px, 5.2vw, 72px);
+  line-height: 1.05;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero__art {
+  align-self: center;
+  justify-self: end;
+  width: min(100%, 620px);
+  height: auto;
+}
+
+/* "Meet us in Kansas?", written with a pen */
+
+.tagline {
+  width: clamp(250px, 30vw, 410px);
+  margin: 0 0 10px 6px;
+}
+
+.tagline svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.tagline__ink {
+  fill: var(--ink);
+}
+
+.tagline__pen {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  animation: write var(--for) cubic-bezier(0.4, 0.1, 0.5, 0.95) calc(0.175s + var(--at)) both;
+}
+
+/* A round pen leaves a dot where a stroke starts, so it stays hidden until then. */
+@keyframes write {
+  0% {
+    visibility: hidden;
+    stroke-dashoffset: 1;
+  }
+  1% {
+    visibility: visible;
+  }
+  100% {
+    visibility: visible;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Home: the photo beside the letter */
+
+.letter {
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 76px);
+  padding-top: calc(var(--space) * 0.8);
+}
+
+.letter__photo {
+  width: 100%;
+  height: auto;
+}
+
+.letter__text {
+  justify-self: center;
+  width: min(100%, 520px);
+}
+
+.letter__text img,
+.day img {
+  width: 100%;
+  height: auto;
+}
+
+/* Without the photo, the letter stands in the middle. */
+.letter.letter--alone {
+  display: block;
+}
+
+.letter--alone .letter__text {
+  width: min(100%, 560px);
+  margin-inline: auto;
+}
+
+/* The schedule */
+
+.events {
+  display: grid;
+  justify-items: center;
+  /* The squiggle between the days has the same space above and below it. */
+  gap: clamp(38px, 4.6vw, 62px);
+  margin-top: clamp(22px, 3.2vw, 44px);
+}
+
+.event {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.day {
+  width: clamp(240px, 24vw, 330px);
+  margin-bottom: clamp(8px, 1vw, 14px);
+}
+
+.event__line {
+  font-size: var(--big);
+  line-height: 1.5;
+}
+
+.event__details {
+  max-width: 21.5em;
+  margin-top: 0.9em;
+  font-size: var(--big);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.event__venue {
+  display: grid;
+  justify-items: center;
+  margin-top: 1.05em;
+}
+
+/* The address opens a map. It gets a full-size tap target. */
+.event__venue a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  line-height: 1.2;
+}
+
+/* Travel: Flight and Getting around, with an upright squiggle between them on a wide
+   screen and a level one on a phone */
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  margin-top: clamp(26px, 3.6vw, 52px);
+}
+
+.columns__level {
+  display: none;
+}
+
+.column {
+  padding-inline: clamp(16px, 4vw, 60px);
+  text-align: center;
+}
+
+.column h2 {
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.column p {
+  max-width: 23em;
+  margin: 0.8em auto 0;
+  font-size: var(--lead);
+  line-height: 1.42;
+  text-wrap: balance;
+}
+
+.travel__divider {
+  margin-top: calc(var(--space) * 0.62);
+}
+
+/* Travel: the hotels, one under the other */
+
+.stay {
+  padding-top: calc(var(--space) * 0.55);
+}
+
+.stay > .heading {
+  margin-bottom: clamp(14px, 1.8vw, 24px);
+}
+
+.stay__intro {
+  font-size: var(--lead);
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* Each sentence starts on a line of its own. Where one does not fit on a line, its
+   lines are about equally long. */
+.stay__intro span {
+  display: block;
+  text-wrap: balance;
+}
+
+/* The sentence about the group rate is bold and a size bigger. Instrument Serif has no
+   bold, so the browser thickens its letters. */
+.stay__intro span:last-child {
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
+.hotels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(64px, 8vw, 116px);
+  margin-top: clamp(34px, 4.4vw, 58px);
+}
+
+.hotel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hotel__rule {
+  display: none;
+}
+
+/* One line at every width. The longest is 25.6 times as wide as its type is tall. */
+.hotel__intro {
+  font-size: min(var(--body), calc((100vw - 20px) / 25.8));
+  font-style: italic;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.hotel__name {
+  margin-top: 4px;
+  font-size: var(--title);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.hotel__address {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 2px;
+  font-size: var(--mid);
+}
+
+.hotel__notes {
+  margin-top: clamp(32px, 3.2vw, 46px);
+  font-size: var(--body);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+/* The lines are centered, with a small bullet in front of each. */
+.hotel__notes > li::before {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 0.5em;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 0.18em;
+  content: "";
+}
+
+.hotel__book {
+  display: grid;
+  justify-items: center;
+  margin-top: 22px;
+}
+
+.button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 190px;
+  min-height: 52px;
+  padding: 0 26px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: var(--mid);
+}
+
+.hotel__deadline {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+/* FAQ and Things to Do: the heading on the left, the list on the right, and flowers at
+   the bottom. On a wide screen the flowers grow out of the bottom left corner of the
+   window, and stay there while a longer list scrolls past. */
+
+.page.ground {
+  /* From the edge of the window to the edge of the text. */
+  --edge: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad)));
+
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+
+.split {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "head list"
+    "art list";
+  column-gap: clamp(32px, 6vw, 92px);
+  align-items: start;
+}
+
+.split > .heading {
+  grid-area: head;
+}
+
+.split__list {
+  grid-area: list;
+  padding-top: clamp(4px, 0.8vw, 12px);
+}
+
+/* Between the entries of a list they are smaller, so many in a row stay light. */
+.split__list .squiggle {
+  max-width: 460px;
+}
+
+/* The drawings are cut off on the left, so they start a little outside the window. */
+.ground__art {
+  --bleed: calc(var(--edge) + 16px);
+
+  max-width: none;
+  margin-left: calc(-1 * var(--bleed));
+  pointer-events: none;
+}
+
+.ground__art img {
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 861px) {
+  .page.ground {
+    min-height: calc(100dvh - 56px);
+  }
+
+  .split__list {
+    padding-bottom: var(--space);
+  }
+
+  .ground__art {
+    position: sticky;
+    bottom: 0;
+    grid-area: art;
+    align-self: end;
+    width: min(100% + var(--bleed), 620px, calc(100dvh - 190px));
+  }
+}
+
+/* FAQ: click a question to see its answer */
+
+.faq__item + .faq__item {
+  margin-top: 6px;
+}
+
+.faq__item h2 {
+  font-size: var(--lead);
+  line-height: 1.25;
+}
+
+.faq__item button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 62px;
+  padding: 16px 6px 16px 46px;
+  text-align: left;
+}
+
+/* A small cosmos blooms beside the open question. */
+.faq__flower {
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: 31px;
+  height: 31px;
+  background: url("./assets/round-9/cosmos.svg") center / contain no-repeat;
+  opacity: 0;
+  translate: 0 -50%;
+  scale: 0.3;
+  rotate: -80deg;
+  transition:
+    opacity 240ms ease,
+    scale 400ms var(--ease-out),
+    rotate 400ms var(--ease-out);
+}
+
+.faq__item button[aria-expanded="true"] .faq__flower {
+  opacity: 1;
+  scale: 1;
+  rotate: 0deg;
+}
+
+.faq__mark {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.faq__mark::before,
+.faq__mark::after {
+  content: "";
+  position: absolute;
+  top: 6.5px;
+  left: 0;
+  width: 14px;
+  height: 1px;
+  background: currentColor;
+  transition: transform 260ms var(--ease-out);
+}
+
+.faq__mark::after {
+  transform: rotate(90deg);
+}
+
+.faq__item button[aria-expanded="true"] .faq__mark::after {
+  transform: rotate(0deg);
+}
+
+.faq__answer {
+  overflow: hidden;
+}
+
+.faq__body {
+  max-width: 41em;
+  padding: 0 34px 24px 46px;
+  font-size: var(--body);
+  line-height: 1.5;
+}
+
+.faq__body p + p {
+  margin-top: 0.85em;
+}
+
+/* Emma's two pictures of outfits. Side by side, and one under the other where two would
+   be too narrow to make out. */
+.faq__examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+  margin-top: 1.1em;
+}
+
+.faq__examples img {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 560px) {
+  .faq__examples {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Things to Do */
+
+.thing + .thing {
+  margin-top: clamp(22px, 2.6vw, 36px);
+}
+
+.thing__text {
+  padding: 0 0 clamp(18px, 2vw, 26px) 46px;
+}
+
+.thing__text h2 {
+  font-size: var(--lead);
+  line-height: 1.25;
+}
+
+.thing__text p {
+  max-width: 39em;
+  margin-top: 8px;
+  font-size: var(--body);
+  line-height: 1.5;
+}
+
+.food {
+  margin-top: clamp(28px, 3.2vw, 44px);
+  padding-left: calc(46px + 1.05em);
+  font-size: var(--mid);
+  line-height: 1.4;
+  list-style: disc;
+}
+
+.food li + li {
+  margin-top: 6px;
+}
+
+/* Phone and small tablet: one column */
+
+@media (max-width: 860px) {
+  .hero,
+  .letter,
+  .columns {
+    display: block;
+  }
+
+  .hero {
+    min-height: 0;
+  }
+
+  .hero__text {
+    gap: 30px;
+  }
+
+  .names {
+    font-size: clamp(54px, 17.5vw, 92px);
+  }
+
+  .tagline {
+    width: min(86%, 330px);
+    margin-left: 4px;
+  }
+
+  .date {
+    font-size: clamp(33px, 10.2vw, 56px);
+  }
+
+  .hero__art {
+    width: min(100%, 440px);
+    margin: 30px auto 0;
+  }
+
+  .letter {
+    padding-top: 44px;
+  }
+
+  .letter__photo {
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  .letter__text {
+    width: min(100%, 420px);
+    margin: 38px auto 0;
+  }
+
+  .day {
+    width: min(82%, 300px);
+  }
+
+  .column {
+    margin-top: 34px;
+    padding-inline: 0;
+  }
+
+  .columns__upright {
+    display: none;
+  }
+
+  .columns__level {
+    display: block;
+    margin-top: 38px;
+  }
+
+  .hotel__rule {
+    display: block;
+    align-self: stretch;
+    margin-bottom: 32px;
+  }
+
+  /* The flowers move below the list, so the content comes first. */
+  .split {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .split__list {
+    padding-top: 30px;
+  }
+
+  .ground__art {
+    order: 3;
+    width: min(94vw, 460px);
+    margin-top: 44px;
+  }
+
+  .faq__item button {
+    padding-left: 38px;
+  }
+
+  .faq__flower {
+    left: 0;
+    width: 28px;
+    height: 28px;
+  }
+
+  .faq__body {
+    padding: 0 18px 22px 38px;
+  }
+
+  .thing__text {
+    padding-left: 0;
+  }
+
+  .food {
+    padding-left: 1.05em;
+  }
+}
+
+/* No motion for people who ask for less of it */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must beat every animation */
+    animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must beat every animation */
+    animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must beat smooth scrolling */
+    scroll-behavior: auto !important;
+  }
+
+  .tagline__pen,
+  .squiggle[data-state] .squiggle__pen {
+    stroke-dasharray: none;
+    animation: none;
+  }
+}

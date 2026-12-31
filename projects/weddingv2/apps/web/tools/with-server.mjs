@@ -1,6 +1,6 @@
 // Run a command with the dev server up, then stop the server again.
 // usage: node tools/with-server.mjs <command> [args...]
-//        node tools/with-server.mjs node tools/fit-canva.mjs --check
+//        node tools/with-server.mjs node tools/shots.mjs
 // If a server is already running on the port, the command just runs against it.
 import { spawn } from "node:child_process";
 import path from "node:path";

@@ -1,44 +1,39 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { pagePath, pages, versions } from "../src/content/pages.ts";
-import { allPhotos, heroPhoto, supportingPhotos } from "../src/content/photos.ts";
+import { menu, pagePath, pages } from "../src/content/pages.ts";
 import {
   couple,
   faq,
   guestEvents,
-  type Hotel,
   home,
+  registry,
   schedule,
   stay,
   thingsToDo,
   travel,
-} from "../src/content/site-round-2.ts";
-import { cardSpots, panel, polaroidSpots, sectionOrder } from "../src/v3/layout.ts";
+} from "../src/content/site.ts";
 
-function allText(): string {
-  return JSON.stringify({ couple, home, schedule, travel, stay, thingsToDo, faq });
-}
+const project = new URL("../../../", import.meta.url);
+const source = (path: string) => readFileSync(new URL(path, project), "utf8");
 
-test("the Canva typos are fixed and nothing else is reworded", () => {
-  const text = allText();
-  assert.ok(!text.includes("find grab"), "Things to Do typo is back");
-  assert.ok(!text.includes("plently"), "Travel typo is back");
-  assert.ok(!text.includes("Kansas on to celebrate"), "letter typo is back");
-  assert.ok(!text.includes("options everyday"), "FAQ typo is back");
-  assert.ok(text.includes("where you can grab a coffee, and wander around for a bit."));
-  assert.ok(text.includes("Hell yeah! There will be an open bar"));
+test("the names, date and letter are as Emma has them", () => {
+  assert.deepEqual(couple, { first: "Eric", second: "Emma", date: "September 25, 2027" });
+  // The letter is a picture of these words, so a change here needs a new picture too.
+  assert.deepEqual(home.letter, {
+    greeting: "Dear family and friends,",
+    paragraphs: [
+      "We would be delighted for you to join us in Wichita, Kansas to celebrate our marriage together.",
+      "Here you can find travel and accommodation information. Please reach out to us if you have any questions!",
+    ],
+  });
 });
 
-test("the content uses typographic apostrophes", () => {
-  assert.doesNotMatch(allText(), /[a-z]'[a-z]/i);
-});
-
-test("the guide has every section from the Canva design", () => {
-  assert.equal(faq.items.length, 8);
-  assert.equal(stay.hotels.length, 3);
-  assert.equal(thingsToDo.activities.length, 4);
-  assert.equal(thingsToDo.food.length, 3);
-  assert.equal(travel.sections.length, 4);
+test("the typos in her Canva file stay fixed", () => {
+  const text = JSON.stringify({ home, schedule, travel, stay, thingsToDo, faq });
+  for (const typo of ["accomadation", "plently", "find grab", "options everyday"]) {
+    assert.ok(!text.includes(typo), `"${typo}" is back`);
+  }
 });
 
 test("content ids are unique", () => {
@@ -49,69 +44,68 @@ test("content ids are unique", () => {
   }
 });
 
-test("guests see the wedding and the welcome party, not the rehearsal dinner", () => {
+test("guests see the welcome party and the wedding, not the rehearsal dinner", () => {
   assert.deepEqual(
-    guestEvents.map((event) => event.id),
-    ["wedding", "welcome-party"],
+    guestEvents.map(({ day, name, venueAnnounced }) => [day, name, venueAnnounced]),
+    [
+      ["Friday, September 24", "Welcome Party", false],
+      ["Saturday, September 25", "Wedding Day", true],
+    ],
+  );
+  // Leaving out the time of the wedding is intentional.
+  assert.ok(guestEvents.every((event) => event.time === undefined));
+});
+
+test("every address opens Google Maps at that address", () => {
+  for (const place of [...stay.hotels, ...guestEvents.map((event) => event.venue)]) {
+    const map = new URL(place.mapUrl);
+    assert.equal(map.origin + map.pathname, "https://www.google.com/maps/search/");
+    assert.ok(map.searchParams.get("query")?.includes(place.address), place.name);
+  }
+});
+
+test("each hotel's room block has the link the hotel sent", () => {
+  assert.deepEqual(
+    stay.hotels.map((hotel) => hotel.bookingUrl),
+    [
+      "https://www.marriott.com/event-reservations/reservation-link.mi?id=1792681341647&key=GRP&app=resvlink&_p=c11337dc9a027af9e40386",
+      "https://bookings.travelclick.com/12558?groupID=5531299#/guestsandrooms",
+      "https://www.hilton.com/en/attend-my-event/eric-and-emma-wedding-block/",
+    ],
   );
 });
 
-test("the wedding is at Botanica and the welcome party venue is not announced yet", () => {
-  const wedding = guestEvents.find((event) => event.id === "wedding");
-  const welcome = guestEvents.find((event) => event.id === "welcome-party");
-  assert.ok(wedding && welcome);
-  assert.equal(wedding.venue.name, "Botanica, The Wichita Gardens");
-  assert.equal(wedding.venueAnnounced, true);
-  assert.equal(welcome.venueAnnounced, false);
-  assert.match(welcome.details ?? "", /more information about where and when/);
+test("the sentences above the hotels are the ones in the version Eric picked", () => {
+  assert.deepEqual(stay.intro, [
+    "Here are three hotel options we have reserved room blocks at.",
+    "To book a room with the group rate you must use the links below.",
+  ]);
 });
 
-test("the timeline moments repeat times that are in the schedule text", () => {
-  for (const event of schedule.events) {
-    if (!("moments" in event)) {
-      continue;
-    }
-    const text = [event.time, ...event.notes].join(" ");
-    for (const moment of event.moments) {
-      assert.ok(text.includes(moment.time), `${moment.time} is not in "${text}"`);
-    }
-  }
+test("the Registry page says “Coming soon!”", () => {
+  assert.deepEqual(registry, { title: "Registry", note: "Coming soon!" });
 });
 
-test("hotel booking links are either missing or real URLs", () => {
-  const hotels: readonly Hotel[] = stay.hotels;
-  for (const hotel of hotels) {
-    const url = hotel.bookingUrl;
-    assert.ok(url === null || url.startsWith("https://"), `${hotel.id} has a bad booking URL`);
-    assert.match(hotel.mapUrl, /^https:\/\/www\.google\.com\/maps\//);
-  }
+test("every page has its own address, and the menu is in Emma's order", () => {
+  assert.equal(new Set(pages.map((page) => pagePath(page.id))).size, pages.length);
+  assert.deepEqual(menu.map(pagePath), [
+    "/",
+    "/schedule",
+    "/travel",
+    "/faq",
+    "/things-to-do",
+    "/registry",
+  ]);
 });
 
-test("every page has its own URL in every version", () => {
-  const paths = versions.flatMap((version) => pages.map((page) => pagePath(version.id, page.id)));
-  assert.equal(new Set(paths).size, versions.length * pages.length);
-  assert.equal(pagePath("v1", "home"), "/v1");
-  assert.equal(pagePath("v3", "things-to-do"), "/v3/things-to-do");
-});
-
-test("the landing page has one hero photo and at least two more", () => {
-  assert.equal(heroPhoto.id, "hero");
-  assert.ok(supportingPhotos.length >= 2);
-  assert.equal(new Set(allPhotos.map((slot) => slot.id)).size, allPhotos.length);
-  for (const slot of allPhotos) {
-    assert.ok(slot.alt.length > 0, `${slot.id} needs alt text`);
-    const src: string | null = slot.src;
-    assert.ok(src === null || /^[\w.-]+\.(jpe?g|png|webp)$/.test(src), `${slot.id} has a bad src`);
-  }
-});
-
-test("every v3 card lies on the table", () => {
-  for (const id of sectionOrder) {
-    const spot = cardSpots[id];
-    const centerX = spot.x + spot.w / 2;
-    const centerY = spot.y + spot.h / 2;
-    assert.ok(centerX > 0 && centerX < panel.width, `${id} is off the table`);
-    assert.ok(centerY > 0 && centerY < panel.height, `${id} is off the table`);
-  }
-  assert.ok(polaroidSpots.length >= allPhotos.length, "a photo has no polaroid spot");
+test("photos of Eric and Emma stay out of this public repository, and a deploy fetches them", () => {
+  assert.ok(source(".gitignore").split("\n").includes("apps/web/src/assets/photos/"));
+  const { photos } = JSON.parse(source("photos.json"));
+  assert.deepEqual(Object.keys(photos), ["home.webp"]);
+  assert.match(photos["home.webp"], /^[0-9a-f]{64}$/);
+  // Without this, the site would go out with the letter alone.
+  assert.match(
+    JSON.parse(source("package.json")).scripts.deploy,
+    /^node tools\/photos\.mjs pull && /,
+  );
 });

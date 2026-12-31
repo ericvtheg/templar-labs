@@ -3,19 +3,13 @@
 // Audit every page for text contrast and tap-target size. Start the dev server first.
 // usage: node tools/audit.mjs
 //
-// Contrast follows WCAG AA: 4.5:1 below 24px, 3:1 from 24px. Display type of 40px
-// and up is reported separately, because it keeps Emma's coral by design.
+// Contrast follows WCAG AA: 4.5:1 below 24px, 3:1 from 24px. Every word is in Emma's
+// coral, which is below that. It is her decision, so contrast is counted and reported,
+// and only tap targets fail the audit.
 import { chromium } from "@playwright/test";
 
 const base = "http://127.0.0.1:5191";
-const versions = ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9"];
-// v4 to v9 use Emma's coral for every word, as she designed it. Their contrast is
-// counted and reported, but it is her decision, so it does not fail the audit.
-const emmasPalette = (url) =>
-  ["/v4", "/v5", "/v6", "/v7", "/v8", "/v9"].some((prefix) => url.startsWith(prefix));
-let emmasCoral = 0;
-const slugs = ["", "schedule", "travel", "stay", "things-to-do", "faq"];
-const urls = ["/", ...versions.flatMap((v) => slugs.map((s) => (s ? `/${v}/${s}` : `/${v}`)))];
+const slugs = ["", "schedule", "travel", "things-to-do", "faq", "registry"];
 const sizes = [
   { name: "laptop", width: 1366, height: 768, mobile: false },
   { name: "mobile", width: 390, height: 844, mobile: true },
@@ -50,7 +44,7 @@ function collect() {
       box.height > 0 &&
       style.visibility !== "hidden" &&
       Number(style.opacity) > 0.05 &&
-      !element.closest("[inert], [aria-hidden='true'], .sr-only, .switcher")
+      !element.closest("[inert], [aria-hidden='true'], .sr-only")
     );
   };
 
@@ -76,7 +70,6 @@ function collect() {
         text: text.slice(0, 34),
         size: Math.round(size * 10) / 10,
         ratio: Math.round(ratio * 100) / 100,
-        display: size >= 40,
       });
     }
   }
@@ -101,41 +94,26 @@ function collect() {
 
 const browser = await chromium.launch();
 let failures = 0;
-const display = new Map();
+let faint = 0;
 
 for (const size of sizes) {
   const context = await browser.newContext({
     viewport: { width: size.width, height: size.height },
     isMobile: size.mobile,
     hasTouch: size.mobile,
+    reducedMotion: "reduce",
   });
-  await context.addInitScript(() =>
-    window.sessionStorage.setItem("weddingv2:envelope-opened", "1"),
-  );
   const page = await context.newPage();
 
-  for (const url of urls) {
-    await page.goto(base + url, { waitUntil: "networkidle" });
+  for (const slug of slugs) {
+    await page.goto(`${base}/${slug}`, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForTimeout(1500);
     const { contrast, targets } = await page.evaluate(collect);
-
-    for (const item of contrast) {
-      if (emmasPalette(url)) {
-        emmasCoral += 1;
-      } else if (item.display) {
-        display.set(`${item.ratio}`, (display.get(`${item.ratio}`) ?? 0) + 1);
-      } else {
-        failures += 1;
-        console.log(
-          `CONTRAST ${size.name} ${url}  "${item.text}"  ${item.size}px  ${item.ratio}:1`,
-        );
-      }
-    }
+    faint += contrast.length;
     if (size.mobile) {
       for (const item of targets) {
         failures += 1;
-        console.log(`TARGET   ${size.name} ${url}  "${item.text}"  ${item.w}x${item.h}`);
+        console.log(`TARGET   ${size.name} /${slug}  "${item.text}"  ${item.w}x${item.h}`);
       }
     }
   }
@@ -143,12 +121,6 @@ for (const size of sizes) {
 }
 
 await browser.close();
-console.log(`\n${failures} issue(s).`);
-console.log(
-  "Display type (40px and up) that keeps Emma's coral, by contrast ratio:",
-  Object.fromEntries(display),
-);
-console.log(
-  `Text in v4 to v9 that keeps Emma's coral below the contrast guideline: ${emmasCoral} pieces.`,
-);
+console.log(`${failures} tap target(s) smaller than 44px.`);
+console.log(`${faint} pieces of text in Emma's coral are below the contrast guideline.`);
 process.exitCode = failures > 0 ? 1 : 0;

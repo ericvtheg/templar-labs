@@ -1,17 +1,19 @@
 {
   "name": "weddingv2",
-  "displayName": "Emma & Eric · Wedding site design exploration",
+  "displayName": "Eric & Emma · Wedding site",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "pnpm --filter weddingv2-web build",
     "check": "pnpm typecheck && pnpm lint && pnpm test",
-    "deploy": "alchemy deploy alchemy.run.ts --stage prod --profile templar-labs",
+    "deploy": "node tools/photos.mjs pull && alchemy deploy alchemy.run.ts --stage prod --profile templar-labs",
     "destroy": "alchemy destroy alchemy.run.ts --stage prod --profile templar-labs",
     "dev": "pnpm --filter weddingv2-web dev",
     "lint": "pnpm --filter weddingv2-web lint",
     "test": "pnpm --filter weddingv2-web test",
-    "typecheck": "tsc --noEmit && pnpm --filter weddingv2-web typecheck"
+    "typecheck": "tsc --noEmit && pnpm --filter weddingv2-web typecheck",
+    "photos:pull": "node tools/photos.mjs pull",
+    "photos:push": "node tools/photos.mjs push"
   },
   "dependencies": {
     "@templar/deploy": "workspace:*"

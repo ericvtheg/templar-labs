@@ -1,32 +1,15 @@
-// The current wording, for versions 10 and up.
-//
-// Source of truth: Emma's four-page "Wedding Website Save the Dates (1).pdf",
-// with Eric's subsequent hotel-description wording taking precedence.
-// The private source PDF is not checked into this public repository.
-// The text is transcribed exactly, except for these typo fixes:
+// Every word on the site. Emma wrote it: first in her four-page "Wedding Website Save
+// the Dates (1).pdf", then in her notes. It is transcribed exactly, except for these
+// typo fixes:
 //   - Letter: "accomadation" -> "accommodation"
 //   - Travel: "plently of options" -> "plenty of options"
 //   - Things to Do: "where you can find grab a coffee" -> "where you can grab a coffee"
 //   - FAQ: "options everyday" -> "options every day"
-//
-// The PDF has no booking URLs. They came from Eric, one hotel at a time. Versions 10
-// to 17 show the hotels in site-round-7.ts, and version 10 the PDF's descriptions of
-// them, which are in site-pdf.ts. Versions 18 to 28, which have no link for Home2
-// Suites yet, show the hotels in site-round-12.ts.
-//
-// Versions 10 to 22 keep their line above the hotels, and 21 and 22 their FAQ, in
-// site-round-9.ts.
-//
-// Emma's notes on 29 to 31 (versions 32 and up) are her wording, with one change:
 //   - Dress code: "wear whatever you feel..." -> "Wear whatever you feel..."
-// Versions up to 31 keep the letter, Saturday's name, Getting around and the FAQ
-// those notes changed in site-round-13.ts.
 //
-// The note on 32 to 34 (versions 35 and up) adds "!" to the Registry page's "Coming
-// soon". Versions 32 to 34 keep "Coming soon" in site-round-14.ts.
-//
-// Versions 1 to 5 keep site-round-2.ts. Versions 6 to 9 keep site-round-3.ts,
-// preserving their historical wording and measured line breaks.
+// The hotels' booking links came from Eric. The letter, the tagline and the two day
+// lines are pictures of her handwriting font, so new wording needs a new picture
+// (tools/round14.py).
 
 export type Venue = {
   name: string;
@@ -41,28 +24,25 @@ export type ScheduleEvent = {
   /** A second line under the name, as large as it. */
   subtitle?: string;
   time?: string;
-  /** Short lines shown under the time. */
-  notes: readonly string[];
   /** A longer paragraph, used when the details are not final. */
   details?: string;
   venue: Venue;
   /** False hides the venue until the couple is ready to share it. */
   venueAnnounced: boolean;
-  venueNote?: string;
   /** False keeps the event off the site (for example the rehearsal dinner). */
   guestFacing: boolean;
 };
 
 export type Hotel = {
   id: string;
-  /** The PDF's introduction; optional for older hotels using the shared button. */
-  intro?: string;
-  name: readonly string[];
+  /** When to pick this hotel. It stays on one line at every width. */
+  intro: string;
+  name: string;
   address: string;
   mapUrl: string;
   notes: readonly string[];
-  /** Null shows a placeholder button until the room-block link exists. */
-  bookingUrl: string | null;
+  /** The page of the room block. */
+  bookingUrl: string;
 };
 
 function mapUrl(query: string): string {
@@ -70,12 +50,9 @@ function mapUrl(query: string): string {
 }
 
 export const couple = {
-  first: "Emma",
-  second: "Eric",
-  fullNames: "Emma Starks & Eric Ventor",
+  first: "Eric",
+  second: "Emma",
   date: "September 25, 2027",
-  dateIso: "2027-09-25",
-  place: "Wichita, Kansas",
 } as const;
 
 export const home = {
@@ -105,13 +82,12 @@ const elderslie: Venue = {
 
 export const schedule = {
   title: "The Schedule",
-  // In date order, as Emma's design now has them.
+  // In date order.
   events: [
     {
       id: "welcome-party",
       day: "Friday, September 24",
       name: "Welcome Party",
-      notes: [],
       details:
         "We’ll have more information about the location and time closer to the date. There’s no pressure to attend, but if you are in town Friday evening, we’d love to see you at a welcome party and say hello before the big day!",
       venue: elderslie,
@@ -122,7 +98,6 @@ export const schedule = {
       id: "rehearsal-dinner",
       day: "Friday, September 24",
       name: "Rehearsal Dinner",
-      notes: [],
       venue: elderslie,
       venueAnnounced: false,
       guestFacing: false,
@@ -132,7 +107,6 @@ export const schedule = {
       day: "Saturday, September 25",
       name: "Wedding Day",
       subtitle: "Ceremony & Reception",
-      notes: [],
       venue: botanica,
       venueAnnounced: true,
       guestFacing: true,
@@ -171,19 +145,17 @@ export const travel = {
 export const stay = {
   title: "Hotels",
   intro: [
-    "We’ve reserved room blocks at these hotels.",
+    "Here are three hotel options we have reserved room blocks at.",
     "To book a room with the group rate you must use the links below.",
   ],
-  // The shared button also serves v1-v7; keep its existing accessible label.
-  bookLabel: "Book a room",
-  bookPendingNote: "Booking link coming soon",
-  // Under every hotel's Book button, from version 26 on.
+  bookLabel: "Book",
+  // Under every hotel's Book button. The earliest of the three blocks' dates.
   bookBy: "Must book by 8/23/27",
   hotels: [
     {
       id: "ambassador-hotel",
       intro: "If you want a luxury boutique hotel in the heart of Downtown:",
-      name: ["Ambassador Hotel Wichita Autograph Collection - Marriott"],
+      name: "Ambassador Hotel Wichita Autograph Collection - Marriott",
       address: "104 S Broadway, Wichita, KS 67202",
       mapUrl: mapUrl("Ambassador Hotel Wichita, 104 S Broadway, Wichita, KS 67202"),
       notes: [
@@ -199,7 +171,7 @@ export const stay = {
     {
       id: "hotel-at-old-town",
       intro: "If you want to be near nightlife & the historic Old Town:",
-      name: ["Hotel At Old Town"],
+      name: "Hotel At Old Town",
       address: "830 E 1st St N, Wichita, KS 67202",
       mapUrl: mapUrl("Hotel At Old Town, 830 E 1st St N, Wichita, KS 67202"),
       notes: [
@@ -214,7 +186,7 @@ export const stay = {
     {
       id: "home2-suites",
       intro: "If you want ease and accessibility in the Delano District:",
-      name: ["Home2 Suites by Hilton Wichita Downtown Delano"],
+      name: "Home2 Suites by Hilton Wichita Downtown Delano",
       address: "200 N Sycamore St, Wichita, KS 67203",
       mapUrl: mapUrl(
         "Home2 Suites by Hilton Wichita Downtown Delano, 200 N Sycamore St, Wichita, KS 67203",
@@ -232,7 +204,6 @@ export const stay = {
   title: string;
   intro: readonly string[];
   bookLabel: string;
-  bookPendingNote: string;
   bookBy: string;
   hotels: readonly Hotel[];
 };
@@ -244,42 +215,21 @@ export const thingsToDo = {
       id: "dead-center-vintage",
       title: "Shop at Dead Center Vintage",
       text: "Thrifting in the Midwest is the best! Our matron of honor, Kenzie, and our officiant, Laz, have owned this store for seven years. Stop by and check out their amazing collection!",
-      photo: {
-        file: "dead-center-vintage.jpg",
-        alt: "Racks of colorful vintage clothes inside Dead Center Vintage.",
-        ofUs: false,
-      },
     },
     {
       id: "chisholm-creek-park",
       title: "Go for a walk at Chisholm Creek Park",
       text: "Explore the trails, enjoy some Kansas nature, and keep an eye out for the local wildlife. You might even spot a few deer!",
-      photo: {
-        file: "chisholm-creek-park.jpg",
-        alt: "A pink sunset over a wide green field at Chisholm Creek Park.",
-        ofUs: false,
-      },
     },
     {
       id: "watermark-books",
       title: "Shop at Watermark Books",
       text: "A cozy independent bookstore where you can grab a coffee, and wander around for a bit.",
-      photo: {
-        file: "watermark-books.jpg",
-        alt: "The green storefront of Watermark Books & Café, with tables outside.",
-        ofUs: false,
-      },
     },
     {
       id: "cowtown",
       title: "Visit Cowtown",
       text: "Experience what life was like in Wichita during the 1800s at this living history museum.",
-      photo: {
-        file: "cowtown.jpg",
-        alt: "Emma and Eric at Cowtown at night, smiling beside people dressed in 1800s costume.",
-        // Emma and Eric are in this one. It shows only in versions with photos of them.
-        ofUs: true,
-      },
     },
   ],
   food: [
@@ -299,8 +249,7 @@ export const thingsToDo = {
 
 export const faq = {
   title: "Frequently Asked Questions",
-  shortTitle: "FAQ",
-  // Each answer is a list of paragraphs. In the order of Emma's note on 29 to 31.
+  // Each answer is a list of paragraphs. In Emma's order.
   items: [
     {
       id: "dress-code",
@@ -412,5 +361,4 @@ export const registry = {
   note: "Coming soon!",
 } as const;
 
-export type Activity = (typeof thingsToDo.activities)[number];
 export type FaqItem = (typeof faq.items)[number];

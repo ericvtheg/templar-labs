@@ -1,5 +1,7 @@
 # weddingv2 plan
 
+> This is the design plan for versions 1 to 9. They are no longer on the site: Eric picked version 37 on December 30, 2026. The paths below are in git history, up to commit `16c5f30`. `README.md` describes what is live.
+
 A design exploration of the landing page and information guide for Emma and Eric's wedding. Three versions share one content module. It is deployed as a static site at `ericandemma2027.com` (it started at `weddingv2.ericventor.com`, which still serves it).
 
 ## Stack
